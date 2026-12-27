@@ -1,72 +1,168 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KEPHAN BUSINESS</title>
+<title>ÉTABLISSEMENT KEPHAN BUSINESS</title>
 <style>
-body{font-family:Arial;margin:0;background:#f4f6fb;color:#111}header{background:#0b2a6b;color:#fff;padding:24px;text-align:center}
-section{padding:14px}.box,.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{background:#0b2a6b;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin:4px 0}
-.green{background:#25D366}.gold{background:#b8860b}input,textarea{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
-#chat{height:220px;overflow:auto;background:#eef2ff;border-radius:12px;padding:10px}.me{text-align:right;color:#0b2a6b;font-weight:bold}
+body{font-family:Arial;margin:0;background:#0a0a0a}header{background:linear-gradient(135deg,#000,#3a2a00,#000);color:#ffd700;padding:26px 16px;text-align:center;border-bottom:3px solid #ffd700}
+header p{color:#fff}section{padding:14px}.box,.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;overflow:hidden}
+h2{color:#ffd700}.box h2,.card h3{color:#8a6d00}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:12px}
+button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin:4px 0}
+.green{background:#25D366;color:#fff;border:0}.telegram{background:#229ED9;color:#fff;border:0}.gold{background:linear-gradient(135deg,#b8860b,#ffd700);color:#000}
+input,select{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
+#chat{height:180px;overflow:auto;background:#fff8dc;border-radius:12px;padding:10px}.me{text-align:right;font-weight:bold}
+.flottant{position:fixed;right:14px;width:58px;height:58px;border-radius:50%;font-size:26px;z-index:99}
+.avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #ffd700}
 </style></head><body>
-<header><h1>KEPHAN BUSINESS</h1><p>Kolwezi - 0977 434 860 / 0991 000 049</p><p id="solde"></p></header>
+<header><div style="font-size:44px">💎</div><p>ÉTABLISSEMENT</p><h1>KEPHAN BUSINESS</h1>
+<p>Entreprise formellement enregistrée en RDC<br><b>RCCM : CD/KNM/RCCM/26-A-12538</b></p>
+<p>📞 +243 977 434 860 / +243 991 000 049<br>✉️ kephan122@gmail.com</p>
+<p>🌍 Livraison partout en RDC et à l'international</p><p id="solde"></p></header>
+
+<section><div class="box"><h2>Présentation de l'entreprise</h2>
+<p><b>ÉTABLISSEMENT KEPHAN BUSINESS</b>, RCCM <b>CD/KNM/RCCM/26-A-12538</b> : produits Airtel et routeurs, livraison à moto, cryptomonnaies, vêtements luxueux, véhicules, parcelles, formalisation d'entreprise et documents administratifs, virement bancaire et échange de monnaie, partout en RDC et à l'international.</p>
+<p>Crée ton compte pour voir tout et faire tes opérations, après validation de l'administration.</p></div></section>
+
+<section><h2>⭐ Nos produits en présentation</h2><div class="grid" id="vitrine"></div></section>
 
 <section><div class="box"><h2>Mon compte</h2>
-<input id="nom" placeholder="Nom complet"><input id="tel" placeholder="Téléphone WhatsApp">
-<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Mot de passe">
+<img id="maPhoto" class="avatar" style="display:none">
+<input id="nom" placeholder="Nom complet">
+<select id="codePays"><option value="+243">🇨🇩 +243 RDC</option><option value="+260">🇿🇲 +260 Zambie</option><option value="+27">🇿🇦 +27 Afrique du Sud</option><option value="+244">🇦🇴 +244 Angola</option><option value="+242">🇨🇬 +242 Congo</option><option value="+255">🇹🇿 +255 Tanzanie</option><option value="+971">🇦🇪 +971 Dubaï</option><option value="+33">🇫🇷 +33 France</option><option value="+32">🇧🇪 +32 Belgique</option><option value="+1">🇺🇸 +1 USA / Canada</option></select>
+<input id="tel" placeholder="Numéro de téléphone (sans le code)">
+<select id="modeInscription"><option value="email">Inscription par adresse email</option><option value="tel">Inscription par numéro de téléphone</option></select>
+<input id="email" placeholder="Email (si inscription par email)">
+<input id="pass" type="password" placeholder="Mot de passe très fort">
+<p>🔐 Mot de passe : 8 caractères minimum, majuscule, minuscule, chiffre et symbole (. ! @). Exemple de forme : Kephan.2026!</p><p id="forcePass"></p>
+<input id="pays" placeholder="Pays"><input id="ville" placeholder="Ville">
+<input id="adresse" placeholder="Adresse précise : quartier, avenue, numéro, repère">
+<button class="gold" onclick="gps()">📍 Partager ma position GPS</button><p id="gpsMsg"></p>
 <button onclick="inscrire()">Créer mon compte</button>
 <button class="gold" onclick="connecter()">Se connecter</button>
-<button onclick="deconnecter()">Se déconnecter</button><p id="msg"></p></div></section>
+<button onclick="motDePasseOublie()">Mot de passe oublié ?</button>
+<button onclick="deconnecter()">Se déconnecter</button><p id="msg"></p>
+<div id="profilZone" style="display:none">
+<h3>Ma photo de profil (changeable quand tu veux)</h3>
+<input type="file" id="photoProfil" accept="image/*">
+<button class="gold" onclick="envoyerPhoto('photoProfil','photoProfil')">Envoyer / changer ma photo</button>
+<h3>Modifier mon mot de passe</h3>
+<input id="nouveauPass" type="password" placeholder="Nouveau mot de passe très fort">
+<button class="gold" onclick="changerPass()">Modifier mon mot de passe</button>
+<h3>Demander un changement de coordonnées</h3>
+<input id="changement" placeholder="Ex: nouveau nom, nouvel email, nouveau numéro...">
+<button class="gold" onclick="demanderChangement()">Envoyer la demande à l'administration</button>
+<div id="verifZone" style="display:none"><h3>🪪 Vérification faciale demandée</h3>
+<input type="file" id="photoVisage" accept="image/*" capture="user">
+<button class="gold" onclick="envoyerPhoto('photoVisage','photoVisage')">Envoyer mon selfie</button></div>
+</div></div></section>
 
-<section><div class="box"><h2>💬 Assistance KEPHAN</h2><div id="chat"></div>
-<input id="question" placeholder="Écris : prix, routeur, livraison, crédits, crypto...">
+<div id="prive" style="display:none">
+<section><div class="box"><h2>📌 Paiement et échange de monnaie</h2>
+<p><b>Virements sur tous les comptes bancaires</b> et <b>échange de monnaie</b>.</p><p>📱 <b>Airtel Money : 0977 434 860</b></p>
+<input id="echMontant" type="number" placeholder="Montant à échanger">
+<select id="echDe"><option>USD vers CDF</option><option>CDF vers USD</option><option>Autre monnaie</option></select>
+<button class="gold" onclick="echange()">Demander un échange</button></div></section>
+<section><h2>🛍️ Tous nos produits</h2><div class="grid" id="produits"></div></section>
+<section><div class="box"><h2>🏦 Formulaire de virement bancaire</h2>
+<p>Après ton transfert, remplis ce formulaire. Nous vérifions, nous approuvons, les crédits arrivent. 1 crédit = 1$.</p>
+<input id="vBanque" placeholder="Ta banque"><input id="vNom" placeholder="Nom sur le compte bancaire">
+<input id="vMontant" type="number" placeholder="Montant envoyé">
+<select id="vMonnaie"><option>USD</option><option>CDF</option></select>
+<input id="vRef" placeholder="Référence du virement"><input id="vDate" type="date">
+<button class="gold" onclick="virement()">Envoyer le formulaire</button><p id="msgVirement"></p></div></section>
+<section><div class="box"><h2>₿ Crypto en temps réel</h2><p>Achat : prix +5% | Revente : prix -5%</p>
+<div id="crypto">Chargement...</div></div></section></div>
+
+<section><div class="box"><h2>💬 Service client</h2><div id="chat"></div>
+<input id="question" placeholder="Écris : prix, livraison, paiement, crypto...">
 <button onclick="repondre()">Envoyer</button>
-<button class="green" onclick="location.href='https://wa.me/243977434860'">Pas satisfait ? WhatsApp</button></div></section>
+<button class="green" onclick="ecrire('Bonjour KEPHAN BUSINESS, j ai besoin du service client')">WhatsApp</button>
+<button class="telegram" onclick="telegram('Bonjour KEPHAN BUSINESS')">✈️ Telegram</button></div></section>
 
-<section><h2>Nos produits</h2><div class="grid" id="produits"></div></section>
+<section id="admin" style="display:none"><div class="box"><h2>👑 Admin - Gestion du site</h2>
+<h3>➕ Ajouter / changer un produit et son image</h3>
+<input id="pNom" placeholder="Nom du produit"><input id="pPrix" type="number" placeholder="Prix en $ (0 = à discuter)">
+<input id="pDesc" placeholder="Description"><input id="pImage" placeholder="Lien de l'image (https://...)">
+<select id="pVisible"><option value="vitrine">Visible par les visiteurs</option><option value="prive">Seulement clients connectés</option></select>
+<button class="gold" onclick="ajouterProduit()">Publier le produit</button>
+<h3>👥 Clients</h3><div id="clientsAdmin"></div>
+<h3>🔑 Réinitialisations de mot de passe</h3><div id="resetAdmin"></div>
+<h3>✏️ Changements de coordonnées demandés</h3><div id="changementsAdmin"></div>
+<h3>🛒 Commandes</h3><div id="commandesAdmin"></div>
+<h3>🏦 Virements</h3><div id="virementsAdmin"></div>
+<h3>💱 Échanges</h3><div id="echangesAdmin"></div>
+<h3>📋 Journal d'activité</h3><div id="activitesAdmin"></div></div></section>
 
-<section><div class="box"><h2>🪙 Mes crédits</h2><p>1 crédit = 1$. Recharge par Airtel Money : <b>0977 434 860</b></p>
-<input id="montant" type="number" placeholder="Montant envoyé en $">
-<input id="reference" placeholder="Référence du SMS de paiement">
-<button onclick="recharger()">J'ai payé, demander mes crédits</button>
-<input id="vente" type="number" placeholder="Crédits à revendre (-10%)">
-<button class="gold" onclick="revendre()">Revendre mes crédits</button><p id="msgCredit"></p></div></section>
-
-<section><div class="box"><h2>₿ Crypto en temps réel</h2><p>Achat : prix +5% | Revente : prix -5%. Passe par l'administration pour acheter.</p>
-<div id="crypto">Chargement des prix...</div></div></section>
-
-<section id="admin" style="display:none"><div class="box"><h2>👑 Admin</h2><div id="demandes"></div></div></section>
+<button class="flottant green" style="bottom:86px" onclick="ecrire('Bonjour KEPHAN BUSINESS')">💬</button>
+<button class="flottant telegram" style="bottom:16px" onclick="telegram('Bonjour KEPHAN BUSINESS')">✈️</button>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,updateDoc,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,collection,addDoc,updateDoc,increment,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let user=null;
-const produits=[["Routeur Airtel illimité 30 jours",49],["Produits Airtel",0],["Vêtements",0],["Véhicules",0],["Parcelles",0],["Formalisation d'entreprise",0]];
-produitsEl();
-function produitsEl(){document.getElementById('produits').innerHTML=produits.map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]?p[1]+' $ / '+p[1]+' crédits':'Prix à discuter'}</p><p>Statut : Disponible</p><button onclick="acheter('${p[0]}',${p[1]})">Acheter</button><button class="gold" onclick="investir('${p[0]}',${p[1]})">Vendre / Investir -10%</button></div>`).join('')}
-window.acheter=async(n,p)=>{if(!user)return alert("Connecte-toi d'abord");await addDoc(collection(db,"commandes"),{produit:n,prix:p,email:user.email,statut:"en attente",date:new Date().toISOString()});alert("Demande envoyée à l'administration")};
-window.investir=async(n,p)=>{if(!user)return alert("Connecte-toi d'abord");await addDoc(collection(db,"investissements"),{produit:n,prix:p,prixInvestisseur:p*0.9,email:user.email,statut:"en attente",date:new Date().toISOString()});alert("Demande d'investissement envoyée")};
-window.inscrire=async()=>{try{let u=await createUserWithEmailAndPassword(auth,email.value,pass.value);await setDoc(doc(db,"clients",u.user.uid),{nom:nom.value,tel:tel.value,email:email.value,credits:0});msg.textContent="✅ Compte créé"}catch(e){msg.textContent="Erreur : "+e.code}};
-window.connecter=async()=>{try{await signInWithEmailAndPassword(auth,email.value,pass.value);msg.textContent="✅ Connecté"}catch(e){msg.textContent="Erreur : "+e.code}};
+let user=null,profil=null,positionGPS="",monIP="",produitsAdmin=[];
+fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(d=>monIP=d.ip).catch(()=>{});
+const vitrineDefaut=[
+["Routeur Airtel illimité 30 jours",49,"Internet illimité, livraison partout","https://rukminim2.flixcart.com/image/1600/1600/xif0q/datacard/g/m/4/e5573s-606-unlocked-router-all-sim-supported-airtel-original-imah5m5z78dgkaeb.jpeg?q=80"],
+["Bitcoin BTC",0,"Achat et vente de cryptomonnaies","https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800"],
+["Ethereum ETH - BNB - USDT",0,"Toutes les grandes cryptomonnaies","https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=800"],
+["Vêtements luxueux",0,"Homme et femme, qualité premium","https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"],
+["Livraison KEPHAN BUSINESS",0,"Notre livreur à moto livre partout","livraison.jpg"],
+["Véhicules luxueux",0,"Voitures de luxe type Ferrari, sur commande","https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800"],
+["Formalisation d'entreprise",0,"RCCM et documents administratifs","https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800"],
+["Parcelles",0,"Terrains et parcelles vérifiés","https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"]];
+function carte(p){return `<div class="card"><img src="${p[3]||''}" onerror="this.src='https://images.unsplash.com/photo-1526367790999-0150786686a2?w=800'"><h3>${p[0]}</h3><p>${p[2]||''}</p><p><b>${p[1]?p[1]+' $':'Prix à discuter'}</b></p><button class="green" onclick="ecrire('Bonjour KEPHAN BUSINESS, je suis intéressé par : ${p[0]}')">💬 WhatsApp</button><button class="telegram" onclick="telegram('Bonjour KEPHAN BUSINESS')">✈️ Telegram</button><button onclick="acheter('${p[0]}',${p[1]||0})">Acheter</button></div>`}
+function afficher(){let v=vitrineDefaut.concat(produitsAdmin.filter(p=>p.visible==="vitrine").map(p=>[p.nom,p.prix,p.desc,p.image]));
+document.getElementById('vitrine').innerHTML=v.map(carte).join('');
+document.getElementById('produits').innerHTML=v.concat(produitsAdmin.filter(p=>p.visible!=="vitrine").map(p=>[p.nom,p.prix,p.desc,p.image])).map(carte).join('')}
+afficher();onSnapshot(collection(db,"produitsSite"),s=>{produitsAdmin=s.docs.map(d=>d.data());afficher()});
+function journal(a){if(user)addDoc(collection(db,"activites"),{email:user.email,action:a,ip:monIP,date:new Date().toISOString()}).catch(()=>{})}
+function passFort(p){return p.length>=8&&/[A-Z]/.test(p)&&/[a-z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p)}
+pass.oninput=()=>{forcePass.textContent=passFort(pass.value)?"✅ Mot de passe très fort":"⚠️ Ajoute majuscule, minuscule, chiffre et symbole (. ! @), 8 caractères minimum"};
+function identifiant(){return modeInscription.value==="tel"?(codePays.value+tel.value).replace("+","")+"@kephanbusiness.cd":email.value}
+window.gps=()=>navigator.geolocation.getCurrentPosition(p=>{positionGPS=p.coords.latitude+","+p.coords.longitude;gpsMsg.textContent="📍 Position reçue ✅"},()=>gpsMsg.textContent="Position refusée, écris bien ton adresse.");
+window.ecrire=t=>{journal("WhatsApp : "+t);location.href="https://wa.me/243977434860?text="+encodeURIComponent(t)};
+window.telegram=t=>{journal("Telegram");location.href="https://t.me/+243977434860"};
+function verifie(){if(!user){alert("Crée ton compte et connecte-toi d'abord");return false}if(user.email==="kephan122@gmail.com")return true;if(!profil||profil.statut!=="validé"){alert("⏳ Compte en attente de validation.");return false}return true}
+window.acheter=async(n,p)=>{journal("Acheter : "+n);if(!verifie())return;await addDoc(collection(db,"commandes"),{produit:n,prix:p,email:user.email,nom:profil?profil.nom:"",tel:profil?profil.tel:"",pays:profil?profil.pays:"",ville:profil?profil.ville:"",adresse:profil?profil.adresse:"",gps:positionGPS||(profil?profil.gps:""),ip:monIP,date:new Date().toISOString()});alert("✅ Commande envoyée")};
+window.echange=async()=>{await addDoc(collection(db,"echanges"),{montant:+echMontant.value,sens:echDe.value,email:user.email,ip:monIP,date:new Date().toISOString()});alert("✅ Demande envoyée")};
+window.virement=async()=>{await addDoc(collection(db,"virements"),{banque:vBanque.value,nomCompte:vNom.value,montant:+vMontant.value,monnaie:vMonnaie.value,reference:vRef.value,dateVirement:vDate.value,email:user.email,uid:user.uid,ip:monIP,statut:"en attente",date:new Date().toISOString()});msgVirement.textContent="⏳ En attente de vérification et d'approbation."};
+window.inscrire=async()=>{if(!passFort(pass.value))return alert("⚠️ Mot de passe trop faible : majuscule, minuscule, chiffre, symbole (. ! @), 8 caractères minimum.");try{let u=await createUserWithEmailAndPassword(auth,identifiant(),pass.value);await setDoc(doc(db,"clients",u.user.uid),{nom:nom.value,tel:codePays.value+tel.value,email:email.value,mode:modeInscription.value,pays:pays.value,ville:ville.value,adresse:adresse.value,gps:positionGPS,ip:monIP,credits:0,statut:"en attente",date:new Date().toISOString()});msg.textContent="⏳ Compte créé. En attente de validation."}catch(e){msg.textContent="Erreur : "+e.code}};
+window.connecter=async()=>{try{await signInWithEmailAndPassword(auth,identifiant(),pass.value)}catch(e){msg.textContent="Erreur : "+e.code}};
+window.motDePasseOublie=async()=>{await addDoc(collection(db,"demandesReset"),{email:identifiant(),ip:monIP,statut:"en attente",date:new Date().toISOString()});msg.textContent="⏳ Demande envoyée à l'administration pour approbation."};
 window.deconnecter=()=>signOut(auth);
-onAuthStateChanged(auth,async u=>{user=u;if(!u){solde.textContent="";admin.style.display="none";return}
-let d=await getDoc(doc(db,"clients",u.uid));if(!d.exists())await setDoc(doc(db,"clients",u.uid),{email:u.email,credits:0});
-d=await getDoc(doc(db,"clients",u.uid));solde.textContent="👤 "+u.email+" | 🪙 "+(d.data().credits||0)+" crédits";
-if(u.email==="kephan122@gmail.com"){admin.style.display="block";chargerAdmin()}});
-window.recharger=async()=>{if(!user)return alert("Connecte-toi d'abord");await addDoc(collection(db,"recharges"),{email:user.email,uid:user.uid,montant:+montant.value,reference:reference.value,statut:"en attente",date:new Date().toISOString()});msgCredit.textContent="⏳ En attente de validation par l'admin"};
-window.revendre=async()=>{if(!user)return alert("Connecte-toi d'abord");let c=+vente.value;await addDoc(collection(db,"reventesCredits"),{email:user.email,credits:c,aRecevoir:c*0.9,statut:"en attente",date:new Date().toISOString()});msgCredit.textContent="⏳ Tu recevras "+(c*0.9)+"$ après validation"};
-async function chargerAdmin(){let s=await getDocs(collection(db,"recharges"));demandes.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">${x.email} - ${x.montant}$ - Réf ${x.reference} - ${x.statut}${x.statut==="en attente"?`<button onclick="valider('${d.id}','${x.uid}',${x.montant})">Valider</button>`:""}</div>`}).join('')||"Aucune recharge"}
-window.valider=async(id,uid,m)=>{await updateDoc(doc(db,"clients",uid),{credits:increment(m)});await updateDoc(doc(db,"recharges",id),{statut:"validé"});alert("Crédits ajoutés");chargerAdmin()};
-window.repondre=()=>{let q=question.value.toLowerCase();chat.innerHTML+=`<p class="me">${question.value}</p>`;let r="Je transmets à l'administration. Écris prix, routeur, livraison, crédits ou crypto, ou clique WhatsApp si tu n'es pas satisfait.";
-if(q.includes("routeur"))r="Routeur Airtel illimité 30 jours : 49$ ou 49 crédits. Livraison à Kolwezi : 10 000 FC.";
-else if(q.includes("livraison"))r="Livraison à Kolwezi : 10 000 FC.";
-else if(q.includes("crédit")||q.includes("credit"))r="1 crédit = 1$. Recharge par Airtel Money au 0977 434 860, puis entre la référence du SMS dans Mes crédits.";
-else if(q.includes("crypto")||q.includes("usdt")||q.includes("bitcoin"))r="Regarde l'espace Crypto plus bas, prix en temps réel +5%. Pour acheter, passe par l'administration.";
-else if(q.includes("prix"))r="Routeur Airtel : 49$. Pour les autres produits, dis-moi lequel tu veux.";
+window.changerPass=async()=>{if(!passFort(nouveauPass.value))return alert("⚠️ Nouveau mot de passe trop faible.");try{await updatePassword(user,nouveauPass.value);journal("Mot de passe modifié");alert("✅ Mot de passe modifié")}catch(e){alert("Reconnecte-toi d'abord, puis réessaie.")}};
+window.demanderChangement=async()=>{await addDoc(collection(db,"changements"),{email:user.email,demande:changement.value,ip:monIP,statut:"en attente",date:new Date().toISOString()});alert("✅ Demande envoyée, l'administration va approuver")};
+window.envoyerPhoto=(inputId,champ)=>{let f=document.getElementById(inputId).files[0];if(!f||!user)return alert("Choisis une photo");let img=new Image();img.onload=async()=>{let c=document.createElement("canvas");let r=Math.min(1,300/img.width);c.width=img.width*r;c.height=img.height*r;c.getContext("2d").drawImage(img,0,0,c.width,c.height);let maj={};maj[champ]=c.toDataURL("image/jpeg",0.7);if(champ==="photoVisage")maj.verifVisage="en attente";await updateDoc(doc(db,"clients",user.uid),maj);journal("Photo : "+champ);alert("✅ Photo envoyée")};img.src=URL.createObjectURL(f)};
+onAuthStateChanged(auth,u=>{user=u;if(!u){solde.textContent="";admin.style.display="none";prive.style.display="none";profilZone.style.display="none";profil=null;return}
+journal("Connexion");profilZone.style.display="block";
+onSnapshot(doc(db,"clients",u.uid),async d=>{if(!d.exists()){await setDoc(doc(db,"clients",u.uid),{email:u.email,credits:0,ip:monIP,statut:u.email==="kephan122@gmail.com"?"validé":"en attente"});return}
+profil=d.data();solde.textContent="👤 "+u.email+" | 🪙 "+(profil.credits||0)+" crédits | "+(profil.statut==="validé"?"✅ Vérifié":"⏳ En attente");
+prive.style.display=(profil.statut==="validé"||u.email==="kephan122@gmail.com")?"block":"none";
+if(profil.photoProfil){maPhoto.src=profil.photoProfil;maPhoto.style.display="block"}
+verifZone.style.display=profil.demandeVerif?"block":"none"});
+if(u.email==="kephan122@gmail.com"){admin.style.display="block";adminTempsReel()}});
+window.ajouterProduit=async()=>{await addDoc(collection(db,"produitsSite"),{nom:pNom.value,prix:+pPrix.value,desc:pDesc.value,image:pImage.value,visible:pVisible.value});alert("✅ Produit publié")};
+function adminTempsReel(){
+onSnapshot(collection(db,"clients"),s=>{clientsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">${x.photoProfil?`<img class="avatar" src="${x.photoProfil}">`:""}<br><b>${x.nom||""}</b><br>${x.email||""} 📞 ${x.tel||""}<br>🌍 ${x.pays||""} - ${x.ville||""}<br>🏠 ${x.adresse||""}<br>${x.gps?`<a href="https://maps.google.com/?q=${x.gps}" target="_blank">📍 GPS</a>`:""} IP : ${x.ip||""}<br>Statut : ${x.statut||"en attente"} | Visage : ${x.verifVisage||"non demandé"}${x.photoVisage?`<br><img class="avatar" src="${x.photoVisage}">`:""}${x.statut!=="validé"?`<button class="green" onclick="validerClient('${d.id}')">✅ Valider</button>`:""}<button class="gold" onclick="demanderVerif('${d.id}')">🪪 Demander vérification faciale</button>${x.verifVisage==="en attente"?`<button class="green" onclick="validerVisage('${d.id}')">✅ Visage vérifié</button>`:""}</div>`}).join('')||"Aucun client"});
+onSnapshot(collection(db,"demandesReset"),s=>{resetAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🔔 ${x.email}<br>IP : ${x.ip||""} - ${x.statut}${x.statut==="en attente"?`<button class="green" onclick="approuverReset('${d.id}','${x.email}')">✅ Approuver et envoyer le lien</button>`:""}</div>`}).join('')||"Aucune demande"});
+onSnapshot(collection(db,"changements"),s=>{changementsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">✏️ ${x.email}<br>${x.demande}<br>${x.statut}</div>`}).join('')||"Aucune demande"});
+onSnapshot(collection(db,"commandes"),s=>{commandesAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🔔 <b>${x.produit}</b> - ${x.prix}$<br>${x.nom||""} ${x.email} 📞 ${x.tel||""}<br>🌍 ${x.pays||""} - ${x.ville||""} - ${x.adresse||""}<br>IP : ${x.ip||""}</div>`}).join('')||"Aucune commande"});
+onSnapshot(collection(db,"virements"),s=>{virementsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🏦 <b>${x.montant} ${x.monnaie}</b> - ${x.banque}<br>${x.nomCompte} - Réf ${x.reference}<br>${x.email} - ${x.statut}${x.statut==="en attente"?`<button class="green" onclick="approuver('${d.id}','${x.uid}',${x.montant},'${x.monnaie}')">✅ Approuver, ajouter les crédits</button>`:""}</div>`}).join('')||"Aucun virement"});
+onSnapshot(collection(db,"echanges"),s=>{echangesAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">💱 ${x.montant} - ${x.sens}<br>${x.email}</div>`}).join('')||"Aucun échange"});
+onSnapshot(collection(db,"activites"),s=>{activitesAdmin.innerHTML=s.docs.slice(-30).reverse().map(d=>{let x=d.data();return `<div class="card">${x.date}<br>${x.email}<br>${x.action}<br>IP : ${x.ip||""}</div>`}).join('')||"Aucune activité"})}
+window.validerClient=async id=>updateDoc(doc(db,"clients",id),{statut:"validé"});
+window.demanderVerif=async id=>updateDoc(doc(db,"clients",id),{demandeVerif:true,verifVisage:"demandée"});
+window.validerVisage=async id=>updateDoc(doc(db,"clients",id),{verifVisage:"vérifié",demandeVerif:false});
+window.approuverReset=async(id,e)=>{await sendPasswordResetEmail(auth,e);await updateDoc(doc(db,"demandesReset",id),{statut:"approuvé"});alert("✅ Lien envoyé")};
+window.approuver=async(id,uid,m,monnaie)=>{let c=monnaie==="USD"?m:+(prompt("Combien de crédits ajouter ?")||0);await updateDoc(doc(db,"clients",uid),{credits:increment(c)});await updateDoc(doc(db,"virements",id),{statut:"approuvé"});alert("✅ Crédits ajoutés")};
+window.repondre=()=>{let q=question.value.toLowerCase();journal("Assistance : "+question.value);chat.innerHTML+=`<p class="me">${question.value}</p>`;let r="Le service client peut t'aider sur WhatsApp ou Telegram.";
+if(q.includes("livraison"))r="Notre livreur livre partout en RDC et à l'international.";
+else if(q.includes("paiement")||q.includes("virement"))r="Virements sur tous les comptes bancaires, après validation de ton compte.";
+else if(q.includes("crypto"))r="Bitcoin, Ethereum, BNB, USDT : connecte-toi pour les prix en temps réel.";
 chat.innerHTML+=`<p>🤖 ${r}</p>`;chat.scrollTop=9999;question.value=""};
-const coins=[["tether","USDT"],["bitcoin","BTC"],["ethereum","ETH"],["binancecoin","BNB"],["solana","SOL"],["ripple","XRP"],["dogecoin","DOGE"],["tron","TRX"],["litecoin","LTC"],["cardano","ADA"]];
+const coins=[["tether","USDT"],["bitcoin","BTC"],["ethereum","ETH"],["binancecoin","BNB"],["solana","SOL"],["ripple","XRP"]];
 fetch("https://api.coingecko.com/api/v3/simple/price?ids="+coins.map(c=>c[0]).join(",")+"&vs_currencies=usd").then(r=>r.json()).then(d=>{
-crypto.innerHTML=coins.map(c=>{let p=d[c[0]].usd;return `<div class="card"><b>${c[1]}</b> : ${p}$<br>Achat KEPHAN : ${(p*1.05).toFixed(4)}$ | Revente : ${(p*0.95).toFixed(4)}$<button onclick="acheter('Crypto ${c[1]}',${(p*1.05).toFixed(4)})">Acheter via l'administration</button></div>`}).join('')}).catch(()=>crypto.textContent="Prix crypto indisponibles, réessaie.");
+crypto.innerHTML=coins.map(c=>{let p=d[c[0]].usd;return `<div class="card"><b>${c[1]}</b> : ${p}$<br>Achat : ${(p*1.05).toFixed(4)}$<button onclick="acheter('Crypto ${c[1]}',${(p*1.05).toFixed(4)})">Acheter</button></div>`}).join('')}).catch(()=>crypto.textContent="Prix indisponibles.");
 </script></body></html>
