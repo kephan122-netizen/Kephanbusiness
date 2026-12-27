@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEPHAN BUSINESS</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6fb;color:#111}header{background:#0b2a6b;color:#fff;padding:24px;text-align:center}
+section{padding:14px}.box,.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{background:#0b2a6b;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin:4px 0}
+.green{background:#25D366}.gold{background:#b8860b}input,textarea{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
+#chat{height:220px;overflow:auto;background:#eef2ff;border-radius:12px;padding:10px}.me{text-align:right;color:#0b2a6b;font-weight:bold}
+</style></head><body>
+<header><h1>KEPHAN BUSINESS</h1><p>Kolwezi - 0977 434 860 / 0991 000 049</p><p id="solde"></p></header>
+
+<section><div class="box"><h2>Mon compte</h2>
+<input id="nom" placeholder="Nom complet"><input id="tel" placeholder="Téléphone WhatsApp">
+<input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Mot de passe">
+<button onclick="inscrire()">Créer mon compte</button>
+<button class="gold" onclick="connecter()">Se connecter</button>
+<button onclick="deconnecter()">Se déconnecter</button><p id="msg"></p></div></section>
+
+<section><div class="box"><h2>💬 Assistance KEPHAN</h2><div id="chat"></div>
+<input id="question" placeholder="Écris : prix, routeur, livraison, crédits, crypto...">
+<button onclick="repondre()">Envoyer</button>
+<button class="green" onclick="location.href='https://wa.me/243977434860'">Pas satisfait ? WhatsApp</button></div></section>
+
+<section><h2>Nos produits</h2><div class="grid" id="produits"></div></section>
+
+<section><div class="box"><h2>🪙 Mes crédits</h2><p>1 crédit = 1$. Recharge par Airtel Money : <b>0977 434 860</b></p>
+<input id="montant" type="number" placeholder="Montant envoyé en $">
+<input id="reference" placeholder="Référence du SMS de paiement">
+<button onclick="recharger()">J'ai payé, demander mes crédits</button>
+<input id="vente" type="number" placeholder="Crédits à revendre (-10%)">
+<button class="gold" onclick="revendre()">Revendre mes crédits</button><p id="msgCredit"></p></div></section>
+
+<section><div class="box"><h2>₿ Crypto en temps réel</h2><p>Achat : prix +5% | Revente : prix -5%. Passe par l'administration pour acheter.</p>
+<div id="crypto">Chargement des prix...</div></div></section>
+
+<section id="admin" style="display:none"><div class="box"><h2>👑 Admin</h2><div id="demandes"></div></div></section>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,updateDoc,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let user=null;
+const produits=[["Routeur Airtel illimité 30 jours",49],["Produits Airtel",0],["Vêtements",0],["Véhicules",0],["Parcelles",0],["Formalisation d'entreprise",0]];
+produitsEl();
+function produitsEl(){document.getElementById('produits').innerHTML=produits.map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]?p[1]+' $ / '+p[1]+' crédits':'Prix à discuter'}</p><p>Statut : Disponible</p><button onclick="acheter('${p[0]}',${p[1]})">Acheter</button><button class="gold" onclick="investir('${p[0]}',${p[1]})">Vendre / Investir -10%</button></div>`).join('')}
+window.acheter=async(n,p)=>{if(!user)return alert("Connecte-toi d'abord");await addDoc(collection(db,"commandes"),{produit:n,prix:p,email:user.email,statut:"en attente",date:new Date().toISOString()});alert("Demande envoyée à l'administration")};
+window.investir=async(n,p)=>{if(!user)return alert("Connecte-toi d'abord");await addDoc(collection(db,"investissements"),{produit:n,prix:p,prixInvestisseur:p*0.9,email:user.email,statut:"en attente",date:new Date().toISOString()});alert("Demande d'investissement envoyée")};
+window.inscrire=async()=>{try{let u=await createUserWithEmailAndPassword(auth,email.value,pass.value);await setDoc(doc(db,"clients",u.user.uid),{nom:nom.value,tel:tel.value,email:email.value,credits:0});msg.textContent="✅ Compte créé"}catch(e){msg.textContent="Erreur : "+e.code}};
+window.connecter=async()=>{try{await signInWithEmailAndPassword(auth,email.value,pass.value);msg.textContent="✅ Connecté"}catch(e){msg.textContent="Erreur : "+e.code}};
+window.deconnecter=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{user=u;if(!u){solde.textContent="";admin.style.display="none";return}
+let d=await getDoc(doc(db,"clients",u.uid));if(!d.exists())await setDoc(doc(db,"clients",u.uid),{email:u.email,credits:0});
+d=await getDoc(doc(db,"clients",u.uid));solde.textContent="👤 "+u.email+" | 🪙 "+(d.data().credits||0)+" crédits";
+if(u.email==="kephan122@gmail.com"){admin.style.display="block";chargerAdmin()}});
+window.recharger=async()=>{if(!user)return alert("Connecte-toi d'abord");await addDoc(collection(db,"recharges"),{email:user.email,uid:user.uid,montant:+montant.value,reference:reference.value,statut:"en attente",date:new Date().toISOString()});msgCredit.textContent="⏳ En attente de validation par l'admin"};
+window.revendre=async()=>{if(!user)return alert("Connecte-toi d'abord");let c=+vente.value;await addDoc(collection(db,"reventesCredits"),{email:user.email,credits:c,aRecevoir:c*0.9,statut:"en attente",date:new Date().toISOString()});msgCredit.textContent="⏳ Tu recevras "+(c*0.9)+"$ après validation"};
+async function chargerAdmin(){let s=await getDocs(collection(db,"recharges"));demandes.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">${x.email} - ${x.montant}$ - Réf ${x.reference} - ${x.statut}${x.statut==="en attente"?`<button onclick="valider('${d.id}','${x.uid}',${x.montant})">Valider</button>`:""}</div>`}).join('')||"Aucune recharge"}
+window.valider=async(id,uid,m)=>{await updateDoc(doc(db,"clients",uid),{credits:increment(m)});await updateDoc(doc(db,"recharges",id),{statut:"validé"});alert("Crédits ajoutés");chargerAdmin()};
+window.repondre=()=>{let q=question.value.toLowerCase();chat.innerHTML+=`<p class="me">${question.value}</p>`;let r="Je transmets à l'administration. Écris prix, routeur, livraison, crédits ou crypto, ou clique WhatsApp si tu n'es pas satisfait.";
+if(q.includes("routeur"))r="Routeur Airtel illimité 30 jours : 49$ ou 49 crédits. Livraison à Kolwezi : 10 000 FC.";
+else if(q.includes("livraison"))r="Livraison à Kolwezi : 10 000 FC.";
+else if(q.includes("crédit")||q.includes("credit"))r="1 crédit = 1$. Recharge par Airtel Money au 0977 434 860, puis entre la référence du SMS dans Mes crédits.";
+else if(q.includes("crypto")||q.includes("usdt")||q.includes("bitcoin"))r="Regarde l'espace Crypto plus bas, prix en temps réel +5%. Pour acheter, passe par l'administration.";
+else if(q.includes("prix"))r="Routeur Airtel : 49$. Pour les autres produits, dis-moi lequel tu veux.";
+chat.innerHTML+=`<p>🤖 ${r}</p>`;chat.scrollTop=9999;question.value=""};
+const coins=[["tether","USDT"],["bitcoin","BTC"],["ethereum","ETH"],["binancecoin","BNB"],["solana","SOL"],["ripple","XRP"],["dogecoin","DOGE"],["tron","TRX"],["litecoin","LTC"],["cardano","ADA"]];
+fetch("https://api.coingecko.com/api/v3/simple/price?ids="+coins.map(c=>c[0]).join(",")+"&vs_currencies=usd").then(r=>r.json()).then(d=>{
+crypto.innerHTML=coins.map(c=>{let p=d[c[0]].usd;return `<div class="card"><b>${c[1]}</b> : ${p}$<br>Achat KEPHAN : ${(p*1.05).toFixed(4)}$ | Revente : ${(p*0.95).toFixed(4)}$<button onclick="acheter('Crypto ${c[1]}',${(p*1.05).toFixed(4)})">Acheter via l'administration</button></div>`}).join('')}).catch(()=>crypto.textContent="Prix crypto indisponibles, réessaie.");
+</script></body></html>
