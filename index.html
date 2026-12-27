@@ -1,7 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ÉTABLISSEMENT KEPHAN BUSINESS - Kolwezi</title>
-<meta name="description" content="ÉTABLISSEMENT KEPHAN BUSINESS, Kolwezi. RCCM CD/KNM/RCCM/26-A-12538.">
 <style>body{font-family:Arial;margin:0;background:#0a0a0a}
 body::before{content:"";position:fixed;inset:0;background:url("85b99f97-dddd-a9e5-536f-e979cbc28efa.jpeg") center/320px no-repeat;opacity:.14;pointer-events:none;z-index:0}
 header,section{position:relative;z-index:1}
@@ -13,20 +12,19 @@ section{padding:14px}.box,.card{background:rgba(255,255,255,.96);border-radius:1
 h2{color:#ffd700;text-shadow:0 1px 2px #000}.box h2{color:#8a6d00;text-shadow:none}
 button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:14px;border-radius:12px;width:100%;font-weight:bold;margin:4px 0;font-size:15px}
 .green{background:#25D366;color:#fff;border:0}.gold{background:linear-gradient(135deg,#b8860b,#ffd700);color:#000;border:0}
-.airtel{background:#e40000;color:#fff;border:0;font-size:17px}
+.airtel{background:#e40000;color:#fff;border:0}.credit{background:#6a1b9a;color:#fff;border:0;font-size:16px}
+.rachat{background:#00695c;color:#fff;border:0;font-size:16px}
 input,textarea,select{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
-input[type=checkbox]{width:auto;transform:scale(1.5);margin:10px}
+input[type=checkbox]{width:auto;transform:scale(1.6);margin:10px}
 img.prod{width:100%;height:210px;object-fit:cover;border-radius:12px}
 .gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:10px}
 .badge{background:#e8f8ee;color:#137333;padding:6px 10px;border-radius:20px;font-weight:bold;display:inline-block}
 #facture{background:#fff;padding:18px;border:2px solid #b8860b;border-radius:12px}
 .contrat{background:#fffdf0;border:2px solid #b8860b;border-radius:12px;padding:16px;line-height:1.6}</style></head><body>
-<header><img src="85b99f97-dddd-a9e5-536f-e979cbc28efa.jpeg" alt="ÉTABLISSEMENT KEPHAN BUSINESS">
-<h1>ÉTABLISSEMENT KEPHAN BUSINESS</h1>
-<p style="color:#fff">Kolwezi - RCCM : CD/KNM/RCCM/26-A-12538<br>Routeurs Airtel, cryptomonnaies, livraison, formalisation</p></header>
+<header><img src="85b99f97-dddd-a9e5-536f-e979cbc28efa.jpeg" alt="EKB">
+<h1>ÉTABLISSEMENT KEPHAN BUSINESS</h1><p style="color:#fff">Kolwezi - RCCM : CD/KNM/RCCM/26-A-12538</p></header>
 <div id="presentation">
-<section><div class="rouge">🔴 POUR COMMANDER, INSCRIS-TOI D'ABORD 🔴<br>
-<span style="font-size:15px;font-weight:normal">Regarde nos produits, puis descends t'inscrire pour rentrer dans le marché et commander.</span></div>
+<section><div class="rouge">🔴 POUR COMMANDER, INSCRIS-TOI D'ABORD 🔴</div>
 <h2>🛍️ Nos 5 produits</h2><div id="vitrine">Chargement...</div></section>
 <section id="zoneConnexion"><div class="box"><h2>🔐 Connexion</h2>
 <input id="email" placeholder="Email" autocomplete="off"><input id="pass" type="password" placeholder="Mot de passe" autocomplete="off">
@@ -36,71 +34,71 @@ img.prod{width:100%;height:210px;object-fit:cover;border-radius:12px}
 <div class="box" id="inscription" style="display:none"><h2>📝 Inscription</h2>
 <input id="nom" placeholder="Nom complet"><input id="tel" placeholder="Téléphone WhatsApp">
 <input id="email2" placeholder="Email"><input id="pass2" type="password" placeholder="Mot de passe fort">
-<button class="gold" onclick="inscrire()">Créer mon compte et rentrer</button><p id="msg2"></p></div>
+<button class="gold" onclick="inscrire()">Créer mon compte</button><p id="msg2"></p></div>
 <div class="box" id="oubli" style="display:none"><h2>🔑 Mot de passe oublié</h2>
-<input id="email3" placeholder="Ton email">
-<button class="gold" onclick="oublie()">Recevoir le lien de réinitialisation</button><p id="msg3"></p></div>
+<input id="email3" placeholder="Ton email"><button class="gold" onclick="oublie()">Recevoir le lien</button><p id="msg3"></p></div>
 </section></div>
 <div id="application" style="display:none">
-<section><div class="box"><h2 id="bienvenue"></h2><p id="badgeIdentite"></p><p id="badgeVendeur"></p>
-<p>🪙 Mon solde : <b id="monSolde">0 $</b></p>
-<button onclick="ouvrirApp('produits')">🛍️ Le marché : tous les produits</button>
-<button onclick="ouvrirApp('credits')">🪙 Mes crédits : recharger avec Airtel Money</button>
-<button onclick="ouvrirApp('commandes')">🧾 Mes commandes, preuves et factures</button>
-<button onclick="ouvrirApp('historique')">📜 Historique d'achat</button>
-<button onclick="ouvrirApp('messages')">🔔 Notifications et messages</button>
-<button onclick="ouvrirApp('publier')">🤝 Devenir vendeur / Publier ma marchandise</button>
+<section><div class="box"><h2 id="bienvenue"></h2><p id="badgeIdentite"></p><p id="badgeVendeur"></p><p id="badgeRevendeur"></p>
+<p>🪙 Solde : <b id="monSolde">0 $</b></p>
+<button onclick="ouvrirApp('produits')">🛍️ Le marché : cash, crédit, rachat</button>
+<button onclick="ouvrirApp('profil')">👤 Mon profil / Devenir revendeur</button>
+<button onclick="ouvrirApp('credits')">🪙 Recharger Airtel Money</button>
+<button onclick="ouvrirApp('mesDemandes')">💳 Mes crédits et rachats</button>
+<button onclick="ouvrirApp('commandes')">🧾 Mes commandes et factures</button>
+<button onclick="ouvrirApp('messages')">🔔 Notifications</button>
+<button onclick="ouvrirApp('publier')">🤝 Devenir vendeur / Ma marchandise</button>
 <button onclick="ouvrirApp('paiement')">📌 Adresses de paiement</button>
 <button class="gold" onclick="deconnecter()">🚪 Se déconnecter définitivement</button></div></section>
-<section id="app-produits" class="pageApp"><h2>🛍️ Le marché, appuie sur un produit</h2>
-<div id="produits"></div><div id="detail"></div>
-<hr><h2>🤝 Nos actions, nos ventes, la confiance</h2>
+<section id="app-profil" class="pageApp" style="display:none"><div class="box">
+<h2>👤 Mon profil</h2><div id="infosProfil"></div><hr>
+<h2>🔄 Devenir revendeur sur notre site</h2>
+<p>Si tu veux revendre nos produits sur notre propre site, coche la case et envoie. L'administrateur examine ta demande et valide.</p>
+<p><input type="checkbox" id="veutRevendeur"> <b>Je veux devenir revendeur dans ÉTABLISSEMENT KEPHAN BUSINESS</b></p>
+<input id="adresseRevendeur" placeholder="Ton adresse / lieu de revente">
+<textarea id="motifRevendeur" placeholder="Comment tu comptes revendre"></textarea>
+<button class="rachat" onclick="demanderRevendeur()">🔄 Envoyer ma demande de revendeur</button>
+<p id="msgRevendeur"></p></div></section>
+<section id="app-produits" class="pageApp"><h2>🛍️ Le marché</h2><div id="produits"></div><div id="detail"></div>
+<hr><h2>🤝 Nos ventes, la confiance</h2>
 <div class="vert">📦 COMMANDES EN COURS : <span id="nbEnCours">...</span></div>
-<div class="box"><h2>📦 Commandes en cours</h2><div id="commandesPubliques">Chargement...</div></div>
-<div class="box"><h2>✅ Ventes déjà effectuées, colis reçus</h2><div id="achatsTermines">Chargement...</div>
-<p style="text-align:center;font-size:17px">🙏 <b>Merci à tous nos clients pour votre confiance !</b><br>ÉTABLISSEMENT KEPHAN BUSINESS vous remercie.</p></div></section>
+<div class="box"><h2>📦 En cours</h2><div id="commandesPubliques"></div></div>
+<div class="box"><h2>✅ Ventes effectuées</h2><div id="achatsTermines"></div>
+<p style="text-align:center">🙏 <b>Merci pour votre confiance !</b></p></div></section>
+<section id="app-mesDemandes" class="pageApp" style="display:none"><div class="box">
+<h2>💳 Mes crédits demandés</h2><div id="mesDemandesCredit"></div>
+<h2>🔄 Mes rachats demandés</h2><div id="mesDemandesRachat"></div></div></section>
 <section id="app-credits" class="pageApp" style="display:none"><div class="box">
-<h2>🪙 Mes crédits</h2><p>Mon solde actuel : <b id="soldeCredits">0 $</b></p>
-<hr><h2>📱 Recharger avec Airtel Money</h2>
-<p>Écris le numéro Airtel d'où l'argent va sortir, et le montant. Airtel va t'envoyer une demande, tu mettras seulement ton mot de passe.</p>
-<input id="numeroAirtel" placeholder="Ton numéro Airtel">
-<input id="montantCredits" type="number" placeholder="Montant en dollars, par exemple 49">
+<h2>🪙 Recharger</h2><p>Solde : <b id="soldeCredits">0 $</b></p>
+<input id="numeroAirtel" placeholder="Numéro Airtel"><input id="montantCredits" type="number" placeholder="Montant $">
 <button class="airtel" onclick="demanderRecharge()">📱 Payer avec Airtel Money</button>
-<p id="msgRecharge"></p><h2>Mes demandes de recharge</h2><div id="mesRecharges"></div></div></section>
-<section id="app-commandes" class="pageApp" style="display:none"><h2>🧾 Mes commandes</h2><div id="mesCommandes"></div>
+<p id="msgRecharge"></p><div id="mesRecharges"></div></div></section>
+<section id="app-commandes" class="pageApp" style="display:none"><h2>🧾 Mes commandes</h2>
+<p style="color:#fff">⏰ Sans paiement envoyé dans les 24 heures, la commande s'annule automatiquement.</p>
+<div id="mesCommandes"></div>
 <div id="zoneFacture" style="display:none"><div id="facture"></div>
-<button class="gold" onclick="imprimerFacture()">🖨️ Imprimer la facture</button>
-<button class="green" onclick="partagerFacture()">📤 Partager la facture</button>
-<button onclick="whatsappFacture()">💬 Envoyer la facture sur WhatsApp</button></div></section>
-<section id="app-historique" class="pageApp" style="display:none"><h2>📜 Historique d'achat</h2><div id="historique"></div></section>
+<button class="gold" onclick="imprimerFacture()">🖨️ Imprimer</button>
+<button class="green" onclick="partagerFacture()">📤 Partager</button>
+<button onclick="whatsappFacture()">💬 WhatsApp</button></div></section>
 <section id="app-messages" class="pageApp" style="display:none"><h2>🔔 Notifications</h2><div id="messages"></div></section>
 <section id="app-publier" class="pageApp" style="display:none">
-<div class="box" id="zoneContrat"><h2>🤝 Devenir vendeur : signer le contrat</h2>
-<div class="contrat"><h3 style="text-align:center">CONTRAT DE COLLABORATION COMMERCIALE</h3>
-<p>Entre <b>ÉTABLISSEMENT KEPHAN BUSINESS</b>, Kolwezi, RCCM : CD/KNM/RCCM/26-A-12538, et le vendeur soussigné.</p>
-<p>1. Le vendeur veut faire le business avec l'établissement et vendre sa marchandise dans son application.</p>
-<p>2. Le vendeur envoie sa marchandise à l'établissement. L'établissement confirme après avoir reçu la marchandise, puis la publie dans l'application.</p>
-<p>3. Une fois l'achat effectué par un client, <b>l'établissement reste avec 5 % du montant de la vente</b>, et le vendeur reçoit <b>95 %</b>.</p>
-<p>4. Le vendeur garantit que sa marchandise est vraie, en bon état, et que les photos et la description sont correctes.</p>
-<p>5. En cas de fraude ou de fausse marchandise, l'établissement peut bloquer le compte du vendeur.</p></div>
-<input id="signatureVendeur" placeholder="Écris ton nom complet pour signer">
-<input id="telVendeur" placeholder="Ton numéro de téléphone">
-<input id="adresseVendeur" placeholder="Ton adresse complète">
-<p><input type="checkbox" id="accepteContrat"> <b>J'ai lu et j'accepte le contrat, y compris les 5 % pour l'établissement.</b></p>
-<button class="gold" onclick="signerContrat()">✍️ Signer et envoyer à l'administrateur</button>
-<p id="msgContrat"></p></div>
-<div class="box" id="zonePublier" style="display:none"><h2>📦 Publier ma marchandise</h2>
-<p>✅ Contrat validé. Envoie ta marchandise, l'administrateur confirme après l'avoir reçue.</p>
-<input id="pNom" placeholder="Nom du produit"><input id="pPrix" type="number" placeholder="Prix de vente en $">
-<p id="calculCommission"></p>
-<input id="pEtat" placeholder="État physique : neuf, occasion...">
-<input id="pAutonomie" placeholder="Autonomie / caractéristiques">
-<textarea id="pDesc" placeholder="Description complète"></textarea>
+<div class="box" id="zoneContrat"><h2>🤝 Devenir vendeur : contrat 5 %</h2>
+<div class="contrat"><p>Entre <b>ÉTABLISSEMENT KEPHAN BUSINESS</b>, RCCM : CD/KNM/RCCM/26-A-12538, et le vendeur.</p>
+<p>Le vendeur envoie sa marchandise, l'établissement confirme après réception, puis publie.</p>
+<p>Sur chaque vente, <b>l'établissement reste avec 5 %</b>, le vendeur <b>95 %</b>.</p></div>
+<input id="signatureVendeur" placeholder="Nom complet pour signer">
+<input id="telVendeur" placeholder="Téléphone"><input id="adresseVendeur" placeholder="Adresse">
+<p><input type="checkbox" id="accepteContrat"> <b>J'accepte le contrat et les 5 %.</b></p>
+<button class="gold" onclick="signerContrat()">✍️ Signer et envoyer</button><p id="msgContrat"></p></div>
+<div class="box" id="zonePublier" style="display:none"><h2>📦 Ma marchandise</h2>
+<input id="pNom" placeholder="Nom"><input id="pPrix" type="number" placeholder="Prix $"><p id="calculCommission"></p>
+<input id="pEtat" placeholder="État"><input id="pAutonomie" placeholder="Autonomie">
+<textarea id="pDesc" placeholder="Description"></textarea>
 <p>Photo 1 :</p><input id="pPhoto1" type="file" accept="image/*">
 <p>Photo 2 :</p><input id="pPhoto2" type="file" accept="image/*">
 <p>Photo 3 :</p><input id="pPhoto3" type="file" accept="image/*">
-<button class="gold" onclick="publier()">Envoyer pour confirmation</button><p id="msgPub"></p></div></section>
-<section id="app-paiement" class="pageApp" style="display:none"><div class="box"><h2>📌 Adresses de paiement épinglées</h2><div id="adresses">Chargement...</div></div></section>
+<button class="gold" onclick="publier()">Envoyer</button><p id="msgPub"></p></div></section>
+<section id="app-paiement" class="pageApp" style="display:none"><div class="box"><h2>📌 Paiement</h2><div id="adresses"></div></div></section>
 </div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -109,176 +107,187 @@ import{getFirestore,collection,addDoc,doc,setDoc,updateDoc,onSnapshot,getDocs,qu
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 await setPersistence(auth,inMemoryPersistence);
-const RCCM="CD/KNM/RCCM/26-A-12538";const SERVEUR_AIRTEL="";
+const RCCM="CD/KNM/RCCM/26-A-12538",SERVEUR_AIRTEL="",DELAI_24H=24*60*60*1000;
 let moi=null,monProfil={},monDocId="",tousProduits=[],texteFacture="",connecteMaintenant=false;
 window.afficher=id=>{inscription.style.display=id==="inscription"?"block":"none";oubli.style.display=id==="oubli"?"block":"none"};
 window.ouvrirApp=p=>{document.querySelectorAll(".pageApp").forEach(x=>x.style.display="none");document.getElementById("app-"+p).style.display="block";window.scrollTo(0,0)};
-window.dehors=()=>{alert("🔴 Pour commander, inscris-toi d'abord, puis rentre dans le marché.");zoneConnexion.scrollIntoView({behavior:"smooth"});afficher('inscription')};
+window.dehors=()=>{alert("🔴 Inscris-toi d'abord.");zoneConnexion.scrollIntoView({behavior:"smooth"});afficher('inscription')};
 function fort(p){return p.length>=8&&/[A-Z]/.test(p)&&/[a-z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p)}
 function prenom(n){return (n||"Un client").trim().split(" ")[0]}
-pPrix.oninput=()=>{let p=+pPrix.value;calculCommission.innerHTML=p>0?
-"💰 Si ça se vend à <b>"+p+" $</b> : établissement 5 % = <b>"+(p*0.05).toFixed(2)+" $</b>, toi 95 % = <b>"+(p*0.95).toFixed(2)+" $</b>":""};
-window.signerContrat=async()=>{if(!signatureVendeur.value.trim()||!telVendeur.value.trim()||!adresseVendeur.value.trim())
-return msgContrat.textContent="⚠️ Écris ton nom pour signer, ton téléphone et ton adresse";
-if(!accepteContrat.checked)return msgContrat.textContent="⚠️ Coche « J'accepte le contrat »";
-await addDoc(collection(db,"demandesVendeur"),{nom:monProfil.nom||"",signature:signatureVendeur.value,
-tel:telVendeur.value,adresse:adresseVendeur.value,email:moi.email,commission:5,
-contrat:"Le vendeur accepte que ÉTABLISSEMENT KEPHAN BUSINESS reste avec 5 % de chaque vente.",
-statut:"En attente de validation",date:new Date().toLocaleString()});
+async function annulerExpirees(docs){for(let d of docs){let x=d.data();
+let debut=x.dateMs||Date.parse(x.date||"");
+if(debut&&Date.now()-debut>DELAI_24H&&x.statut==="En attente de paiement"&&!x.preuve&&!x.reference){
+await updateDoc(doc(db,"commandes",d.id),{statut:"❌ Annulée automatiquement, 24 h dépassées sans paiement",dateAnnulation:new Date().toLocaleString()}).catch(()=>{})}}}
+window.demanderRevendeur=async()=>{if(!veutRevendeur.checked)return msgRevendeur.textContent="⚠️ Coche la case revendeur";
+if(!adresseRevendeur.value.trim())return msgRevendeur.textContent="⚠️ Écris ton adresse / lieu de revente";
+await addDoc(collection(db,"demandesRevendeur"),{nom:monProfil.nom||"",email:moi.email,tel:monProfil.tel||"",
+adresse:adresseRevendeur.value,motif:motifRevendeur.value,statut:"En attente d'examen",date:new Date().toLocaleString()});
+if(monDocId)await updateDoc(doc(db,"clients",monDocId),{revendeurStatut:"En attente d'examen"});
+msgRevendeur.textContent="✅ Demande de revendeur envoyée, l'administrateur va examiner et valider"};
+pPrix.oninput=()=>{let p=+pPrix.value;calculCommission.innerHTML=p>0?"💰 5 % = <b>"+(p*0.05).toFixed(2)+" $</b>, toi 95 % = <b>"+(p*0.95).toFixed(2)+" $</b>":""};
+window.signerContrat=async()=>{if(!signatureVendeur.value||!telVendeur.value||!adresseVendeur.value)return msgContrat.textContent="⚠️ Remplis tout";
+if(!accepteContrat.checked)return msgContrat.textContent="⚠️ Coche J'accepte";
+await addDoc(collection(db,"demandesVendeur"),{nom:monProfil.nom||"",signature:signatureVendeur.value,tel:telVendeur.value,adresse:adresseVendeur.value,email:moi.email,commission:5,statut:"En attente de validation",date:new Date().toLocaleString()});
 if(monDocId)await updateDoc(doc(db,"clients",monDocId),{vendeurStatut:"En attente de validation"});
-msgContrat.innerHTML="✅ Contrat signé et envoyé. Attends la validation de l'administrateur."};
-window.demanderRecharge=async()=>{let numero=numeroAirtel.value.replace(/[^0-9+]/g,"");let montant=+montantCredits.value;
-if(numero.length<9)return msgRecharge.textContent="⚠️ Écris ton numéro Airtel complet";
-if(!montant||montant<=0)return msgRecharge.textContent="⚠️ Écris le montant en dollars";
-try{let demande=await addDoc(collection(db,"demandesRecharge"),{nom:monProfil.nom||"",email:moi.email,numeroAirtel:numero,montant:montant,statut:"En attente de paiement Airtel",date:new Date().toLocaleString()});
-if(SERVEUR_AIRTEL){msgRecharge.textContent="⏳ Envoi à Airtel, regarde ton téléphone...";
-let r=await fetch(SERVEUR_AIRTEL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({demandeId:demande.id,numeroAirtel:numero,montant:montant,email:moi.email})});
-let reponse=await r.json().catch(()=>({}));msgRecharge.textContent=reponse.message||"📱 Airtel t'a envoyé la demande, mets ton mot de passe"}
-else{msgRecharge.innerHTML="✅ Demande envoyée à l'administrateur : <b>"+montant+" $</b> depuis le <b>"+numero+"</b>."}}
-catch(e){msgRecharge.textContent="❌ Erreur : "+(e.code||e.message)}};
-onSnapshot(collection(db,"commandes"),s=>{let toutes=s.docs.map(d=>d.data());
-let enCours=toutes.filter(x=>x.statut!=="Livré"&&x.statut!=="Paiement refusé");
-let terminees=toutes.filter(x=>x.statut==="Livré");nbEnCours.textContent=enCours.length;
-commandesPubliques.innerHTML=enCours.map(x=>`<div class="card">📦 <b>${prenom(x.nom)}</b> a commandé : <b>${x.produit||""}</b><br>Statut : <b>${x.statut||"En cours"}</b><br>${x.date||""}</div>`).join('')||"Aucune commande en cours";
-achatsTermines.innerHTML=terminees.map(x=>`<div class="card">✅ <b>${prenom(x.nom)}</b> a reçu son colis : <b>${x.produit||""}</b><br>Paiement validé ✔️ - Colis reçu ✔️<br>${x.date||""}<br>🙏 Merci ${prenom(x.nom)} pour ta confiance !</div>`).join('')||"Les ventes effectuées s'afficheront ici"});
-window.inscrire=async()=>{if(!nom.value||!tel.value)return msg2.textContent="⚠️ Remplis ton nom et ton téléphone";
+msgContrat.textContent="✅ Contrat signé et envoyé"};
+window.demanderRecharge=async()=>{let numero=numeroAirtel.value.replace(/[^0-9+]/g,""),montant=+montantCredits.value;
+if(numero.length<9||!montant)return msgRecharge.textContent="⚠️ Numéro et montant";
+await addDoc(collection(db,"demandesRecharge"),{nom:monProfil.nom||"",email:moi.email,numeroAirtel:numero,montant:montant,statut:"En attente de paiement Airtel",date:new Date().toLocaleString()});
+msgRecharge.textContent="✅ Demande envoyée à l'administrateur"};
+onSnapshot(collection(db,"commandes"),async s=>{await annulerExpirees(s.docs);
+let t=s.docs.map(d=>d.data());
+let en=t.filter(x=>!x.statut.startsWith("Livré")&&!x.statut.includes("refusé")&&!x.statut.includes("Annulée"));
+let fin=t.filter(x=>x.statut==="Livré");nbEnCours.textContent=en.length;
+commandesPubliques.innerHTML=en.map(x=>`<div class="card">📦 <b>${prenom(x.nom)}</b> : ${x.produit||""}<br>${x.statut||""}</div>`).join('')||"Aucune";
+achatsTermines.innerHTML=fin.map(x=>`<div class="card">✅ <b>${prenom(x.nom)}</b> a reçu ${x.produit||""}<br>🙏 Merci !</div>`).join('')||"Bientôt"});
+window.inscrire=async()=>{if(!nom.value||!tel.value)return msg2.textContent="⚠️ Nom et téléphone";
 if(!fort(pass2.value))return msg2.textContent="⚠️ Mot de passe faible";
 try{connecteMaintenant=true;let u=await createUserWithEmailAndPassword(auth,email2.value.trim().toLowerCase(),pass2.value);
 await setDoc(doc(db,"clients",u.user.uid),{nom:nom.value,tel:tel.value,email:email2.value.trim().toLowerCase(),credits:0,statut:"en attente",identiteVerifiee:false});
-msg2.textContent="✅ Compte créé, bienvenue dans le marché"}catch(e){connecteMaintenant=false;msg2.textContent="Erreur : "+e.code}};
+msg2.textContent="✅ Compte créé"}catch(e){connecteMaintenant=false;msg2.textContent="Erreur : "+e.code}};
 window.connecter=async()=>{try{connecteMaintenant=true;await signInWithEmailAndPassword(auth,email.value.trim().toLowerCase(),pass.value)}
 catch(e){connecteMaintenant=false;msg.textContent="Erreur : "+e.code}};
 window.oublie=async()=>{try{await sendPasswordResetEmail(auth,email3.value.trim().toLowerCase());
-await addDoc(collection(db,"demandesReset"),{email:email3.value.trim().toLowerCase(),statut:"en attente"});
-msg3.textContent="✅ Lien envoyé"}catch(e){msg3.textContent="Erreur : "+e.code}};
-window.deconnecter=async()=>{connecteMaintenant=false;moi=null;await signOut(auth);
-alert("🚪 Déconnecté définitivement. Pour rentrer, réinsère ton email et ton mot de passe.");location.reload()};
-function lireImage(input){return new Promise(r=>{let f=input.files&&input.files[0];if(!f)return r("");
-let img=new Image();img.onload=()=>{let c=document.createElement("canvas");let ratio=Math.min(1,700/img.width);
+await addDoc(collection(db,"demandesReset"),{email:email3.value.trim().toLowerCase(),statut:"en attente"});msg3.textContent="✅ Lien envoyé"}
+catch(e){msg3.textContent="Erreur : "+e.code}};
+window.deconnecter=async()=>{connecteMaintenant=false;await signOut(auth);alert("🚪 Déconnecté définitivement.");location.reload()};
+function lireImage(i){return new Promise(r=>{let f=i.files&&i.files[0];if(!f)return r("");
+let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),ratio=Math.min(1,700/img.width);
 c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);
 c.getContext("2d").drawImage(img,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",0.6))};
 img.onerror=()=>r("");img.src=URL.createObjectURL(f)})}
-window.apercuPreuve=(input,id)=>{let f=input.files&&input.files[0];let zone=document.getElementById("apercu_"+id);
-if(!f){zone.innerHTML="";return}
-zone.innerHTML=`<p>✅ Capture choisie : <b>${f.name}</b></p><img class="prod" src="${URL.createObjectURL(f)}">`};
+window.apercuPreuve=(i,id)=>{let f=i.files&&i.files[0];document.getElementById("apercu_"+id).innerHTML=f?`<p>✅ Capture choisie</p><img class="prod" src="${URL.createObjectURL(f)}">`:""};
 function photos(x){return x.photos&&x.photos.length?x.photos.filter(Boolean):[x.image].filter(Boolean)}
 function carte(x,id,dedans){let p=photos(x);return `<div class="card" onclick="${dedans?`voirProduit('${id}')`:"dehors()"}" style="cursor:pointer">
-${p[0]?`<img class="prod" src="${p[0]}">`:""}<h3>${x.nom||""}</h3><p><b>${x.prix||0} $</b></p><p>${x.desc||""}</p>
-${x.etat?`<p>État : ${x.etat}</p>`:""}<p>${dedans?"👆 Appuie pour voir les 3 photos et commander":"🔴 Inscris-toi pour commander"}</p></div>`}
-onSnapshot(collection(db,"produitsEKB"),s=>{let liste=s.docs.map(d=>({id:d.id,...d.data()}));
-tousProduits=liste;let choisis=liste.filter(x=>x.vitrine);let cinq=(choisis.length?choisis:liste).slice(0,5);
-vitrine.innerHTML=cinq.map(x=>carte(x,x.id,false)).join('')||"Produits bientôt disponibles";
+${p[0]?`<img class="prod" src="${p[0]}">`:""}<h3>${x.nom||""}</h3><p><b>${x.prix||0} $</b></p>
+<p>${dedans?"💵 Cash 💳 Crédit 🔄 Rachat":"🔴 Inscris-toi"}</p></div>`}
+onSnapshot(collection(db,"produitsEKB"),s=>{let liste=s.docs.map(d=>({id:d.id,...d.data()}));tousProduits=liste;
+let c=liste.filter(x=>x.vitrine);vitrine.innerHTML=(c.length?c:liste).slice(0,5).map(x=>carte(x,x.id,false)).join('');
 produits.innerHTML=liste.map(x=>carte(x,x.id,true)).join('')});
 onSnapshot(query(collection(db,"produitsClients"),where("statut","==","validé")),s=>{
 s.docs.forEach(d=>{let x={id:d.id,...d.data()};if(!tousProduits.find(p=>p.id===x.id)){tousProduits.push(x);produits.innerHTML+=carte(x,x.id,true)}})});
+window.choisirOption=o=>{["cash","credit","rachat"].forEach(x=>document.getElementById("option-"+x).style.display=x===o?"block":"none")};
 window.voirProduit=id=>{let x=tousProduits.find(p=>p.id===id);if(!x)return;let p=photos(x);
 detail.innerHTML=`<div class="box"><h2>${x.nom}</h2>
-<div class="gal">${p.map(src=>`<img src="${src}" onclick="this.style.height='300px'">`).join('')}</div>
+<div class="gal">${p.map(src=>`<img src="${src}">`).join('')}</div>
 <p><b>Prix : ${x.prix||0} $</b></p><p>${x.desc||""}</p>
-${x.etat?`<p>🔍 État physique : <b>${x.etat}</b></p>`:""}
-${x.autonomie?`<p>🔋 Autonomie / caractéristiques : <b>${x.autonomie}</b></p>`:""}
-<hr><h2>📝 Tes renseignements avant la commande</h2>
-<input id="cNom" placeholder="Nom complet *" value="${monProfil.nom||""}">
-<input id="cTel" placeholder="Numéro de téléphone *" value="${monProfil.tel||""}">
-<input id="cAdresse" placeholder="Adresse complète *" value="${monProfil.adresse||""}">
-<input id="cQuartier" placeholder="Quartier *" value="${monProfil.quartier||""}">
-<input id="cAvenue" placeholder="Avenue et numéro *" value="${monProfil.avenue||""}">
-<input id="cVille" placeholder="Ville *" value="${monProfil.ville||"Kolwezi"}">
+${x.etat?`<p>État : <b>${x.etat}</b></p>`:""}${x.autonomie?`<p>Autonomie : <b>${x.autonomie}</b></p>`:""}
+<hr><h2>Choisis ton option</h2>
+<button class="gold" onclick="choisirOption('cash')">💵 Acheter en cash</button>
+<button class="credit" onclick="choisirOption('credit')">💳 Demander le crédit</button>
+<button class="rachat" onclick="choisirOption('rachat')">🔄 Racheter pour revendre</button>
+<div id="option-cash" style="display:none"><h2>💵 Cash</h2>
+<p>⏰ Paie dans les 24 heures, sinon la commande s'annule automatiquement.</p>
+<input id="cNom" placeholder="Nom *" value="${monProfil.nom||""}"><input id="cTel" placeholder="Téléphone *" value="${monProfil.tel||""}">
+<input id="cAdresse" placeholder="Adresse *"><input id="cQuartier" placeholder="Quartier *">
+<input id="cAvenue" placeholder="Avenue *"><input id="cVille" placeholder="Ville *" value="Kolwezi">
 <label>Quantité :</label><input id="qte" type="number" value="1" min="1">
-<button class="gold" onclick="commander('${id}')">🛒 Commander, puis payer</button>
-<hr><h2>🤖 Assistance automatique</h2>
-<input id="question" placeholder="Ta question">
-<button onclick="assistance('${id}')">Envoyer</button><p id="reponse"></p></div>`;
+<button class="gold" onclick="commander('${id}')">🛒 Commander en cash</button></div>
+<div id="option-credit" style="display:none"><h2>💳 Crédit</h2><p>Prix : <b>${x.prix||0} $</b></p>
+<input id="crNom" placeholder="Nom *" value="${monProfil.nom||""}"><input id="crTel" placeholder="Téléphone *" value="${monProfil.tel||""}">
+<input id="crAdresse" placeholder="Adresse *">
+<label>Durée :</label><select id="crDuree"><option>7 jours</option><option>14 jours</option><option>30 jours</option><option>60 jours</option><option>90 jours</option></select>
+<label>Jour de paiement :</label><input id="crDatePaiement" type="date">
+<label>Intérêt proposé % :</label><input id="crInteret" type="number" oninput="calculerCredit(${x.prix||0})">
+<p id="calculCredit"></p><textarea id="crMotif" placeholder="Motif"></textarea>
+<button class="credit" onclick="demanderCredit('${id}')">💳 Envoyer ma demande</button><p id="msgCredit"></p></div>
+<div id="option-rachat" style="display:none"><h2>🔄 Racheter pour revendre</h2><p>Prix affiché : <b>${x.prix||0} $</b></p>
+<input id="raNom" placeholder="Nom *" value="${monProfil.nom||""}"><input id="raTel" placeholder="Téléphone *" value="${monProfil.tel||""}">
+<input id="raAdresse" placeholder="Adresse / lieu de revente *">
+<label>Prix de rachat proposé par pièce $ :</label><input id="raPrix" type="number">
+<label>Quantité :</label><input id="raQte" type="number" value="1" min="1">
+<textarea id="raMotif" placeholder="Comment tu vas revendre"></textarea>
+<button class="rachat" onclick="demanderRachat('${id}')">🔄 Envoyer ma demande</button><p id="msgRachat"></p></div>
+<hr><input id="question" placeholder="Question"><button onclick="assistance('${id}')">Assistance</button><p id="reponse"></p></div>`;
 detail.scrollIntoView({behavior:"smooth"})};
-window.assistance=id=>{let x=tousProduits.find(p=>p.id===id);let q=question.value.toLowerCase();let r="";
-if(q.includes("prix")||q.includes("combien"))r="Le prix est de "+(x.prix||0)+" $.";
-else if(q.includes("autonomie")||q.includes("batterie"))r="Autonomie : "+(x.autonomie||"voir la description")+".";
-else if(q.includes("état")||q.includes("etat")||q.includes("neuf"))r="État physique : "+(x.etat||"voir les photos")+".";
-else if(q.includes("livraison"))r="Livraison à Kolwezi : 10 000 FC, après confirmation du paiement.";
-else if(q.includes("paiement")||q.includes("payer"))r="Après la commande, paie sur les adresses épinglées, puis envoie ta preuve.";
-else r=(x.desc||"")+" Contact WhatsApp : 0977 434 860.";reponse.innerHTML="🤖 "+r};
+window.calculerCredit=prix=>{let i=+crInteret.value||0,interet=prix*i/100;
+calculCredit.innerHTML="Intérêt : <b>"+interet.toFixed(2)+" $</b> - Total : <b>"+(prix+interet).toFixed(2)+" $</b>"};
+window.demanderCredit=async id=>{let x=tousProduits.find(p=>p.id===id);
+if(!crNom.value||!crTel.value||!crAdresse.value||!crDatePaiement.value||crInteret.value==="")return msgCredit.textContent="⚠️ Remplis tout";
+let prix=x.prix||0,i=+crInteret.value,interet=prix*i/100;
+await addDoc(collection(db,"demandesCredit"),{produit:x.nom,prix:prix,nom:crNom.value,tel:crTel.value,adresse:crAdresse.value,email:moi.email,
+duree:crDuree.value,datePaiement:crDatePaiement.value,interetPourcent:i,interetMontant:+interet.toFixed(2),
+totalARembourser:+(prix+interet).toFixed(2),motif:crMotif.value,statut:"En attente de confirmation",date:new Date().toLocaleString()});
+msgCredit.textContent="✅ Demande envoyée, attends la confirmation"};
+window.demanderRachat=async id=>{let x=tousProduits.find(p=>p.id===id);
+if(!raNom.value||!raTel.value||!raAdresse.value||!raPrix.value)return msgRachat.textContent="⚠️ Remplis tout";
+let q=+raQte.value||1,p=+raPrix.value;
+await addDoc(collection(db,"demandesRachat"),{produit:x.nom,prixAffiche:x.prix||0,prixPropose:p,quantite:q,totalPropose:p*q,
+nom:raNom.value,tel:raTel.value,adresse:raAdresse.value,email:moi.email,motif:raMotif.value,
+statut:"En attente de confirmation",date:new Date().toLocaleString()});
+msgRachat.textContent="✅ Demande de rachat envoyée"};
+window.assistance=id=>{let x=tousProduits.find(p=>p.id===id);reponse.innerHTML="🤖 Prix "+(x.prix||0)+" $. Cash, crédit ou rachat, choisis ci-dessus. WhatsApp : 0977 434 860."};
 window.commander=async id=>{let champs=[cNom,cTel,cAdresse,cQuartier,cAvenue,cVille];
-if(champs.some(c=>!c.value.trim()))return alert("🔴 Remplis tous tes renseignements d'abord.");
-let x=tousProduits.find(p=>p.id===id);let q=+document.getElementById("qte").value||1;
+if(champs.some(c=>!c.value.trim()))return alert("🔴 Remplis tes renseignements.");
+let x=tousProduits.find(p=>p.id===id),q=+qte.value||1;
 let infos={nom:cNom.value,tel:cTel.value,adresse:cAdresse.value,quartier:cQuartier.value,avenue:cAvenue.value,ville:cVille.value};
 if(monDocId)await updateDoc(doc(db,"clients",monDocId),infos);
 await addDoc(collection(db,"commandes"),{produit:x.nom,prix:x.prix||0,quantite:q,montant:(x.prix||0)*q,...infos,email:moi.email,
-vendeur:x.email||"",commissionVendeur:x.email?(x.prix||0)*q*0.05:0,statut:"En attente de paiement",date:new Date().toLocaleString()});
-alert("✅ Commande enregistrée. Maintenant paie, puis envoie ta preuve.");ouvrirApp('commandes')};
+typeAchat:"cash",vendeur:x.email||"",commissionVendeur:x.email?(x.prix||0)*q*0.05:0,
+statut:"En attente de paiement",date:new Date().toLocaleString(),dateMs:Date.now()});
+alert("✅ Commande enregistrée. Paie et envoie la preuve dans les 24 heures, sinon annulation automatique.");ouvrirApp('commandes')};
 window.envoyerPreuve=async id=>{let input=document.getElementById("preuve_"+id);
-let ref=document.getElementById("ref_"+id).value.trim();let met=document.getElementById("met_"+id).value;
-let aCapture=input.files&&input.files.length>0;
-if(!aCapture&&!ref)return alert("⚠️ Choisis la capture ou écris la référence");
-try{alert("⏳ Envoi de la preuve en cours, attends...");
-let img=aCapture?await lireImage(input):"";
-if(aCapture&&!img&&!ref)return alert("⚠️ Cette capture ne passe pas, écris la référence");
-let donnees={reference:ref,methode:met,statut:"Preuve envoyée, en vérification",datePreuve:new Date().toLocaleString()};
-if(img)donnees.preuve=img;await updateDoc(doc(db,"commandes",id),donnees);
-alert("✅ Preuve de paiement envoyée, en vérification")}
-catch(e){alert("❌ Erreur d'envoi : "+(e.code||e.message))}};
-window.voirFacture=(produit,prix,qte,montant,date)=>{montant=+montant;let taxe=montant*0.01;let total=montant+taxe;
-texteFacture="🧾 FACTURE\nÉTABLISSEMENT KEPHAN BUSINESS\nKolwezi - RCCM : "+RCCM+"\nTél : 0977 434 860 - kephan122@gmail.com\nClient : "+(monProfil.nom||"")+" - "+moi.email+"\nDate : "+(date||"")+"\nProduit : "+produit+"\nQuantité : "+qte+"\nPrix unitaire : "+prix+" $\nMontant : "+montant+" $\nTaxe 1% : "+taxe.toFixed(2)+" $\nTotal payé : "+total.toFixed(2)+" $\nMerci pour votre confiance.\n\nSignature du client : ____________________\nSignature et cachet de l'établissement : ____________________";
+let ref=document.getElementById("ref_"+id).value.trim(),met=document.getElementById("met_"+id).value;
+let a=input.files&&input.files.length>0;if(!a&&!ref)return alert("⚠️ Capture ou référence");
+alert("⏳ Envoi...");let img=a?await lireImage(input):"";
+let d={reference:ref,methode:met,statut:"Preuve envoyée, en vérification",datePreuve:new Date().toLocaleString()};
+if(img)d.preuve=img;await updateDoc(doc(db,"commandes",id),d);alert("✅ Preuve envoyée")};
+window.voirFacture=(produit,prix,qte,montant,date)=>{montant=+montant;let taxe=montant*0.01,total=montant+taxe;
+texteFacture="🧾 FACTURE\nÉTABLISSEMENT KEPHAN BUSINESS\nRCCM : "+RCCM+"\nClient : "+(monProfil.nom||"")+"\nProduit : "+produit+"\nTotal : "+total.toFixed(2)+" $\nSignature du client : __________\nSignature et cachet : __________";
 facture.innerHTML=`<h2 style="color:#8a6d00;text-shadow:none;text-align:center">ÉTABLISSEMENT KEPHAN BUSINESS</h2>
-<p style="text-align:center">Kolwezi<br><b>RCCM : ${RCCM}</b><br>Tél : 0977 434 860<br>Email : kephan122@gmail.com</p><hr>
-<p>Client : <b>${monProfil.nom||""}</b> - ${moi.email}</p><p>Date : ${date||""}</p>
-<p>Produit : <b>${produit}</b></p><p>Quantité : ${qte}</p><p>Prix unitaire : ${prix} $</p>
-<p>Montant : ${montant} $</p><p>Taxe 1% : ${taxe.toFixed(2)} $</p>
-<h3>Total payé : ${total.toFixed(2)} $</h3><p>Merci pour votre confiance.</p>
+<p style="text-align:center">Kolwezi<br><b>RCCM : ${RCCM}</b><br>Tél : 0977 434 860</p><hr>
+<p>Client : <b>${monProfil.nom||""}</b> - ${date||""}</p><p>${produit} x ${qte} - ${prix} $</p>
+<h3>Total : ${total.toFixed(2)} $</h3>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px">
-<div><p>Signature du client :</p><div style="border-top:1px solid #000;margin-top:60px;padding-top:8px;text-align:center">${monProfil.nom||""}</div></div>
-<div><p>Signature et cachet de l'établissement :</p><div style="border-top:1px solid #000;margin-top:60px;padding-top:8px;text-align:center">ÉTABLISSEMENT KEPHAN BUSINESS</div></div></div>`;
-zoneFacture.style.display="block";zoneFacture.scrollIntoView({behavior:"smooth"})};
-window.imprimerFacture=()=>{if(!texteFacture)return alert("⚠️ Ouvre d'abord une facture");
-let f=window.open("","_blank");if(!f)return alert("⚠️ Autorise les fenêtres, ou appuie sur Partager");
-f.document.write("<html><head><title>Facture</title></head><body style='font-family:Arial;padding:20px'>"+facture.innerHTML+"</body></html>");
-f.document.close();f.focus();setTimeout(()=>f.print(),500)};
-window.whatsappFacture=()=>{if(!texteFacture)return alert("⚠️ Ouvre d'abord une facture");
-window.open("https://wa.me/?text="+encodeURIComponent(texteFacture),"_blank")};
-window.partagerFacture=async()=>{if(!texteFacture)return alert("⚠️ Ouvre d'abord une facture");
-try{if(navigator.share){await navigator.share({title:"Facture ÉTABLISSEMENT KEPHAN BUSINESS",text:texteFacture});return}
-throw new Error("non disponible")}catch(e){if(e.name==="AbortError")return;
-try{await navigator.clipboard.writeText(texteFacture);alert("✅ Facture copiée")}catch(err){whatsappFacture()}}};
-window.publier=async()=>{let p=[await lireImage(pPhoto1),await lireImage(pPhoto2),await lireImage(pPhoto3)];
-let prix=+pPrix.value;
+<div>Signature du client :<div style="border-top:1px solid #000;margin-top:60px;text-align:center">${monProfil.nom||""}</div></div>
+<div>Signature et cachet :<div style="border-top:1px solid #000;margin-top:60px;text-align:center">ÉTABLISSEMENT KEPHAN BUSINESS</div></div></div>`;
+zoneFacture.style.display="block"};
+window.imprimerFacture=()=>{let f=window.open("","_blank");f.document.write("<body style='font-family:Arial;padding:20px'>"+facture.innerHTML+"</body>");f.document.close();setTimeout(()=>f.print(),500)};
+window.whatsappFacture=()=>window.open("https://wa.me/?text="+encodeURIComponent(texteFacture),"_blank");
+window.partagerFacture=async()=>{try{if(navigator.share)return await navigator.share({title:"Facture",text:texteFacture});throw 0}
+catch(e){await navigator.clipboard.writeText(texteFacture).catch(()=>{});alert("✅ Copiée")}};
+window.publier=async()=>{let p=[await lireImage(pPhoto1),await lireImage(pPhoto2),await lireImage(pPhoto3)],prix=+pPrix.value;
 await addDoc(collection(db,"produitsClients"),{nom:pNom.value,prix:prix,etat:pEtat.value,autonomie:pAutonomie.value,desc:pDesc.value,
 photos:p,image:p[0],email:moi.email,vendeur:monProfil.nom||"",commission:prix*0.05,partVendeur:prix*0.95,
-statut:"en attente",marchandiseRecue:false,droitsPayes:true,date:new Date().toLocaleString()});
-msgPub.innerHTML="✅ Marchandise envoyée. L'administrateur confirme après l'avoir reçue, puis elle sera publiée."};
+statut:"en attente",marchandiseRecue:false,date:new Date().toLocaleString()});
+msgPub.textContent="✅ Envoyée"};
 onSnapshot(doc(db,"parametres","paiement"),d=>{if(!d.exists())return;let x=d.data();
-adresses.innerHTML=[["🏦 Banque",x.banque],["👤 Nom du compte",x.nomCompte],["🔢 Numéro de compte",x.numeroCompte],["📱 Airtel Money",x.airtel||"0977 434 860"],["📱 Orange Money",x.orange],["📱 M-Pesa",x.mpesa],["₿ BTC",x.btc],["Ξ ETH",x.eth],["💵 USDT",x.usdt],["📝 Autre",x.autre]].filter(a=>a[1]).map(a=>`<p>${a[0]} : <b>${a[1]}</b></p>`).join('')});
-onAuthStateChanged(auth,async u=>{if(!u)return;
-if(!connecteMaintenant){await signOut(auth);return}
+adresses.innerHTML=[["Airtel",x.airtel||"0977 434 860"],["Orange",x.orange],["M-Pesa",x.mpesa],["Banque",x.banque],["USDT",x.usdt]].filter(a=>a[1]).map(a=>`<p>${a[0]} : <b>${a[1]}</b></p>`).join('')});
+onAuthStateChanged(auth,async u=>{if(!u)return;if(!connecteMaintenant){await signOut(auth);return}
 moi=u;let s=await getDocs(query(collection(db,"clients"),where("email","==",u.email)));
 if(s.docs.length){monProfil=s.docs[0].data();monDocId=s.docs[0].id}
-if(monProfil.statut==="bloqué"){alert("⛔ Compte bloqué : "+(monProfil.motifBlocage||""));connecteMaintenant=false;await signOut(auth);return}
+if(monProfil.statut==="bloqué"){alert("⛔ Bloqué");await signOut(auth);return}
 presentation.style.display="none";application.style.display="block";
-bienvenue.textContent="Bienvenue dans le marché, "+(monProfil.nom||u.email);
-numeroAirtel.value=monProfil.tel||"";telVendeur.value=monProfil.tel||"";
+bienvenue.textContent="Bienvenue, "+(monProfil.nom||u.email);numeroAirtel.value=monProfil.tel||"";telVendeur.value=monProfil.tel||"";
 if(monDocId)onSnapshot(doc(db,"clients",monDocId),d=>{if(!d.exists())return;monProfil=d.data();
 monSolde.textContent=(monProfil.credits||0)+" $";soldeCredits.textContent=(monProfil.credits||0)+" $";
-badgeIdentite.innerHTML=monProfil.identiteVerifiee||monProfil.statut==="validé"?'<span class="badge">✅ Identité vérifiée</span>':"⏳ Identité en attente de validation";
-let vendeurValide=monProfil.vendeurStatut==="validé";
-badgeVendeur.innerHTML=vendeurValide?'<span class="badge">🤝 Vendeur validé, commission 5 %</span>':
-monProfil.vendeurStatut?"⏳ Contrat vendeur : "+monProfil.vendeurStatut:"";
-zoneContrat.style.display=vendeurValide?"none":"block";
-zonePublier.style.display=vendeurValide?"block":"none"});
+infosProfil.innerHTML=`<p>👤 <b>${monProfil.nom||""}</b><br>✉️ ${monProfil.email||""}<br>📞 ${monProfil.tel||""}<br>
+📍 ${monProfil.adresse||""} ${monProfil.quartier||""} ${monProfil.ville||""}<br>🪙 Solde : <b>${monProfil.credits||0} $</b></p>`;
+badgeIdentite.innerHTML=monProfil.identiteVerifiee?'<span class="badge">✅ Identité vérifiée</span>':"⏳ Identité en attente";
+badgeVendeur.innerHTML=monProfil.vendeurStatut==="validé"?'<span class="badge">🤝 Vendeur validé</span>':monProfil.vendeurStatut?"⏳ Vendeur : "+monProfil.vendeurStatut:"";
+badgeRevendeur.innerHTML=monProfil.revendeurStatut==="validé"?'<span class="badge">🔄 Revendeur validé</span>':monProfil.revendeurStatut?"⏳ Revendeur : "+monProfil.revendeurStatut:"";
+veutRevendeur.checked=!!monProfil.revendeurStatut;
+let v=monProfil.vendeurStatut==="validé";zoneContrat.style.display=v?"none":"block";zonePublier.style.display=v?"block":"none"});
+onSnapshot(query(collection(db,"demandesCredit"),where("email","==",u.email)),snap=>{
+mesDemandesCredit.innerHTML=snap.docs.map(d=>{let x=d.data();return `<div class="card">💳 ${x.produit} - Total ${x.totalARembourser} $<br>Paiement le ${x.datePaiement}<br><b>${x.statut}</b></div>`}).join('')||"Aucune"});
+onSnapshot(query(collection(db,"demandesRachat"),where("email","==",u.email)),snap=>{
+mesDemandesRachat.innerHTML=snap.docs.map(d=>{let x=d.data();return `<div class="card">🔄 ${x.produit} - ${x.totalPropose} $<br><b>${x.statut}</b></div>`}).join('')||"Aucune"});
 onSnapshot(query(collection(db,"demandesRecharge"),where("email","==",u.email)),snap=>{
-mesRecharges.innerHTML=snap.docs.map(d=>{let x=d.data();
-return `<div class="card">📱 ${x.numeroAirtel} - <b>${x.montant} $</b><br>Statut : <b>${x.statut}</b><br>${x.date||""}</div>`}).join('')||"Aucune demande"});
-onSnapshot(query(collection(db,"commandes"),where("email","==",u.email)),snap=>{
-let html=snap.docs.map(d=>{let x=d.data();let q=x.quantite||1;let m=x.montant||x.prix||0;
-return `<div class="card">🛒 <b>${x.produit||""}</b><br>Quantité : ${q} - Montant : ${m} $<br>Statut : <b>${x.statut||""}</b><br>🕐 Commande : ${x.date||""}<br>📍 ${x.adresse||""} ${x.quartier||""} ${x.avenue||""} ${x.ville||""}
-${x.preuve?`<p>✅ Preuve déjà envoyée :</p><img class="prod" src="${x.preuve}">`:""}
-${x.reference?`<p>🔢 Référence envoyée : <b>${x.reference}</b></p>`:""}
-<select id="met_${d.id}"><option>Airtel Money</option><option>Orange Money</option><option>M-Pesa</option><option>Banque</option><option>Cryptomonnaie</option></select>
-<input id="ref_${d.id}" placeholder="Référence de la transaction">
-<p>Capture de la preuve de paiement :</p>
+mesRecharges.innerHTML=snap.docs.map(d=>{let x=d.data();return `<div class="card">📱 ${x.montant} $ - ${x.statut}</div>`}).join('')});
+onSnapshot(query(collection(db,"commandes"),where("email","==",u.email)),async snap=>{
+await annulerExpirees(snap.docs);
+mesCommandes.innerHTML=snap.docs.map(d=>{let x=d.data(),q=x.quantite||1,m=x.montant||0;
+let reste=x.dateMs?Math.max(0,Math.round((x.dateMs+DELAI_24H-Date.now())/3600000)):"";
+return `<div class="card">🛒 <b>${x.produit||""}</b> - ${m} $<br>Statut : <b>${x.statut||""}</b><br>${x.date||""}
+${x.statut==="En attente de paiement"?`<br>⏰ Il reste environ <b>${reste} h</b> avant annulation automatique`:""}
+${x.preuve?`<img class="prod" src="${x.preuve}">`:""}
+${x.statut.includes("Annulée")?"":`<select id="met_${d.id}"><option>Airtel Money</option><option>Orange Money</option><option>M-Pesa</option><option>Banque</option></select>
+<input id="ref_${d.id}" placeholder="Référence">
 <input id="preuve_${d.id}" type="file" accept="image/*" onchange="apercuPreuve(this,'${d.id}')">
 <div id="apercu_${d.id}"></div>
-<button class="green" onclick="envoyerPreuve('${d.id}')">📤 Envoyer la preuve de paiement</button>
-${x.statut==="Livré"||x.statut==="Paiement confirmé"?`<button class="gold" onclick="voirFacture('${(x.produit||"").replace(/'/g,"")}','${x.prix||0}','${q}','${m}','${x.date||""}')">🧾 Voir ma facture</button>`:""}</div>`}).join('')||"Aucune commande";
-mesCommandes.innerHTML=html;historique.innerHTML=html});
+<button class="green" onclick="envoyerPreuve('${d.id}')">📤 Envoyer la preuve</button>`}
+${x.statut==="Livré"||x.statut==="Paiement confirmé"?`<button class="gold" onclick="voirFacture('${(x.produit||"").replace(/'/g,"")}','${x.prix||0}','${q}','${m}','${x.date||""}')">🧾 Facture</button>`:""}</div>`}).join('')||"Aucune"});
 onSnapshot(collection(db,"messagesClients"),snap=>{
 messages.innerHTML=snap.docs.map(d=>d.data()).filter(x=>x.destinataire==="tous"||x.destinataire===u.email)
-.map(x=>`<div class="card"><p>${x.texte||""}</p>${x.photo?`<img class="prod" src="${x.photo}">`:""}<p>${x.date||""}</p></div>`).join('')||"Aucune notification"})});
+.map(x=>`<div class="card">${x.texte||""}${x.photo?`<img class="prod" src="${x.photo}">`:""}</div>`).join('')||"Aucune"})});
 </script></body></html>
