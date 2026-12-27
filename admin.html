@@ -12,7 +12,6 @@ input,select,textarea{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;
 img.prod{width:100%;height:200px;object-fit:cover;border-radius:12px}</style></head><body>
 <header><img src="85b99f97-dddd-a9e5-536f-e979cbc28efa.jpeg" alt="EKB">
 <h1>ADMIN EKB</h1><p style="color:#fff">Double identification obligatoire</p></header>
-
 <section id="etape1"><div class="box"><h2>🔐 Étape 1 : Tes coordonnées</h2>
 <input id="email" placeholder="Email administrateur"><input id="pass" type="password" placeholder="Mot de passe">
 <button class="gold" onclick="connecter()">Continuer</button><p id="msg"></p>
@@ -22,11 +21,9 @@ img.prod{width:100%;height:200px;object-fit:cover;border-radius:12px}</style></h
 <input id="emailRecup" placeholder="kephan122@gmail.com">
 <input id="passRecup" type="password" placeholder="Nouveau mot de passe très fort">
 <button class="gold" onclick="recuperer()">Récupérer mon compte administrateur</button><p id="msgRecup"></p></div></section>
-
 <section id="etape2" style="display:none"><div class="box"><h2>🔑 Étape 2 : Ta clé privée</h2>
 <p id="cleTexte"></p><input id="cle" type="password" placeholder="Ta clé privée personnelle">
 <button class="gold" onclick="verifierCle()">Entrer dans la gestion</button><p id="msgCle"></p></div></section>
-
 <div id="gestion" style="display:none">
 <section id="menu"><p id="qui" style="color:#ffd700;text-align:center"></p>
 <p style="color:#fff;text-align:center">👇 Appuie sur une case pour l'ouvrir</p><div class="grid">
@@ -45,20 +42,16 @@ img.prod{width:100%;height:200px;object-fit:cover;border-radius:12px}</style></h
 <button onclick="ouvrir('reset')">🔑 Mots de passe oubliés</button>
 <button onclick="ouvrir('admins')">👑 Administrateur 2 / Modérateur</button>
 <button class="gold" onclick="deconnecter()">🔒 Verrouiller et sortir</button></section>
-
 <section id="page-messages" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button>
-<div class="box"><h2>📸 Envoyer une photo aux clients</h2>
-<p>À qui ?</p>
+<div class="box"><h2>📸 Envoyer une photo aux clients</h2><p>À qui ?</p>
 <select id="destinataire"><option value="tous">👥 Tous les clients</option></select>
 <input id="destEmail" placeholder="Ou écris l'email d'un client précis">
 <textarea id="texteMessage" placeholder="Ton message aux clients"></textarea>
 <p>Photo à envoyer :</p><input id="photoMessage" type="file" accept="image/*">
 <button class="gold" onclick="envoyerMessage()">📸 Envoyer la photo et le message</button>
 <p id="msgMessage"></p><h2>Messages envoyés</h2><div id="messagesAdmin"></div></div></section>
-
 <section id="page-adresses" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button>
 <div class="box"><h2>📌 Mes adresses de paiement</h2>
-<p>Épinglées sur ton site, changeables à tout moment.</p>
 <input id="aBanque" placeholder="🏦 Banque"><input id="aNomCompte" placeholder="👤 Nom du compte">
 <input id="aNumeroCompte" placeholder="🔢 Numéro de compte / IBAN">
 <input id="aAirtel" placeholder="📱 Airtel Money"><input id="aOrange" placeholder="📱 Orange Money">
@@ -66,10 +59,8 @@ img.prod{width:100%;height:200px;object-fit:cover;border-radius:12px}</style></h
 <input id="aEth" placeholder="Ξ Adresse ETH"><input id="aUsdt" placeholder="💵 Adresse USDT">
 <input id="aAutre" placeholder="📝 Autre adresse">
 <button class="gold" onclick="enregistrerAdresses()">📌 Épingler sur le site</button><p id="msgAdresses"></p></div></section>
-
 <section id="page-commandes" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button>
 <div class="box"><h2>🛒 Commandes et preuves</h2><div id="commandesAdmin"></div></div></section>
-
 <section id="page-mesProduits" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button>
 <div class="box"><h2>➕ Ajouter un produit EKB</h2>
 <input id="nNom" placeholder="Nom"><input id="nPrix" type="number" placeholder="Prix en $">
@@ -77,20 +68,17 @@ img.prod{width:100%;height:200px;object-fit:cover;border-radius:12px}</style></h
 <input id="nImage" placeholder="Ou lien de l'image">
 <button class="gold" onclick="ajouterProduit()">Ajouter sur le site</button></div>
 <div class="box"><h2>✏️ Changer mes produits</h2><div id="produitsEKB"></div></div></section>
-
 <section id="page-produitsClients" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button><div class="box"><h2>📦 Produits des clients</h2><div id="produitsAdmin"></div></div></section>
 <section id="page-clients" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button><div class="box"><h2>👥 Clients</h2><div id="clientsAdmin"></div></div></section>
 <section id="page-reset" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button><div class="box"><h2>🔑 Demandes</h2><div id="resetAdmin"></div></div></section>
 <section id="page-admins" class="page" style="display:none"><button onclick="retour()">⬅ Retour</button><div class="box"><h2>👑 Modérateur</h2>
 <input id="modNom" placeholder="Nom"><input id="modEmail" placeholder="Son email">
 <button class="gold" onclick="ajouterMod()">Ajouter administrateur 2 / modérateur</button>
-<div id="modsAdmin"></div></div></section>
-</div>
-
+<div id="modsAdmin"></div></div></section></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,setPersistence,inMemoryPersistence,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,addDoc,doc,setDoc,getDoc,updateDoc,deleteDoc,increment,onSnapshot,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,addDoc,doc,setDoc,getDoc,updateDoc,deleteDoc,onSnapshot,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const PRINCIPAL="kephan122@gmail.com";let monEmail="",principal=false,imagesTemp={};
@@ -162,11 +150,12 @@ ${x.satisfaction?`<br>⭐ ${"⭐".repeat(x.satisfaction)} ${x.commentaire||""}`:
 <button class="gold" onclick="changerStatut('${d.id}','En livraison')">📦 En livraison</button>
 <button class="green" onclick="changerStatut('${d.id}','Livré')">✔️ Livré</button>
 <button class="red" onclick="changerStatut('${d.id}','Paiement refusé')">❌ Refuser</button></div>`}).join('')||"Aucune commande"});
-onSnapshot(collection(db,"produitsEKB"),s=>{produitsEKB.innerHTML=s.docs.map(d=>{let x=d.data();imagesTemp[d.id]=x.image&&x.image.startsWith("data:[STRIPPED]
+onSnapshot(collection(db,"produitsEKB"),s=>{produitsEKB.innerHTML=s.docs.map(d=>{let x=d.data();imagesTemp[d.id]=x.image||"";
+let lien=x.image&&x.image.charAt(0)!=="d"?x.image:"";
 return `<div class="card">${x.image?`<img class="prod" src="${x.image}">`:""}
 <input id="n_${d.id}" value="${x.nom||""}"><input id="p_${d.id}" type="number" value="${x.prix||0}">
 <input id="d_${d.id}" value="${x.desc||""}"><p>Changer l'image :</p><input id="f_${d.id}" type="file" accept="image/*">
-<input id="i_${d.id}" value="${x.image&&!x.image.startsWith("data:")?x.image:""}" placeholder="Ou lien image">
+<input id="i_${d.id}" value="${lien}" placeholder="Ou lien image">
 <button class="green" onclick="enregistrerProduit('${d.id}')">💾 Enregistrer</button>
 <button class="red" onclick="supprimerProduit('${d.id}')">🗑️ Supprimer</button></div>`}).join('')||"Aucun produit"});
 onSnapshot(collection(db,"produitsClients"),s=>{nbProduits.textContent=s.docs.filter(d=>d.data().statut!=="validé").length;
@@ -187,7 +176,7 @@ window.validerProduit=async(id,paye)=>{if(!paye)return alert("⚠️ Droits d'ab
 await updateDoc(doc(db,"produitsClients",id),{statut:"validé"});alert("✅ Publié")};
 window.refuserProduit=async id=>updateDoc(doc(db,"produitsClients",id),{statut:"refusé"});
 window.validerClient=async id=>updateDoc(doc(db,"clients",id),{statut:"validé",motifBlocage:""});
-window.bloquer=async id=>{let c=prompt("Motif :\n1 = Divulgation des informations de l'entreprise\n2 = Fraude\n3 = Faux documents\nOu écris ton motif");if(!c)return;
+window.bloquer=async id=>{let c=prompt("Motif : 1 = Divulgation, 2 = Fraude, 3 = Faux documents, ou écris ton motif");if(!c)return;
 let m=c==="1"?"Divulgation des informations de l'entreprise":c==="2"?"Fraude":c==="3"?"Faux documents":c;
 await updateDoc(doc(db,"clients",id),{statut:"bloqué",motifBlocage:m,bloquePar:monEmail});alert("⛔ Bloqué")};
 window.debloquer=async id=>{if(!principal)return alert("⛔ Principal seulement");
