@@ -3,46 +3,79 @@
 <title>Admin KEPHAN BUSINESS</title>
 <style>body{font-family:Arial;margin:0;background:#0a0a0a}header{background:linear-gradient(135deg,#000,#3a2a00,#000);color:#ffd700;padding:24px;text-align:center;border-bottom:3px solid #ffd700}
 section{padding:14px}.box,.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0}h2{color:#ffd700}.box h2{color:#8a6d00}
-button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin:4px 0}
+button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:14px;border-radius:12px;width:100%;font-weight:bold;margin:4px 0;font-size:16px}
 .green{background:#25D366;color:#fff;border:0}.gold{background:linear-gradient(135deg,#b8860b,#ffd700);color:#000}
 input,select{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border-radius:16px;padding:16px;text-align:center;font-size:18px}
 .avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #ffd700}</style></head><body>
-<header><div style="font-size:40px">👑💎</div><h1>ADMIN KEPHAN BUSINESS</h1><p style="color:#fff">Espace personnel de gestion</p></header>
-<section id="connexion"><div class="box"><h2>Connexion administrateur</h2>
-<input id="email" placeholder="Adresse email admin" value="kephan122@gmail.com">
+<header><div style="font-size:40px">👑💎</div><h1>ADMIN KEPHAN BUSINESS</h1><p style="color:#fff">Double identification obligatoire</p></header>
+
+<section id="etape1"><div class="box"><h2>🔐 Étape 1 : Tes coordonnées</h2>
+<input id="email" placeholder="Adresse email admin">
 <input id="pass" type="password" placeholder="Mot de passe admin">
-<button class="gold" onclick="connecter()">Entrer dans la gestion</button><p id="msg"></p></div></section>
+<button class="gold" onclick="connecter()">Continuer</button><p id="msg"></p></div></section>
+
+<section id="etape2" style="display:none"><div class="box"><h2>🔑 Étape 2 : Ta clé privée</h2>
+<p id="cleTexte"></p>
+<input id="cle" type="password" placeholder="Ta clé privée personnelle">
+<button class="gold" onclick="verifierCle()">Entrer dans la gestion</button><p id="msgCle"></p></div></section>
+
 <div id="gestion" style="display:none">
-<section><div class="box"><h2>➕ Ajouter / changer un produit et son image</h2>
+<section id="menu"><div class="grid">
+<div class="stat">👥<br><b id="nbClients">0</b><br>Clients</div>
+<div class="stat">🛒<br><b id="nbCommandes">0</b><br>Commandes</div>
+<div class="stat">🏦<br><b id="nbVirements">0</b><br>Virements en attente</div>
+<div class="stat">🔔<br><b id="nbDemandes">0</b><br>Demandes</div></div>
+<button onclick="ouvrir('clients')">👥 Clients</button>
+<button onclick="ouvrir('commandes')">🛒 Commandes</button>
+<button onclick="ouvrir('virements')">🏦 Virements</button>
+<button onclick="ouvrir('echanges')">💱 Échanges</button>
+<button onclick="ouvrir('reset')">🔑 Mots de passe oubliés</button>
+<button onclick="ouvrir('changements')">✏️ Changements de coordonnées</button>
+<button onclick="ouvrir('activites')">📋 Journal d'activité</button>
+<button onclick="ouvrir('produits')">➕ Produits et images</button>
+<button class="gold" onclick="deconnecter()">🔒 Verrouiller et sortir</button></section>
+
+<section id="page-clients" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>👥 Clients</h2><div id="clientsAdmin"></div></div></section>
+<section id="page-commandes" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>🛒 Commandes</h2><div id="commandesAdmin"></div></div></section>
+<section id="page-virements" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>🏦 Virements</h2><div id="virementsAdmin"></div></div></section>
+<section id="page-echanges" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>💱 Échanges</h2><div id="echangesAdmin"></div></div></section>
+<section id="page-reset" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>🔑 Mots de passe oubliés</h2><div id="resetAdmin"></div></div></section>
+<section id="page-changements" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>✏️ Changements</h2><div id="changementsAdmin"></div></div></section>
+<section id="page-activites" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>📋 Activité des clients</h2><div id="activitesAdmin"></div></div></section>
+<section id="page-produits" class="page" style="display:none"><button onclick="retour()">⬅ Retour au menu</button><div class="box"><h2>➕ Ajouter / changer un produit</h2>
 <input id="pNom" placeholder="Nom du produit"><input id="pPrix" type="number" placeholder="Prix en $">
 <input id="pDesc" placeholder="Description"><input id="pImage" placeholder="Lien de l'image">
 <select id="pVisible"><option value="vitrine">Visible par les visiteurs</option><option value="prive">Clients connectés seulement</option></select>
-<button class="gold" onclick="ajouterProduit()">Publier</button>
-<button onclick="deconnecter()">Se déconnecter</button></div></section>
-<section><div class="box"><h2>👥 Clients</h2><div id="clientsAdmin"></div></div></section>
-<section><div class="box"><h2>🔑 Mots de passe oubliés</h2><div id="resetAdmin"></div></div></section>
-<section><div class="box"><h2>✏️ Changements de coordonnées</h2><div id="changementsAdmin"></div></div></section>
-<section><div class="box"><h2>🛒 Commandes</h2><div id="commandesAdmin"></div></div></section>
-<section><div class="box"><h2>🏦 Virements</h2><div id="virementsAdmin"></div></div></section>
-<section><div class="box"><h2>💱 Échanges</h2><div id="echangesAdmin"></div></div></section>
-<section><div class="box"><h2>📋 Journal d'activité des clients</h2><div id="activitesAdmin"></div></div></section>
+<button class="gold" onclick="ajouterProduit()">Publier</button></div></section>
 </div>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,signInWithEmailAndPassword,signOut,setPersistence,inMemoryPersistence,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,addDoc,doc,updateDoc,increment,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-window.connecter=async()=>{if(email.value!=="kephan122@gmail.com")return msg.textContent="⛔ Réservé à l'administrateur";try{await signInWithEmailAndPassword(auth,email.value,pass.value)}catch(e){msg.textContent="Erreur : "+e.code}};
-window.deconnecter=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{let ok=u&&u.email==="kephan122@gmail.com";connexion.style.display=ok?"none":"block";gestion.style.display=ok?"block":"none";if(ok)charger()});
+await setPersistence(auth,inMemoryPersistence);await signOut(auth).catch(()=>{});
+window.connecter=async()=>{if(email.value!=="kephan122@gmail.com")return msg.textContent="⛔ Réservé à l'administrateur";
+try{await signInWithEmailAndPassword(auth,email.value,pass.value);etape1.style.display="none";etape2.style.display="block";
+cleTexte.textContent=localStorage.getItem("cleAdmin")?"Entre ta clé privée personnelle.":"Première fois : crée ta clé privée personnelle (8 caractères minimum). Retiens-la bien, elle te sera demandée à chaque entrée."}
+catch(e){msg.textContent="Erreur : "+e.code}};
+async function empreinte(t){let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+window.verifierCle=async()=>{if(cle.value.length<8)return msgCle.textContent="⚠️ Clé trop courte, 8 caractères minimum";let h=await empreinte(cle.value);let sauvegardee=localStorage.getItem("cleAdmin");
+if(!sauvegardee){localStorage.setItem("cleAdmin",h);alert("✅ Clé privée créée. Ne la partage avec personne.")}
+else if(h!==sauvegardee)return msgCle.textContent="⛔ Clé privée incorrecte";
+etape2.style.display="none";gestion.style.display="block";charger()};
+window.deconnecter=async()=>{await signOut(auth);location.reload()};
+window.ouvrir=p=>{menu.style.display="none";document.querySelectorAll(".page").forEach(x=>x.style.display="none");document.getElementById("page-"+p).style.display="block"};
+window.retour=()=>{document.querySelectorAll(".page").forEach(x=>x.style.display="none");menu.style.display="block"};
 window.ajouterProduit=async()=>{await addDoc(collection(db,"produitsSite"),{nom:pNom.value,prix:+pPrix.value,desc:pDesc.value,image:pImage.value,visible:pVisible.value});alert("✅ Produit publié")};
 function charger(){
-onSnapshot(collection(db,"clients"),s=>{clientsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">${x.photoProfil?`<img class="avatar" src="${x.photoProfil}">`:""}<br><b>${x.nom||""}</b><br>${x.email||""} 📞 ${x.tel||""}<br>🌍 ${x.pays||""} - ${x.ville||""}<br>🏠 ${x.adresse||""}<br>${x.gps?`<a href="https://maps.google.com/?q=${x.gps}" target="_blank">📍 GPS</a>`:""} IP : ${x.ip||""}<br>Statut : ${x.statut||"en attente"} | Visage : ${x.verifVisage||"non demandé"}${x.photoVisage?`<br><img class="avatar" src="${x.photoVisage}">`:""}${x.statut!=="validé"?`<button class="green" onclick="validerClient('${d.id}')">✅ Valider ce client</button>`:""}<button class="gold" onclick="demanderVerif('${d.id}')">🪪 Demander vérification faciale</button>${x.verifVisage==="en attente"?`<button class="green" onclick="validerVisage('${d.id}')">✅ Visage vérifié</button>`:""}</div>`}).join('')||"Aucun client"});
-onSnapshot(collection(db,"demandesReset"),s=>{resetAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🔔 ${x.email}<br>IP : ${x.ip||""} - ${x.statut}${x.statut==="en attente"?`<button class="green" onclick="approuverReset('${d.id}','${x.email}')">✅ Approuver et envoyer le lien</button>`:""}</div>`}).join('')||"Aucune demande"});
+onSnapshot(collection(db,"clients"),s=>{nbClients.textContent=s.size;clientsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">${x.photoProfil?`<img class="avatar" src="${x.photoProfil}">`:""}<br><b>${x.nom||""}</b><br>${x.email||""} 📞 ${x.tel||""}<br>🌍 ${x.pays||""} - ${x.ville||""}<br>🏠 ${x.adresse||""}<br>${x.gps?`<a href="https://maps.google.com/?q=${x.gps}" target="_blank">📍 GPS</a>`:""} IP : ${x.ip||""}<br>Statut : ${x.statut||"en attente"} | Visage : ${x.verifVisage||"non demandé"}${x.photoVisage?`<br><img class="avatar" src="${x.photoVisage}">`:""}${x.statut!=="validé"?`<button class="green" onclick="validerClient('${d.id}')">✅ Valider ce client</button>`:""}<button class="gold" onclick="demanderVerif('${d.id}')">🪪 Demander vérification faciale</button>${x.verifVisage==="en attente"?`<button class="green" onclick="validerVisage('${d.id}')">✅ Visage vérifié</button>`:""}</div>`}).join('')||"Aucun client"});
+onSnapshot(collection(db,"commandes"),s=>{nbCommandes.textContent=s.size;commandesAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🔔 <b>${x.produit}</b> - ${x.prix}$<br>${x.nom||""} ${x.email} 📞 ${x.tel||""}<br>🌍 ${x.pays||""} - ${x.ville||""} - ${x.adresse||""}<br>IP : ${x.ip||""}</div>`}).join('')||"Aucune commande"});
+onSnapshot(collection(db,"virements"),s=>{nbVirements.textContent=s.docs.filter(d=>d.data().statut==="en attente").length;virementsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🏦 <b>${x.montant} ${x.monnaie}</b> - ${x.banque}<br>${x.nomCompte} - Réf ${x.reference}<br>${x.email} - ${x.statut}${x.statut==="en attente"?`<button class="green" onclick="approuver('${d.id}','${x.uid}',${x.montant},'${x.monnaie}')">✅ Approuver, ajouter les crédits</button>`:""}</div>`}).join('')||"Aucun virement"});
+onSnapshot(collection(db,"demandesReset"),s=>{nbDemandes.textContent=s.docs.filter(d=>d.data().statut==="en attente").length;resetAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🔔 ${x.email}<br>IP : ${x.ip||""} - ${x.statut}${x.statut==="en attente"?`<button class="green" onclick="approuverReset('${d.id}','${x.email}')">✅ Approuver et envoyer le lien</button>`:""}</div>`}).join('')||"Aucune demande"});
 onSnapshot(collection(db,"changements"),s=>{changementsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">✏️ ${x.email}<br>${x.demande}<br>${x.statut}</div>`}).join('')||"Aucune demande"});
-onSnapshot(collection(db,"commandes"),s=>{commandesAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🔔 <b>${x.produit}</b> - ${x.prix}$<br>${x.nom||""} ${x.email} 📞 ${x.tel||""}<br>🌍 ${x.pays||""} - ${x.ville||""} - ${x.adresse||""}<br>IP : ${x.ip||""}</div>`}).join('')||"Aucune commande"});
-onSnapshot(collection(db,"virements"),s=>{virementsAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">🏦 <b>${x.montant} ${x.monnaie}</b> - ${x.banque}<br>${x.nomCompte} - Réf ${x.reference}<br>${x.email} - ${x.statut}${x.statut==="en attente"?`<button class="green" onclick="approuver('${d.id}','${x.uid}',${x.montant},'${x.monnaie}')">✅ Approuver, ajouter les crédits</button>`:""}</div>`}).join('')||"Aucun virement"});
 onSnapshot(collection(db,"echanges"),s=>{echangesAdmin.innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="card">💱 ${x.montant} - ${x.sens}<br>${x.email}</div>`}).join('')||"Aucun échange"});
 onSnapshot(collection(db,"activites"),s=>{activitesAdmin.innerHTML=s.docs.slice(-30).reverse().map(d=>{let x=d.data();return `<div class="card">${x.date}<br>${x.email}<br>${x.action}<br>IP : ${x.ip||""}</div>`}).join('')||"Aucune activité"})}
 window.validerClient=async id=>updateDoc(doc(db,"clients",id),{statut:"validé"});
