@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kephan122-netizen.github.io/Kephanbusiness/sitemap.xml
