@@ -9,15 +9,17 @@ body{font-family:Arial;margin:0;background:#f4f6fb;color:#111}
 header{background:#0b2a6b;color:#fff;padding:24px;text-align:center}
 section{padding:14px}
 .box,.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
+.annonce{background:#fff3cd;border:2px solid #b8860b;border-radius:16px;padding:16px;margin:10px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{background:#0b2a6b;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin:4px 0}
-.green{background:#25D366}.gold{background:#b8860b}.fb{background:#1877f2}
+.green{background:#25D366}.gold{background:#b8860b}.fb{background:#1877f2}.blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b}
 input,textarea{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
 #chat{height:220px;overflow:auto;background:#eef2ff;border-radius:12px;padding:10px}
 .me{text-align:right;color:#0b2a6b;font-weight:bold}
 img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 .grande{height:260px}
 .lien{word-break:break-all;background:#eef2ff;padding:10px;border-radius:10px;font-size:13px}
+.oubli{color:#0b2a6b;text-align:center;font-weight:bold;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -31,17 +33,55 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 <div class="box" id="detailContenu"></div>
 </section>
 
-<section><div class="box">
-<h2>Mon compte</h2>
-<input id="nom" placeholder="Nom complet">
-<input id="tel" placeholder="Téléphone WhatsApp">
-<input id="email" placeholder="Email">
+<section>
+<h2>📢 Annonces KEPHAN BUSINESS</h2>
+<div id="annonces">Chargement...</div>
+<h2>⭐ Nos produits en présentation</h2>
+<div class="grid" id="vitrine">Chargement...</div>
+</section>
+
+<section><div class="box" id="zoneConnexion">
+<h2>🔐 Se connecter</h2>
+<input id="identifiant" placeholder="Numéro de téléphone ou adresse email">
 <input id="pass" type="password" placeholder="Mot de passe">
-<button onclick="inscrire()">Créer mon compte</button>
-<button class="gold" onclick="connecter()">Se connecter</button>
-<button onclick="deconnecter()">Se déconnecter</button>
+<button onclick="connecter()">Se connecter</button>
+<p class="oubli" onclick="motDePasseOublie()">Mot de passe oublié ? Réinitialiser</p>
+<p style="text-align:center">Tu es nouveau sur le site ?</p>
+<button class="gold" onclick="montrerInscription()">📝 Inscription</button>
 <p id="msg"></p>
-</div></section>
+</div>
+
+<div class="box" id="zoneInscription" style="display:none">
+<h2>📝 Inscription</h2>
+<p id="invitePar"></p>
+<input id="nom" placeholder="Nom complet">
+<input id="tel" placeholder="Numéro de téléphone WhatsApp">
+<input id="email" placeholder="Adresse email">
+<input id="passInscription" type="password" placeholder="Crée ton mot de passe">
+<button class="green" onclick="inscrire()">Créer mon compte</button>
+<button class="blanc" onclick="montrerConnexion()">⬅️ J'ai déjà un compte, se connecter</button>
+<p id="msgInscription"></p>
+</div>
+
+<div class="box" id="zoneCompte" style="display:none">
+<h2>👤 Mon compte</h2>
+<p id="compteInfo"></p>
+<button onclick="deconnecter()">Se déconnecter</button>
+</div>
+
+<div class="box" id="zoneParrainage" style="display:none">
+<h2>🎁 Mon lien d'invitation</h2>
+<p>Invite tes amis. Quand ton invité achète, tu reçois une commission. Même quand lui aussi invite quelqu'un, tu reçois encore, sur 3 branches.</p>
+<p class="lien" id="monLienInvitation"></p>
+<button onclick="copierInvitation()">🔗 Copier mon lien d'invitation</button>
+<button class="green" onclick="partagerInvitationWhatsApp()">💬 Inviter sur WhatsApp</button>
+<button class="fb" onclick="partagerInvitationFacebook()">📘 Inviter sur Facebook</button>
+<h3>👥 Les personnes que j'ai invitées</h3>
+<div id="mesInvites">Chargement...</div>
+<h3>💰 Mes commissions de parrainage</h3>
+<div id="mesCommissions">Chargement...</div>
+</div>
+</section>
 
 <section><div class="box">
 <h2>💬 Assistance KEPHAN</h2>
@@ -52,7 +92,7 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 </div></section>
 
 <section>
-<h2>🛍️ Nos produits</h2>
+<h2>🛍️ Tous nos produits</h2>
 <div class="grid" id="produits">Chargement...</div>
 </section>
 
@@ -89,39 +129,140 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,collection,addDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,collection,addDoc,onSnapshot,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const SITE="https://kephan122-netizen.github.io/Kephanbusiness/";
-let user=null,cacheProduits=[];
+const TAUX=[0.00005,0.000002,0.0000005];
+let user=null,cacheProduits=[],monProfil=null;
+
+let inviteurLien=new URLSearchParams(location.search).get("invite");
+if(inviteurLien)localStorage.setItem("inviteur",inviteurLien);
+if(localStorage.getItem("inviteur"))invitePar.textContent="🎁 Tu as été invité par un membre KEPHAN BUSINESS";
 
 function photos(x){return (x.photos&&x.photos.length?x.photos:(x.image?[x.image]:[])).filter(Boolean)}
 function lienProduit(id){return SITE+"?produit="+id}
+function nettoyerTel(t){return t.replace(/[^0-9]/g,"")}
+
+onSnapshot(collection(db,"annonces"),s=>{
+let liste=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+annonces.innerHTML=liste.map(a=>`<div class="annonce"><h3>📢 ${a.titre||"Annonce"}</h3><p>${a.texte||""}</p></div>`).join("")||"Aucune annonce pour le moment";
+},()=>annonces.innerHTML="Aucune annonce pour le moment");
+
+window.montrerInscription=()=>{zoneConnexion.style.display="none";zoneInscription.style.display="block"};
+window.montrerConnexion=()=>{zoneInscription.style.display="none";zoneConnexion.style.display="block"};
+
+async function trouverEmail(v0){
+let v=v0.trim();
+if(v.includes("@"))return v;
+let s=await getDocs(query(collection(db,"clients"),where("telNettoye","==",nettoyerTel(v))));
+if(!s.empty)return s.docs[0].data().email;
+s=await getDocs(query(collection(db,"clients"),where("tel","==",v)));
+if(!s.empty)return s.docs[0].data().email;
+return null;
+}
+
+window.connecter=async()=>{
+try{
+let mail=await trouverEmail(identifiant.value);
+if(!mail){msg.textContent="❌ Numéro ou email introuvable. Si tu es nouveau, appuie Inscription.";return}
+await signInWithEmailAndPassword(auth,mail,pass.value);
+msg.textContent="✅ Connecté";
+}catch(e){msg.textContent="❌ Mot de passe incorrect ou compte introuvable"}
+};
+
+window.motDePasseOublie=async()=>{
+if(!identifiant.value.trim()){msg.textContent="Écris d'abord ton numéro ou ton email ci-dessus, puis appuie encore Mot de passe oublié";return}
+try{
+let mail=await trouverEmail(identifiant.value);
+if(!mail){msg.textContent="❌ Numéro ou email introuvable";return}
+await sendPasswordResetEmail(auth,mail);
+msg.textContent="✅ Email de réinitialisation envoyé à "+mail+". Ouvre ta boîte email pour créer un nouveau mot de passe.";
+}catch(e){msg.textContent="Erreur : "+e.code}
+};
+
+window.inscrire=async()=>{
+try{
+let parrain1=localStorage.getItem("inviteur")||"",parrain2="",parrain3="",parrainNom="";
+if(parrain1){
+let p=await getDoc(doc(db,"clients",parrain1));
+if(p.exists()){parrainNom=p.data().nom||p.data().email||"";parrain2=p.data().parrain1||"";parrain3=p.data().parrain2||""}
+else parrain1="";
+}
+let u=await createUserWithEmailAndPassword(auth,email.value.trim(),passInscription.value);
+await setDoc(doc(db,"clients",u.user.uid),{
+nom:nom.value,tel:tel.value,telNettoye:nettoyerTel(tel.value),
+email:email.value.trim(),credits:0,
+parrain1:parrain1,parrain2:parrain2,parrain3:parrain3,parrainNom:parrainNom,
+date:new Date().toISOString()
+});
+msgInscription.textContent="✅ Compte créé, tu es connecté";
+}catch(e){msgInscription.textContent="Erreur : "+e.code}
+};
+
+window.deconnecter=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+user=u;
+if(!u){
+solde.textContent="";monProfil=null;
+zoneCompte.style.display="none";zoneParrainage.style.display="none";
+zoneConnexion.style.display="block";return;
+}
+let d=await getDoc(doc(db,"clients",u.uid));
+if(!d.exists())await setDoc(doc(db,"clients",u.uid),{email:u.email,credits:0,parrain1:"",parrain2:"",parrain3:""});
+d=await getDoc(doc(db,"clients",u.uid));
+monProfil=d.data();
+solde.textContent="👤 "+u.email+" | 🪙 "+(monProfil.credits||0)+" crédits";
+compteInfo.textContent="👤 "+(monProfil.nom||u.email)+" | 📱 "+(monProfil.tel||"")+" | 🪙 "+(monProfil.credits||0)+" crédits"+(monProfil.parrainNom?" | 🎁 Invité par : "+monProfil.parrainNom:"");
+zoneConnexion.style.display="none";zoneInscription.style.display="none";
+zoneCompte.style.display="block";zoneParrainage.style.display="block";
+monLienInvitation.textContent=SITE+"?invite="+u.uid;
+chargerParrainage();
+});
+
+function chargerParrainage(){
+onSnapshot(query(collection(db,"clients"),where("parrain1","==",user.uid)),s=>{
+mesInvites.innerHTML=s.docs.map(d=>{let x=d.data();
+return `<div class="card">👤 ${x.nom||x.email}<br>📱 ${x.tel||""}<br>Inscrit le : ${(x.date||"").slice(0,10)}</div>`}).join("")||"Tu n'as encore invité personne. Partage ton lien ci-dessus.";
+});
+onSnapshot(query(collection(db,"commissions"),where("beneficiaireId","==",user.uid)),s=>{
+let liste=s.docs.map(d=>d.data());
+let total=liste.reduce((t,c)=>t+(c.montant||0),0);
+mesCommissions.innerHTML="<p><b>Total de tes commissions : "+total.toFixed(6)+" $</b></p>"+
+(liste.map(c=>`<div class="card">Branche ${c.branche} : +${(c.montant||0).toFixed(6)} $<br>Achat de ${c.acheteurEmail||""} : ${c.produit||""} (${c.prixAchat||0} $)<br>Statut : ${c.statut||"en attente"}</div>`).join("")||"Aucune commission pour le moment");
+});
+}
+
+window.copierInvitation=async()=>{
+let lien=SITE+"?invite="+user.uid;
+try{await navigator.clipboard.writeText(lien);alert("✅ Lien d'invitation copié :\n"+lien)}
+catch(e){prompt("Copie ton lien d'invitation :",lien)}
+};
+window.partagerInvitationWhatsApp=()=>{
+window.open("https://wa.me/?text="+encodeURIComponent("🎁 Rejoins KEPHAN BUSINESS avec mon lien d'invitation :\n"+SITE+"?invite="+user.uid));
+};
+window.partagerInvitationFacebook=()=>{
+window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(SITE+"?invite="+user.uid));
+};
 
 window.copierLien=async id=>{
-let lien=lienProduit(id);
-try{await navigator.clipboard.writeText(lien);alert("✅ Lien copié :\n"+lien)}
-catch(e){prompt("Copie ce lien :",lien)}
+try{await navigator.clipboard.writeText(lienProduit(id));alert("✅ Lien copié :\n"+lienProduit(id))}
+catch(e){prompt("Copie ce lien :",lienProduit(id))}
 };
 window.partagerWhatsApp=id=>{
 let x=cacheProduits.find(p=>p.id===id);
-let texte="🛍️ "+(x?x.nom:"Produit")+" - "+(x?x.prix:0)+" $\n"+lienProduit(id);
-window.open("https://wa.me/?text="+encodeURIComponent(texte));
+window.open("https://wa.me/?text="+encodeURIComponent("🛍️ "+(x?x.nom:"Produit")+" - "+(x?x.prix:0)+" $\n"+lienProduit(id)));
 };
 window.partagerFacebook=id=>{
 window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(lienProduit(id)));
 };
-window.voirProduit=id=>{
-location.href=lienProduit(id);
-};
+window.voirProduit=id=>{location.href=lienProduit(id)};
 
-onSnapshot(collection(db,"produitsEKB"),s=>{
-cacheProduits=s.docs.map(d=>({id:d.id,...d.data()}));
-
-produits.innerHTML=cacheProduits.map(x=>`
-<div class="card">
+function carteProduit(x){
+return `<div class="card">
 ${photos(x)[0]?`<img src="${photos(x)[0]}" onclick="voirProduit('${x.id}')">`:""}
 <h3>${x.nom||""}</h3>
 <p><b>${x.prix||0} $</b> / ${x.prix||0} crédits</p>
@@ -131,7 +272,15 @@ ${photos(x)[0]?`<img src="${photos(x)[0]}" onclick="voirProduit('${x.id}')">`:""
 <button onclick="copierLien('${x.id}')">🔗 Copier le lien</button>
 <button class="green" onclick="partagerWhatsApp('${x.id}')">💬 WhatsApp</button>
 <button class="fb" onclick="partagerFacebook('${x.id}')">📘 Facebook</button>
-</div>`).join("")||"Aucun produit pour le moment";
+</div>`;
+}
+
+onSnapshot(collection(db,"produitsEKB"),s=>{
+cacheProduits=s.docs.map(d=>({id:d.id,...d.data()}));
+let choisis=cacheProduits.filter(x=>x.vitrine===true).slice(0,6);
+if(choisis.length===0)choisis=cacheProduits.slice(0,6);
+vitrine.innerHTML=choisis.map(carteProduit).join("")||"Aucun produit pour le moment";
+produits.innerHTML=cacheProduits.map(carteProduit).join("")||"Aucun produit pour le moment";
 
 let idDemande=new URLSearchParams(location.search).get("produit");
 if(idDemande){
@@ -155,9 +304,25 @@ window.scrollTo(0,0);
 }
 });
 
+async function creerCommissions(produit,prix){
+if(!monProfil||!prix)return;
+let parrains=[monProfil.parrain1,monProfil.parrain2,monProfil.parrain3];
+for(let i=0;i<3;i++){
+if(parrains[i]){
+await addDoc(collection(db,"commissions"),{
+beneficiaireId:parrains[i],branche:i+1,
+acheteurId:user.uid,acheteurEmail:user.email,
+produit:produit,prixAchat:prix,montant:prix*TAUX[i],
+statut:"en attente",date:new Date().toISOString()
+});
+}
+}
+}
+
 window.acheter=async(n,p)=>{
-if(!user)return alert("Connecte-toi d'abord");
-await addDoc(collection(db,"commandes"),{produit:n,prix:p,email:user.email,statut:"en attente",date:new Date().toISOString()});
+if(!user)return alert("Connecte-toi d'abord, l'espace connexion est juste après la présentation");
+await addDoc(collection(db,"commandes"),{produit:n,prix:p,email:user.email,uid:user.uid,statut:"en attente",date:new Date().toISOString()});
+await creerCommissions(n,p);
 alert("✅ Demande envoyée à l'administration");
 };
 window.investir=async(n,p)=>{
@@ -165,28 +330,6 @@ if(!user)return alert("Connecte-toi d'abord");
 await addDoc(collection(db,"investissements"),{produit:n,prix:p,prixInvestisseur:p*0.9,email:user.email,statut:"en attente",date:new Date().toISOString()});
 alert("✅ Demande d'investissement envoyée");
 };
-window.inscrire=async()=>{
-try{
-let u=await createUserWithEmailAndPassword(auth,email.value,pass.value);
-await setDoc(doc(db,"clients",u.user.uid),{nom:nom.value,tel:tel.value,email:email.value,credits:0});
-msg.textContent="✅ Compte créé";
-}catch(e){msg.textContent="Erreur : "+e.code}
-};
-window.connecter=async()=>{
-try{await signInWithEmailAndPassword(auth,email.value,pass.value);msg.textContent="✅ Connecté"}
-catch(e){msg.textContent="Erreur : "+e.code}
-};
-window.deconnecter=()=>signOut(auth);
-
-onAuthStateChanged(auth,async u=>{
-user=u;
-if(!u){solde.textContent="";return}
-let d=await getDoc(doc(db,"clients",u.uid));
-if(!d.exists())await setDoc(doc(db,"clients",u.uid),{email:u.email,credits:0});
-d=await getDoc(doc(db,"clients",u.uid));
-solde.textContent="👤 "+u.email+" | 🪙 "+(d.data().credits||0)+" crédits";
-});
-
 window.recharger=async()=>{
 if(!user)return alert("Connecte-toi d'abord");
 await addDoc(collection(db,"recharges"),{email:user.email,uid:user.uid,montant:+montant.value,reference:reference.value,statut:"en attente",date:new Date().toISOString()});
@@ -215,7 +358,8 @@ if(q.includes("routeur"))r="Routeur Airtel illimité 30 jours : 49$ ou 49 crédi
 else if(q.includes("livraison"))r="Livraison à Kolwezi : 10 000 FC.";
 else if(q.includes("crédit")||q.includes("credit"))r="1 crédit = 1$. Recharge par Airtel Money au 0977 434 860, puis entre la référence du SMS dans Mes crédits.";
 else if(q.includes("crypto")||q.includes("usdt")||q.includes("bitcoin"))r="Regarde l'espace Crypto plus bas, prix en temps réel +5%. Pour acheter, passe par l'administration.";
-else if(q.includes("prix"))r="Regarde les produits plus bas, chaque prix est écrit dessus. Dis-moi lequel tu veux.";
+else if(q.includes("parrain")||q.includes("invit")||q.includes("commission"))r="Connecte-toi, ton lien d'invitation est dans Mon compte. Partage-le sur WhatsApp ou Facebook.";
+else if(q.includes("prix"))r="Regarde les produits en présentation, chaque prix est écrit dessus.";
 chat.innerHTML+=`<p>🤖 ${r}</p>`;
 chat.scrollTop=9999;question.value="";
 };
