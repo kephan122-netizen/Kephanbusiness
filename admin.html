@@ -3,132 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin KEPHAN BUSINESS</title>
+<title>ADMIN KEPHAN BUSINESS</title>
 <style>
 body{font-family:Arial;margin:0;background:#eaf2ff;color:#111;position:relative}
 body::before{content:"🐘";position:fixed;top:180px;left:50%;transform:translateX(-50%);font-size:340px;opacity:0.07;z-index:0;pointer-events:none}
-header{background:linear-gradient(135deg,#007fff 0%,#0b2a6b 70%);color:#fff;padding:22px;text-align:center;position:relative;overflow:hidden}
-.drapeau{position:absolute;top:0;right:0;width:150px;height:95px;background:linear-gradient(35deg,#007fff 0%,#007fff 38%,#f7d618 38%,#f7d618 43%,#ce1021 43%,#ce1021 57%,#f7d618 57%,#f7d618 62%,#007fff 62%,#007fff 100%);border-bottom-left-radius:18px}
+header{background:linear-gradient(135deg,#007fff 0%,#0b2a6b 70%);color:#fff;padding:24px;text-align:center;position:relative;overflow:hidden}
+.drapeau{position:absolute;top:0;right:0;width:170px;height:110px;background:linear-gradient(35deg,#007fff 0%,#007fff 38%,#f7d618 38%,#f7d618 43%,#ce1021 43%,#ce1021 57%,#f7d618 57%,#f7d618 62%,#007fff 62%,#007fff 100%);border-bottom-left-radius:18px;opacity:0.25}
 .drapeau span{position:absolute;top:6px;left:10px;font-size:26px;color:#f7d618}
 section{padding:14px;position:relative;z-index:1}
 .box,.card{background:rgba(255,255,255,0.94);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
-button{background:#0b2a6b;color:#fff;border:0;padding:13px;border-radius:10px;width:100%;font-weight:bold;margin:5px 0}
-.green{background:#25D366}.gold{background:#b8860b}.red{background:#c0392b}.fb{background:#1877f2}
-input,textarea{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.icone{background:rgba(255,255,255,0.94);border-radius:16px;padding:18px 8px;text-align:center;font-weight:bold;box-shadow:0 2px 10px #0002}
-img{width:100%;height:160px;object-fit:cover;border-radius:12px}
-.lien{word-break:break-all;background:#eef2ff;padding:10px;border-radius:10px;font-size:13px}
+button{background:#0b2a6b;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin:4px 0}
+.green{background:#25D366}.gold{background:#b8860b}.red{background:#c0392b}.blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b}
+input,textarea,select{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
+img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}.refuse{color:#c0392b;font-weight:bold}
 .idtrans{font-family:monospace;background:#111;color:#7CFC00;padding:8px;border-radius:8px;word-break:break-all}
-.ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}
-.oubli{color:#0b2a6b;text-align:center;font-weight:bold;text-decoration:underline}
+.lien{word-break:break-all;background:#eef2ff;padding:10px;border-radius:10px;font-size:13px}
 </style>
 </head>
 <body>
 <header>
 <div class="drapeau"><span>★</span></div>
-<h1>👑 Admin KEPHAN</h1><p>KEPHAN BUSINESS</p>
+<h1>ADMIN KEPHAN BUSINESS</h1>
+<p id="adminInfo"></p>
 </header>
 
-<section id="etape1"><div class="box">
-<h2>Étape 1 : Se connecter</h2>
-<input id="email" placeholder="Email admin">
-<input id="pass" type="password" placeholder="Mot de passe">
-<button onclick="connecter()">Continuer</button>
-<p class="oubli" onclick="motDePasseOublieAdmin()">Mot de passe oublié ? Réinitialiser</p>
-<p id="msg1"></p>
+<section><div class="box" id="zoneLogin">
+<h2>🔐 Connexion admin</h2>
+<input id="emailAdmin" placeholder="Email admin">
+<input id="passAdmin" type="password" placeholder="Mot de passe">
+<button onclick="connecterAdmin()">Se connecter</button>
+<p id="msgAdmin"></p>
 </div></section>
 
-<section id="etape2" style="display:none"><div class="box">
-<h2>Étape 2 : Clé privée</h2>
-<p id="texteCle"></p>
-<input id="cle" type="password" placeholder="Clé privée, au moins 8 caractères">
-<button onclick="verifierCle()">Entrer</button>
-<p id="msg2"></p>
-</div></section>
+<section id="zoneAdmin" style="display:none">
 
-<section id="panel" style="display:none">
-<div class="grid">
-<div class="icone" onclick="ouvrir('secTransactions')">🧾<br>Historique transactions</div>
-<div class="icone" onclick="ouvrir('secClients')">👤<br>Informations clients</div>
-<div class="icone" onclick="ouvrir('secAnnonces')">📢<br>Annonces présentation</div>
-<div class="icone" onclick="ouvrir('secProduits')">🛍️<br>Mes produits</div>
-<div class="icone" onclick="ouvrir('secAjouter')">➕<br>Ajouter produit</div>
-<div class="icone" onclick="ouvrir('secParrainage')">🎁<br>Parrainage</div>
-<div class="icone" onclick="ouvrir('secRecharges')">🪙<br>Recharges crédits</div>
-<div class="icone" onclick="ouvrir('secCommandes')">📦<br>Commandes</div>
-<div class="icone" onclick="ouvrir('secCrypto')">₿<br>Crypto</div>
-<div class="icone" onclick="ouvrir('secPropositions')">💡<br>Propositions</div>
-<div class="icone" onclick="ouvrir('secReclamations')">📣<br>Réclamations</div>
-<div class="icone" onclick="deconnecter()">🚪<br>Se déconnecter</div>
+<div class="box">
+<h2>📦 Commandes des clients</h2>
+<p>Regarde la preuve de paiement, puis valide ou refuse.</p>
+<div id="commandes">Chargement...</div>
 </div>
 
-<div class="box" id="secTransactions">
-<h2>🧾 Historique de toutes les transactions</h2>
-<div id="listeTransactions">Chargement...</div>
+<div class="box">
+<h2>🪙 Recharges / achats de crédits</h2>
+<p>Regarde la preuve, puis valide : les crédits entrent automatiquement chez le client.</p>
+<div id="recharges">Chargement...</div>
 </div>
 
-<div class="box" id="secClients" style="display:none">
-<h2>👤 Informations des clients</h2>
-<p>Le mot de passe de chaque client est caché et codé par Firebase, personne ne peut le voir. Si un client l'a oublié, appuie le bouton pour lui envoyer un email de réinitialisation.</p>
-<div id="infosClients">Chargement...</div>
+<div class="box">
+<h2>📁 Projets des clients</h2>
+<p>Étudie le projet, commente ce qui manque, puis valide ou refuse.</p>
+<div id="projets">Chargement...</div>
 </div>
 
-<div class="box" id="secAnnonces" style="display:none">
-<h2>📢 Annonces de la présentation</h2>
-<p>Ce que tu écris ici s'affiche tout en haut du site client, avant les produits.</p>
-<input id="aTitre" placeholder="Titre de l'annonce, exemple : Promotion">
-<textarea id="aTexte" placeholder="Écris ton annonce..."></textarea>
-<button class="green" onclick="publierAnnonce()">📢 Publier l'annonce</button>
-<p id="msgAnnonce"></p>
-<h3>Annonces publiées</h3>
-<div id="listeAnnonces">Chargement...</div>
-</div>
-
-<div class="box" id="secAjouter" style="display:none">
-<h2>➕ Ajouter un produit</h2>
-<input id="pNom" placeholder="Nom du produit">
-<input id="pPrix" type="number" placeholder="Prix en $">
-<textarea id="pDesc" placeholder="Description"></textarea>
-<p>Image 1</p><input id="photo1" type="file" accept="image/*">
-<p>Image 2</p><input id="photo2" type="file" accept="image/*">
-<p>Image 3</p><input id="photo3" type="file" accept="image/*">
-<button class="green" onclick="ajouterProduit()">Publier le produit</button>
+<div class="box">
+<h2>➕ Ajouter / modifier un produit</h2>
+<input id="produitId" placeholder="ID produit, laisse vide pour nouveau">
+<input id="produitNom" placeholder="Nom du produit">
+<input id="produitPrix" type="number" placeholder="Prix en $">
+<textarea id="produitDescription" placeholder="Description"></textarea>
+<p>📸 Photos du produit, tu peux en choisir plusieurs</p>
+<input id="produitPhotos" type="file" accept="image/*" multiple>
+<label><input type="checkbox" id="produitVitrine" style="width:auto"> ⭐ Mettre en présentation</label>
+<button class="green" onclick="enregistrerProduit()">Enregistrer le produit</button>
 <p id="msgProduit"></p>
+<h3>🛍️ Nos produits</h3>
+<div id="produitsAdmin">Chargement...</div>
 </div>
 
-<div class="box" id="secProduits" style="display:none">
-<h2>🛍️ Mes produits</h2>
-<p>Appuie ⭐ pour choisir les 5 à 6 produits de la présentation.</p>
-<div id="produitsEKB">Chargement...</div>
+<div class="box">
+<h2>📢 Annonces</h2>
+<input id="annonceTitre" placeholder="Titre de l'annonce">
+<textarea id="annonceTexte" placeholder="Texte de l'annonce"></textarea>
+<button onclick="publierAnnonce()">Publier l'annonce</button>
+<div id="annoncesAdmin"></div>
 </div>
 
-<div class="box" id="secParrainage" style="display:none">
-<h2>🎁 Tableau de bord parrainage</h2>
-<h3>👥 Qui a invité qui</h3>
-<div id="listeClients">Chargement...</div>
-<h3>💰 Commissions et bonus, payés automatiquement</h3>
-<div id="listeCommissions">Chargement...</div>
+<div class="box">
+<h2>👥 Clients</h2>
+<div id="clientsAdmin">Chargement...</div>
 </div>
 
-<div class="box" id="secRecharges" style="display:none"><h2>🪙 Recharges crédits</h2><div id="recharges"></div></div>
-<div class="box" id="secCommandes" style="display:none"><h2>📦 Commandes</h2><div id="commandes"></div></div>
-<div class="box" id="secCrypto" style="display:none"><h2>₿ Crypto</h2><div id="crypto">Chargement...</div></div>
-<div class="box" id="secPropositions" style="display:none"><h2>💡 Propositions</h2><div id="propositions"></div></div>
-<div class="box" id="secReclamations" style="display:none"><h2>📣 Réclamations</h2><div id="reclamations"></div></div>
+<div class="box">
+<h2>🧾 Toutes les transactions</h2>
+<div id="transactionsAdmin">Chargement...</div>
+</div>
+
+<div class="box">
+<h2>💰 Commissions et bonus payés</h2>
+<div id="commissionsAdmin">Chargement...</div>
+</div>
+
+<div class="box">
+<h2>💡 Propositions</h2>
+<div id="propositionsAdmin"></div>
+<h2>📣 Réclamations</h2>
+<div id="reclamationsAdmin"></div>
+<h2>📈 Investissements</h2>
+<div id="investissementsAdmin"></div>
+<h2>♻️ Reventes de crédits</h2>
+<div id="reventesAdmin"></div>
+</div>
+
+<button class="red" onclick="deconnecterAdmin()">Se déconnecter</button>
 </section>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,addDoc,doc,getDoc,updateDoc,deleteDoc,onSnapshot,increment,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,collection,addDoc,onSnapshot,query,where,getDocs,updateDoc,deleteDoc,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const SITE="https://kephan122-netizen.github.io/Kephanbusiness/";
 const PRIX_CREDIT=1.2;
 const TAUX=[0.01,0.005,0.0025];
-let cacheProduits=[],cacheClients=[];
+let cacheProduits=[];
 
 function genererIdTransaction(){
 let d=new Date(),p=n=>String(n).padStart(2,"0");
@@ -147,55 +137,14 @@ montant:montant,statut:statut,date:new Date().toISOString(),dateHeure:dateHeure(
 return id;
 }
 function statutHtml(s){
-if(s==="validé"||s==="payée automatiquement"||s==="déposé")return `<span class="ok">✅ Dépôt fait</span>`;
+if(s==="validé"||s==="validée"||s==="payée automatiquement"||s==="déposé")return `<span class="ok">✅ Validé</span>`;
+if(s==="refusé"||s==="refusée")return `<span class="refuse">❌ Refusé</span>`;
+if(s==="en étude")return `<span class="attente">🔎 En étude</span>`;
 return `<span class="attente">⏳ En attente</span>`;
 }
-function creditsAchetes(x){return x.totalCreditsAchetes!==undefined?x.totalCreditsAchetes:(x.totalRecharges||0)/PRIX_CREDIT}
-
-window.ouvrir=id=>{
-["secTransactions","secClients","secAnnonces","secProduits","secAjouter","secParrainage","secRecharges","secCommandes","secCrypto","secPropositions","secReclamations"]
-.forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");
-};
-
-window.connecter=async()=>{
-try{
-let u=await signInWithEmailAndPassword(auth,email.value,pass.value);
-if(u.user.email!=="kephan122@gmail.com"){msg1.textContent="❌ Ce compte n'est pas admin";return}
-etape1.style.display="none";etape2.style.display="block";
-texteCle.textContent=localStorage.getItem("cleAdmin")?"Entre ta clé privée":"Crée ta clé privée et note-la bien";
-}catch(e){msg1.textContent="Erreur : "+e.code}
-};
-
-window.motDePasseOublieAdmin=async()=>{
-let mail=email.value.trim()||"kephan122@gmail.com";
-try{
-await sendPasswordResetEmail(auth,mail);
-msg1.textContent="✅ Email de réinitialisation envoyé à "+mail+". Ouvre ta boîte email pour créer un nouveau mot de passe admin.";
-}catch(e){msg1.textContent="Erreur : "+e.code}
-};
-
-window.reinitialiserClient=async mailClient=>{
-if(!mailClient)return alert("Ce client n'a pas d'email");
-try{
-await sendPasswordResetEmail(auth,mailClient);
-alert("✅ Email de réinitialisation envoyé au client : "+mailClient);
-}catch(e){alert("Erreur : "+e.code)}
-};
-
-window.verifierCle=()=>{
-let c=cle.value.trim();
-if(c.length<8){msg2.textContent="❌ Au moins 8 caractères";return}
-let ancienne=localStorage.getItem("cleAdmin");
-if(!ancienne){localStorage.setItem("cleAdmin",c)}
-else if(c!==ancienne){msg2.textContent="❌ Clé privée incorrecte";return}
-etape2.style.display="none";panel.style.display="block";charger();
-};
-
-window.deconnecter=async()=>{await signOut(auth);location.reload()};
-
-function lireImage(input){
+function lireImage(f){
 return new Promise(r=>{
-let f=input.files[0];if(!f)return r("");
+if(!f)return r("");
 let img=new Image(),url=URL.createObjectURL(f);
 img.onload=()=>{
 let cv=document.createElement("canvas"),rapport=Math.min(1,800/img.width);
@@ -207,261 +156,289 @@ img.src=url;
 });
 }
 
-function photos(x){return x.photos&&x.photos.length?x.photos:(x.image?[x.image]:[])}
-function lienProduit(id){return SITE+"?produit="+id}
-function nomClient(id){
-let c=cacheClients.find(x=>x.id===id);
-return c?(c.nom||c.email||id):id;
-}
+window.connecterAdmin=async()=>{
+try{await signInWithEmailAndPassword(auth,emailAdmin.value.trim(),passAdmin.value)}
+catch(e){msgAdmin.textContent="❌ Email ou mot de passe incorrect"}
+};
+window.deconnecterAdmin=()=>signOut(auth);
 
-window.publierAnnonce=async()=>{
-if(!aTexte.value.trim()){msgAnnonce.textContent="Écris d'abord ton annonce";return}
-await addDoc(collection(db,"annonces"),{titre:aTitre.value||"Annonce",texte:aTexte.value,date:new Date().toISOString(),dateHeure:dateHeure()});
-aTitre.value="";aTexte.value="";
-msgAnnonce.textContent="✅ Annonce publiée sur la présentation du site";
-};
-window.supprimerAnnonce=async id=>{
-if(confirm("Supprimer cette annonce ?"))await deleteDoc(doc(db,"annonces",id));
-};
-
-window.copierLien=async id=>{
-try{await navigator.clipboard.writeText(lienProduit(id));alert("✅ Lien copié :\n"+lienProduit(id))}
-catch(e){prompt("Copie ce lien :",lienProduit(id))}
-};
-window.partagerWhatsApp=id=>{
-let x=cacheProduits.find(p=>p.id===id);
-window.open("https://wa.me/?text="+encodeURIComponent("🛍️ "+(x?x.nom:"Produit")+" - "+(x?x.prix:0)+" $\n"+lienProduit(id)));
-};
-window.partagerFacebook=id=>{
-window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(lienProduit(id)));
-};
-
-window.ajouterProduit=async()=>{
-msgProduit.textContent="⏳ Publication...";
-let ph=[await lireImage(photo1),await lireImage(photo2),await lireImage(photo3)];
-await addDoc(collection(db,"produitsEKB"),{
-nom:pNom.value,prix:+pPrix.value,description:pDesc.value,
-photos:ph,image:ph[0]||"",vitrine:false,date:new Date().toISOString()
-});
-msgProduit.textContent="✅ Produit publié";ouvrir("secProduits");
-};
-
-window.basculerVitrine=async(id,actuel)=>{
-await updateDoc(doc(db,"produitsEKB",id),{vitrine:!actuel});
-alert(!actuel?"⭐ Produit mis en présentation":"Produit retiré de la présentation");
-};
-window.supprimerProduit=async id=>{
-if(confirm("Retirer ce produit ?"))await deleteDoc(doc(db,"produitsEKB",id));
-};
-window.ouvrirModification=id=>{
-let z=document.getElementById("modif_"+id);
-z.style.display=z.style.display==="none"?"block":"none";
-};
-window.enregistrerModification=async id=>{
-let x=cacheProduits.find(p=>p.id===id);if(!x)return;
-let anciennes=photos(x);
-let nouvelles=[
-await lireImage(document.getElementById("mPhoto1_"+id)),
-await lireImage(document.getElementById("mPhoto2_"+id)),
-await lireImage(document.getElementById("mPhoto3_"+id))
-];
-let finales=nouvelles.map((n,i)=>n||anciennes[i]||"");
-await updateDoc(doc(db,"produitsEKB",id),{
-nom:document.getElementById("mNom_"+id).value,
-prix:+document.getElementById("mPrix_"+id).value,
-description:document.getElementById("mDesc_"+id).value,
-photos:finales,image:finales[0]||""
-});
-alert("✅ Produit, prix et images modifiés");
-};
-
-window.validerRecharge=async(id,uid,montant,mailClient,idTransaction)=>{
-let credits=montant/PRIX_CREDIT;
-let clientDoc=await getDoc(doc(db,"clients",uid));
-let client=clientDoc.exists()?clientDoc.data():{};
-
-await updateDoc(doc(db,"clients",uid),{
-credits:increment(credits),
-totalRecharges:increment(montant),
-totalCreditsAchetes:increment(credits)
-});
-await updateDoc(doc(db,"recharges",id),{statut:"validé",dateValidation:dateHeure()});
-await enregistrerTransaction(uid,mailClient,"Dépôt de crédits validé",credits.toFixed(2)+" crédits déposés pour "+montant+" $",montant,"validé",idTransaction);
-
-let parrains=[client.parrain1,client.parrain2,client.parrain3];
-for(let i=0;i<3;i++){
-if(parrains[i]){
-let commission=montant*TAUX[i];
-let idT=genererIdTransaction();
-await updateDoc(doc(db,"clients",parrains[i]),{credits:increment(commission/PRIX_CREDIT)});
-await addDoc(collection(db,"commissions"),{
-idTransaction:idT,beneficiaireId:parrains[i],branche:i+1,type:"recharge",
-acheteurId:uid,acheteurEmail:mailClient,
-produit:"Achat de crédits",prixAchat:montant,montant:commission,
-statut:"payée automatiquement",date:new Date().toISOString(),dateHeure:dateHeure()
-});
-await enregistrerTransaction(parrains[i],"","Commission branche "+(i+1),"Recharge de "+mailClient,commission,"payée automatiquement",idT);
-}
-}
-
-if(client.parrain1){
-let parrainDoc=await getDoc(doc(db,"clients",client.parrain1));
-if(parrainDoc.exists()&&!parrainDoc.data().bonus10){
-let s=await getDocs(query(collection(db,"clients"),where("parrain1","==",client.parrain1)));
-let qualifies=s.docs.map(d=>d.data()).filter(x=>creditsAchetes(x)>=100).length;
-if(qualifies>=10){
-let idT=genererIdTransaction();
-await updateDoc(doc(db,"clients",client.parrain1),{credits:increment(3),bonus10:true});
-await addDoc(collection(db,"commissions"),{
-idTransaction:idT,beneficiaireId:client.parrain1,branche:1,type:"bonus10",
-produit:"Bonus 10 invités à 100 crédits : +3 crédits",
-montant:3*PRIX_CREDIT,statut:"déposé",
-date:new Date().toISOString(),dateHeure:dateHeure()
-});
-await enregistrerTransaction(client.parrain1,"","Bonus 10 invités","+3 crédits déposés",3*PRIX_CREDIT,"déposé",idT);
-alert("🎁 Bonus de 3 crédits déposé automatiquement au parrain !");
-}
-}
-}
-alert("✅ Recharge validée\n🪙 "+credits.toFixed(2)+" crédits déposés\n🧾 ID transaction : "+(idTransaction||"")+"\nCommissions payées automatiquement aux parrains.");
-};
-
-function liste(nomCol,element){
-onSnapshot(collection(db,nomCol),s=>{
-let listeX=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-element.innerHTML=listeX.map(x=>`<div class="card">
-${x.idTransaction?`<p class="idtrans">🧾 ${x.idTransaction}</p>`:""}
-${Object.entries(x).filter(([k])=>k!=="id").map(([k,v])=>`<b>${k}</b> : ${v}<br>`).join("")}
-</div>`).join("")||"Aucun";
-},()=>element.innerHTML="Aucun");
-}
-
-function charger(){
-onSnapshot(collection(db,"transactions"),s=>{
-let listeT=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-listeTransactions.innerHTML=listeT.map(t=>`<div class="card">
-<p class="idtrans">🧾 ${t.idTransaction||""}</p>
-<b>${t.type||""}</b> : ${t.details||""}<br>
-👤 ${t.email||nomClient(t.uid)}<br>
-Montant : <b>${(t.montant||0).toFixed(2)} $</b><br>
-📅 ${t.dateHeure||(t.date||"").slice(0,10)}<br>
-${statutHtml(t.statut)}
-</div>`).join("")||"Aucune transaction pour le moment";
+onAuthStateChanged(auth,u=>{
+if(!u){zoneLogin.style.display="block";zoneAdmin.style.display="none";adminInfo.textContent="";return}
+zoneLogin.style.display="none";zoneAdmin.style.display="block";
+adminInfo.textContent="👤 "+u.email;
+chargerTout();
 });
 
-onSnapshot(collection(db,"annonces"),s=>{
-let listeA=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-listeAnnonces.innerHTML=listeA.map(a=>`
-<div class="card"><h3>📢 ${a.titre||"Annonce"}</h3><p>${a.texte||""}</p>
-<p>📅 ${a.dateHeure||""}</p>
-<button class="red" onclick="supprimerAnnonce('${a.id}')">Supprimer l'annonce</button></div>
-`).join("")||"Aucune annonce publiée";
+function chargerTout(){
+
+onSnapshot(collection(db,"commandes"),s=>{
+let liste=s.docs.map(d=>({docId:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+commandes.innerHTML=liste.map(c=>`<div class="card">
+<p class="idtrans">🧾 ${c.idTransaction||""}</p>
+🛍️ <b>${c.produit||""}</b> : <b>${c.prix||0} $</b><br>
+👤 ${c.nomClient||""} ${c.email||""}<br>
+📱 ${c.telClient||""}<br>
+Référence paiement : <b>${c.reference||"non mise"}</b><br>
+${c.preuve?`<p>📸 Preuve de paiement :</p><img src="${c.preuve}">`:`<p class="refuse">⚠️ Aucune photo de preuve envoyée</p>`}
+📅 ${c.dateHeure||""}<br>
+${statutHtml(c.statut)}
+${c.commentaireAdmin?`<p>💬 Ton commentaire : ${c.commentaireAdmin}</p>`:""}
+<textarea id="com-commande-${c.docId}" placeholder="Commentaire pour le client, si tu veux"></textarea>
+<button class="green" onclick="deciderCommande('${c.docId}','validée')">✅ Valider la commande</button>
+<button class="red" onclick="deciderCommande('${c.docId}','refusée')">❌ Refuser la commande</button>
+</div>`).join("")||"Aucune commande";
+});
+
+onSnapshot(collection(db,"recharges"),s=>{
+let liste=s.docs.map(d=>({docId:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+recharges.innerHTML=liste.map(r=>`<div class="card">
+<p class="idtrans">🧾 ${r.idTransaction||""}</p>
+🪙 <b>${((r.montant||0)/PRIX_CREDIT).toFixed(2)} crédits</b> pour <b>${r.montant||0} $</b><br>
+👤 ${r.email||""}<br>
+Référence : <b>${r.reference||"non mise"}</b><br>
+${r.preuve?`<p>📸 Preuve de paiement :</p><img src="${r.preuve}">`:`<p class="refuse">⚠️ Aucune photo de preuve envoyée</p>`}
+📅 ${r.dateHeure||""}<br>
+${statutHtml(r.statut)}
+<button class="green" onclick="validerRecharge('${r.docId}')">✅ Valider et déposer les crédits</button>
+<button class="red" onclick="refuserRecharge('${r.docId}')">❌ Refuser</button>
+</div>`).join("")||"Aucune recharge";
+});
+
+onSnapshot(collection(db,"projets"),s=>{
+let liste=s.docs.map(d=>({docId:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+projets.innerHTML=liste.map(p=>`<div class="card">
+<p class="idtrans">🧾 ${p.idTransaction||""}</p>
+📁 <b>${p.titre||""}</b><br>
+👤 ${p.nomClient||""} ${p.email||""}<br>
+📱 ${p.telClient||""}<br>
+<p>${p.description||""}</p>
+Budget : <b>${p.budget||0} $</b><br>
+${p.document?`<p>📸 Document du projet :</p><img src="${p.document}">`:""}
+📅 ${p.dateHeure||""}<br>
+${statutHtml(p.statut)}
+${p.statut==="validé"?`<p class="ok">🤝 KEPHAN BUSINESS accepte ce projet, on va travailler ensemble.</p>`:""}
+${p.commentaireAdmin?`<p>💬 Ton commentaire : ${p.commentaireAdmin}</p>`:""}
+<textarea id="com-projet-${p.docId}" placeholder="Commente le projet : ce qui manque, ce qu'il doit corriger...">${p.commentaireAdmin||""}</textarea>
+<button onclick="commenterProjet('${p.docId}')">💬 Envoyer le commentaire / En étude</button>
+<button class="green" onclick="deciderProjet('${p.docId}','validé')">✅ Valider le projet, on travaille ensemble</button>
+<button class="red" onclick="deciderProjet('${p.docId}','refusé')">❌ Refuser le projet</button>
+</div>`).join("")||"Aucun projet envoyé";
 });
 
 onSnapshot(collection(db,"produitsEKB"),s=>{
 cacheProduits=s.docs.map(d=>({id:d.id,...d.data()}));
-produitsEKB.innerHTML=cacheProduits.map(x=>`
-<div class="card">
-${photos(x)[0]?`<img src="${photos(x)[0]}">`:""}
-<h3>${x.nom||""} ${x.vitrine?"⭐ EN PRÉSENTATION":""}</h3>
-<p><b>${x.prix||0} $</b> / ${(x.prix/PRIX_CREDIT||0).toFixed(2)} crédits</p>
+produitsAdmin.innerHTML=cacheProduits.map(x=>`<div class="card">
+${(x.photos&&x.photos[0])?`<img src="${x.photos[0]}">`:""}
+<h3>${x.nom||""} ${x.vitrine?"⭐":""}</h3>
+<p><b>${x.prix||0} $</b></p>
 <p>${x.description||""}</p>
-<p class="lien">🔗 ${lienProduit(x.id)}</p>
-<button class="gold" onclick="basculerVitrine('${x.id}',${x.vitrine===true})">${x.vitrine?"⭐ Retirer de la présentation":"⭐ Mettre en présentation"}</button>
-<button onclick="copierLien('${x.id}')">🔗 Copier le lien du produit</button>
-<button class="green" onclick="partagerWhatsApp('${x.id}')">💬 Partager sur WhatsApp</button>
-<button class="fb" onclick="partagerFacebook('${x.id}')">📘 Partager sur Facebook</button>
-<button class="gold" onclick="ouvrirModification('${x.id}')">✏️ Modifier image / prix / nom</button>
-<button class="red" onclick="supprimerProduit('${x.id}')">Retirer</button>
-<div id="modif_${x.id}" style="display:none">
-<input id="mNom_${x.id}" value="${(x.nom||"").replace(/"/g,"")}">
-<input id="mPrix_${x.id}" type="number" value="${x.prix||0}">
-<textarea id="mDesc_${x.id}">${x.description||""}</textarea>
-<p>Nouvelle image 1, vide = garder l'ancienne</p>
-<input id="mPhoto1_${x.id}" type="file" accept="image/*">
-<p>Nouvelle image 2, vide = garder l'ancienne</p>
-<input id="mPhoto2_${x.id}" type="file" accept="image/*">
-<p>Nouvelle image 3, vide = garder l'ancienne</p>
-<input id="mPhoto3_${x.id}" type="file" accept="image/*">
-<button class="green" onclick="enregistrerModification('${x.id}')">💾 Enregistrer la modification</button>
-</div>
+<p class="lien">🔗 ${SITE}?produit=${x.id}</p>
+<button onclick="modifierProduit('${x.id}')">✏️ Modifier</button>
+<button class="red" onclick="supprimerProduit('${x.id}')">🗑️ Supprimer</button>
 </div>`).join("")||"Aucun produit";
 });
 
+onSnapshot(collection(db,"annonces"),s=>{
+let liste=s.docs.map(d=>({docId:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+annoncesAdmin.innerHTML=liste.map(a=>`<div class="card"><b>${a.titre||""}</b><p>${a.texte||""}</p>
+<button class="red" onclick="supprimerDoc('annonces','${a.docId}')">🗑️ Supprimer</button></div>`).join("");
+});
+
 onSnapshot(collection(db,"clients"),s=>{
-cacheClients=s.docs.map(d=>({id:d.id,...d.data()}));
+let liste=s.docs.map(d=>({uid:d.id,...d.data()}));
+clientsAdmin.innerHTML=liste.map(c=>`<div class="card">
+👤 <b>${c.nom||""}</b> ${c.email||""}<br>
+📱 ${c.tel||""}<br>
+🪙 ${(c.credits||0).toFixed(2)} crédits = ${((c.credits||0)*PRIX_CREDIT).toFixed(2)} $<br>
+Crédits achetés au total : ${((c.totalCreditsAchetes||0)).toFixed(2)}<br>
+${c.parrainNom?"🎁 Invité par : "+c.parrainNom+"<br>":""}
+<p class="lien">🔗 ${SITE}?invite=${c.uid}</p>
+</div>`).join("")||"Aucun client";
+});
 
-infosClients.innerHTML=cacheClients.map(c=>`
-<div class="card">
-👤 <b>Nom :</b> ${c.nom||"non renseigné"}<br>
-📱 <b>Téléphone :</b> ${c.tel||"non renseigné"}<br>
-✉️ <b>Email :</b> ${c.email||""}<br>
-🔑 <b>Mot de passe :</b> caché et codé par Firebase, impossible à voir<br>
-🪙 <b>Crédits :</b> ${(c.credits||0).toFixed(2)} crédits = ${((c.credits||0)*PRIX_CREDIT).toFixed(2)} $<br>
-🛒 <b>Crédits achetés au total :</b> ${creditsAchetes(c).toFixed(2)}<br>
-🎁 <b>Invité par :</b> ${c.parrainNom||(c.parrain1?nomClient(c.parrain1):"personne, inscription directe")}<br>
-📅 <b>Inscrit le :</b> ${(c.date||"").slice(0,10)}<br>
-<button class="gold" onclick="reinitialiserClient('${c.email||""}')">🔑 Envoyer email de réinitialisation du mot de passe</button>
-<button class="green" onclick="location.href='https://wa.me/${(c.tel||"").replace(/[^0-9]/g,"")}'">💬 WhatsApp du client</button>
-</div>`).join("")||"Aucun client inscrit";
-
-listeClients.innerHTML=cacheClients.map(c=>{
-let invités=cacheClients.filter(x=>x.parrain1===c.id);
-let qualifies=invités.filter(x=>creditsAchetes(x)>=100).length;
-return `<div class="card">
-👤 <b>${c.nom||c.email||""}</b><br>
-📱 ${c.tel||""} | ✉️ ${c.email||""}<br>
-🪙 ${(c.credits||0).toFixed(2)} crédits<br>
-Crédits achetés au total : ${creditsAchetes(c).toFixed(2)}<br>
-🎁 Invité par : ${c.parrainNom||(c.parrain1?nomClient(c.parrain1):"personne, inscription directe")}<br>
-👥 Il a invité : <b>${invités.length} personne(s)</b> | Bonus 3 crédits : <b>${qualifies} / 10</b> ${c.bonus10?"✅ bonus déjà déposé":""}
-${invités.length?"<br>"+invités.map(i=>"• "+(i.nom||i.email)+" ("+creditsAchetes(i).toFixed(2)+" crédits achetés)").join("<br>"):""}
-</div>`;
-}).join("")||"Aucun client inscrit";
+onSnapshot(collection(db,"transactions"),s=>{
+let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+transactionsAdmin.innerHTML=liste.map(t=>`<div class="card">
+<p class="idtrans">🧾 ${t.idTransaction||""}</p>
+<b>${t.type||""}</b> : ${t.details||""}<br>
+👤 ${t.email||""}<br>
+Montant : <b>${(t.montant||0).toFixed(2)} $</b><br>
+📅 ${t.dateHeure||""}<br>
+${statutHtml(t.statut)}
+</div>`).join("")||"Aucune transaction";
 });
 
 onSnapshot(collection(db,"commissions"),s=>{
-let listeC=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-let total=listeC.reduce((t,c)=>t+(c.montant||0),0);
-listeCommissions.innerHTML="<p><b>Total payé automatiquement : "+total.toFixed(2)+" $</b></p>"+
-(listeC.map(c=>`
-<div class="card">
+let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+commissionsAdmin.innerHTML=liste.map(c=>`<div class="card">
 <p class="idtrans">🧾 ${c.idTransaction||""}</p>
-${c.type==="bonus10"?"🎁 <b>Bonus 10 invités : +3 crédits</b>":"🎁 Branche "+c.branche+" : <b>+"+(c.montant||0).toFixed(2)+" $</b>"}<br>
-Payé à : <b>${nomClient(c.beneficiaireId)}</b><br>
-${c.acheteurEmail?"Achat de : "+c.acheteurEmail+"<br>":""}
-${c.produit||""} ${c.prixAchat?"("+c.prixAchat+" $)":""}<br>
-📅 ${c.dateHeure||(c.date||"").slice(0,10)}<br>
+${c.type==="bonus10"?"🎁 Bonus 10 invités : +3 crédits":"Branche "+c.branche+" : <b>+"+(c.montant||0).toFixed(2)+" $</b>"}<br>
+De : ${c.acheteurEmail||""} ${c.produit||""}<br>
+📅 ${c.dateHeure||""}<br>
 ${statutHtml(c.statut)}
-</div>`).join("")||"Aucune commission pour le moment");
+</div>`).join("")||"Aucune commission";
 });
 
-onSnapshot(collection(db,"recharges"),s=>{
-let listeR=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-recharges.innerHTML=listeR.map(x=>`<div class="card">
-<p class="idtrans">🧾 ${x.idTransaction||""}</p>
-👤 ${x.email}<br>
-🪙 ${(x.montant/PRIX_CREDIT||0).toFixed(2)} crédits pour ${x.montant}$<br>
-Référence : ${x.reference}<br>
-📅 ${x.dateHeure||""}<br>
-${statutHtml(x.statut)}
-${x.statut==="en attente"?`<button class="green" onclick="validerRecharge('${x.id}','${x.uid}',${x.montant},'${x.email}','${x.idTransaction||""}')">✅ Valider et déposer les crédits</button>`:""}
-</div>`).join("")||"Aucune recharge";
-});
-
-liste("commandes",commandes);
-liste("propositions",propositions);
-liste("reclamations",reclamations);
-
-fetch("https://api.coingecko.com/api/v3/simple/price?ids=tether,bitcoin,ethereum,binancecoin,solana&vs_currencies=usd")
-.then(r=>r.json())
-.then(d=>{
-crypto.innerHTML=Object.entries(d).map(([k,v])=>
-`<div class="card"><b>${k}</b> : ${v.usd}$<br>Achat : ${(v.usd*1.05).toFixed(4)}$ | Revente : ${(v.usd*0.95).toFixed(4)}$</div>`
-).join("");
-})
-.catch(()=>crypto.textContent="Prix indisponibles");
+listeSimple("propositions",propositionsAdmin);
+listeSimple("reclamations",reclamationsAdmin);
+listeSimple("investissements",investissementsAdmin);
+listeSimple("reventesCredits",reventesAdmin);
 }
+
+function listeSimple(collectionNom,element){
+onSnapshot(collection(db,collectionNom),s=>{
+let liste=s.docs.map(d=>({docId:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+element.innerHTML=liste.map(x=>`<div class="card">
+${x.idTransaction?`<p class="idtrans">🧾 ${x.idTransaction}</p>`:""}
+👤 ${x.email||""}<br>
+${x.texte||x.produit||""} ${x.prix?"- "+x.prix+" $":""} ${x.credits?"- "+x.credits+" crédits":""}<br>
+📅 ${x.dateHeure||""}<br>
+${x.statut?statutHtml(x.statut):""}
+<button class="green" onclick="deciderSimple('${collectionNom}','${x.docId}','validé')">✅ Valider</button>
+<button class="red" onclick="deciderSimple('${collectionNom}','${x.docId}','refusé')">❌ Refuser</button>
+</div>`).join("")||"Rien pour le moment";
+});
+}
+
+window.supprimerDoc=async(col,id)=>{
+if(confirm("Supprimer ?"))await deleteDoc(doc(db,col,id));
+};
+window.deciderSimple=async(col,id,statut)=>{
+await updateDoc(doc(db,col,id),{statut:statut});
+alert(statut==="validé"?"✅ Validé":"❌ Refusé");
+};
+
+window.deciderCommande=async(id,statut)=>{
+let commentaire=document.getElementById("com-commande-"+id).value;
+let ref=doc(db,"commandes",id);
+let snap=await getDoc(ref);
+await updateDoc(ref,{statut:statut,commentaireAdmin:commentaire});
+if(snap.exists()){
+let c=snap.data();
+await enregistrerTransaction(c.uid,c.email,"Commande "+statut,c.produit+(commentaire?" - "+commentaire:""),c.prix||0,statut);
+}
+alert(statut==="validée"?"✅ Commande validée, le client va le voir dans son historique":"❌ Commande refusée, le client va le voir dans son historique");
+};
+
+window.refuserRecharge=async id=>{
+let ref=doc(db,"recharges",id);
+let snap=await getDoc(ref);
+await updateDoc(ref,{statut:"refusé"});
+if(snap.exists()){
+let r=snap.data();
+await enregistrerTransaction(r.uid,r.email,"Recharge refusée","Réf "+(r.reference||""),r.montant||0,"refusé");
+}
+alert("❌ Recharge refusée");
+};
+
+window.validerRecharge=async id=>{
+let ref=doc(db,"recharges",id);
+let snap=await getDoc(ref);
+if(!snap.exists())return;
+let r=snap.data();
+if(r.statut==="validé"){alert("⚠️ Déjà validée, les crédits sont déjà déposés");return}
+let credits=(r.montant||0)/PRIX_CREDIT;
+await updateDoc(ref,{statut:"validé"});
+await updateDoc(doc(db,"clients",r.uid),{
+credits:increment(credits),
+totalRecharges:increment(r.montant||0),
+totalCreditsAchetes:increment(credits)
+});
+await enregistrerTransaction(r.uid,r.email,"Dépôt de crédits",credits.toFixed(2)+" crédits déposés - Réf "+(r.reference||""),r.montant||0,"déposé");
+
+let clientSnap=await getDoc(doc(db,"clients",r.uid));
+if(clientSnap.exists()){
+let profil=clientSnap.data();
+let parrains=[profil.parrain1,profil.parrain2,profil.parrain3];
+for(let i=0;i<3;i++){
+if(parrains[i]){
+let montant=(r.montant||0)*TAUX[i];
+let idT=genererIdTransaction();
+await updateDoc(doc(db,"clients",parrains[i]),{credits:increment(montant/PRIX_CREDIT)});
+await addDoc(collection(db,"commissions"),{
+idTransaction:idT,beneficiaireId:parrains[i],branche:i+1,type:"recharge",
+acheteurId:r.uid,acheteurEmail:r.email,produit:"Recharge de crédits",
+prixAchat:r.montant||0,montant:montant,statut:"payée automatiquement",
+date:new Date().toISOString(),dateHeure:dateHeure()
+});
+await enregistrerTransaction(parrains[i],"","Commission branche "+(i+1),"Recharge de "+r.email,montant,"payée automatiquement",idT);
+}
+}
+if(profil.parrain1){
+let invites=await getDocs(query(collection(db,"clients"),where("parrain1","==",profil.parrain1)));
+let qualifies=invites.docs.map(d=>d.data()).filter(x=>(x.totalCreditsAchetes||0)>=100).length;
+let parrainSnap=await getDoc(doc(db,"clients",profil.parrain1));
+if(qualifies>=10&&parrainSnap.exists()&&!parrainSnap.data().bonus10){
+let idT=genererIdTransaction();
+await updateDoc(doc(db,"clients",profil.parrain1),{credits:increment(3),bonus10:true});
+await addDoc(collection(db,"commissions"),{
+idTransaction:idT,beneficiaireId:profil.parrain1,type:"bonus10",
+produit:"Bonus 10 invités",montant:3*PRIX_CREDIT,statut:"payée automatiquement",
+date:new Date().toISOString(),dateHeure:dateHeure()
+});
+await enregistrerTransaction(profil.parrain1,"","Bonus 10 invités","+3 crédits déposés",3*PRIX_CREDIT,"déposé",idT);
+}
+}
+}
+alert("✅ Recharge validée, "+credits.toFixed(2)+" crédits déposés chez le client");
+};
+
+window.commenterProjet=async id=>{
+let commentaire=document.getElementById("com-projet-"+id).value;
+if(!commentaire.trim()){alert("Écris d'abord ton commentaire : ce qui manque dans le projet");return}
+await updateDoc(doc(db,"projets",id),{commentaireAdmin:commentaire,statut:"en étude"});
+alert("💬 Commentaire envoyé au client, projet en étude");
+};
+window.deciderProjet=async(id,statut)=>{
+let commentaire=document.getElementById("com-projet-"+id).value;
+let ref=doc(db,"projets",id);
+let snap=await getDoc(ref);
+await updateDoc(ref,{statut:statut,commentaireAdmin:commentaire});
+if(snap.exists()){
+let p=snap.data();
+await enregistrerTransaction(p.uid,p.email,"Projet "+statut,p.titre+(commentaire?" - "+commentaire:""),p.budget||0,statut);
+}
+alert(statut==="validé"?"✅ Projet validé : KEPHAN BUSINESS accepte le projet, on va travailler ensemble":"❌ Projet refusé, le client va voir ton commentaire");
+};
+
+window.enregistrerProduit=async()=>{
+msgProduit.textContent="⏳ Enregistrement...";
+let photos=[];
+for(let f of produitPhotos.files){photos.push(await lireImage(f))}
+let donnees={
+nom:produitNom.value,prix:+produitPrix.value||0,
+description:produitDescription.value,vitrine:produitVitrine.checked,
+date:new Date().toISOString()
+};
+if(photos.length)donnees.photos=photos;
+if(produitId.value.trim()){
+await setDoc(doc(db,"produitsEKB",produitId.value.trim()),donnees,{merge:true});
+}else{
+await addDoc(collection(db,"produitsEKB"),donnees);
+}
+produitId.value="";produitNom.value="";produitPrix.value="";produitDescription.value="";produitPhotos.value="";produitVitrine.checked=false;
+msgProduit.textContent="✅ Produit enregistré";
+};
+window.modifierProduit=id=>{
+let x=cacheProduits.find(p=>p.id===id);
+if(!x)return;
+produitId.value=x.id;produitNom.value=x.nom||"";produitPrix.value=x.prix||0;
+produitDescription.value=x.description||"";produitVitrine.checked=!!x.vitrine;
+window.scrollTo(0,0);
+alert("Modifie, puis appuie Enregistrer le produit. Sans nouvelle photo, les anciennes photos restent.");
+};
+window.supprimerProduit=async id=>{
+if(confirm("Supprimer ce produit ?"))await deleteDoc(doc(db,"produitsEKB",id));
+};
+
+window.publierAnnonce=async()=>{
+await addDoc(collection(db,"annonces"),{
+titre:annonceTitre.value,texte:annonceTexte.value,
+date:new Date().toISOString(),dateHeure:dateHeure()
+});
+annonceTitre.value="";annonceTexte.value="";
+alert("✅ Annonce publiée");
+};
 </script>
 </body>
 </html>
