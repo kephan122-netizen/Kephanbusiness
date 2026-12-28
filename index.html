@@ -24,6 +24,7 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 .lien{word-break:break-all;background:#eef2ff;padding:10px;border-radius:10px;font-size:13px}
 .oubli{color:#0b2a6b;text-align:center;font-weight:bold;text-decoration:underline}
 .ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}
+.idtrans{font-family:monospace;background:#111;color:#7CFC00;padding:8px;border-radius:8px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -93,7 +94,8 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 </div>
 
 <div class="box" id="zoneHistorique" style="display:none">
-<h2>🧾 Mon historique</h2>
+<h2>🧾 Historique de mes transactions</h2>
+<div id="historiqueTransactions">Chargement...</div>
 <h3>🪙 Mes achats de crédits</h3>
 <div id="historiqueRecharges">Chargement...</div>
 <h3>🛍️ Mes achats de produits</h3>
@@ -159,6 +161,26 @@ const SITE="https://kephan122-netizen.github.io/Kephanbusiness/";
 const PRIX_CREDIT=1.2;
 const TAUX=[0.01,0.005,0.0025];
 let user=null,cacheProduits=[],monProfil=null;
+
+function genererIdTransaction(){
+let d=new Date(),p=n=>String(n).padStart(2,"0");
+let date=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+let heure=p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+let code=Math.random().toString(36).slice(2,6).toUpperCase();
+return "EKB-"+date+"-"+heure+"-"+code;
+}
+function dateHeure(){
+let d=new Date(),p=n=>String(n).padStart(2,"0");
+return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" à "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+}
+async function enregistrerTransaction(uid,email,type,details,montant,statut,idTransaction){
+let id=idTransaction||genererIdTransaction();
+await addDoc(collection(db,"transactions"),{
+idTransaction:id,uid:uid,email:email,type:type,details:details,
+montant:montant,statut:statut,date:new Date().toISOString(),dateHeure:dateHeure()
+});
+return id;
+}
 
 let inviteurLien=new URLSearchParams(location.search).get("invite");
 if(inviteurLien)localStorage.setItem("inviteur",inviteurLien);
@@ -226,6 +248,7 @@ email:email.value.trim(),credits:0,totalRecharges:0,totalCreditsAchetes:0,bonus1
 parrain1:parrain1,parrain2:parrain2,parrain3:parrain3,parrainNom:parrainNom,
 date:new Date().toISOString()
 });
+await enregistrerTransaction(u.user.uid,email.value.trim(),"Inscription","Création du compte"+(parrainNom?" - invité par "+parrainNom:""),0,"validé");
 msgInscription.textContent="✅ Compte créé, tu es connecté";
 }catch(e){msgInscription.textContent="Erreur : "+e.code}
 };
@@ -266,20 +289,32 @@ Inscrit le : ${(x.date||"").slice(0,10)}</div>`).join("")||"Tu n'as encore invit
 }
 
 function chargerHistorique(){
+onSnapshot(query(collection(db,"transactions"),where("uid","==",user.uid)),s=>{
+let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+historiqueTransactions.innerHTML=liste.map(t=>`<div class="card">
+<p class="idtrans">🧾 ${t.idTransaction||""}</p>
+<b>${t.type||""}</b> : ${t.details||""}<br>
+Montant : <b>${(t.montant||0).toFixed(2)} $</b><br>
+📅 ${t.dateHeure||(t.date||"").slice(0,10)}<br>
+${statutHtml(t.statut)}
+</div>`).join("")||"Aucune transaction pour le moment";
+});
 onSnapshot(query(collection(db,"recharges"),where("uid","==",user.uid)),s=>{
 let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 historiqueRecharges.innerHTML=liste.map(r=>`<div class="card">
+<p class="idtrans">🧾 ${r.idTransaction||""}</p>
 🪙 Achat de crédits : <b>${enCredits(r.montant||0)} crédits</b> pour ${r.montant||0} $<br>
 Référence : ${r.reference||""}<br>
-Date : ${(r.date||"").slice(0,10)}<br>
+📅 ${r.dateHeure||(r.date||"").slice(0,10)}<br>
 ${statutHtml(r.statut)}
 </div>`).join("")||"Tu n'as pas encore acheté de crédits";
 });
 onSnapshot(query(collection(db,"commandes"),where("uid","==",user.uid)),s=>{
 let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 historiqueAchats.innerHTML=liste.map(c=>`<div class="card">
+<p class="idtrans">🧾 ${c.idTransaction||""}</p>
 🛍️ ${c.produit||""} : <b>${c.prix||0} $</b> / ${enCredits(c.prix||0)} crédits<br>
-Date : ${(c.date||"").slice(0,10)}<br>
+📅 ${c.dateHeure||(c.date||"").slice(0,10)}<br>
 Statut : ${c.statut||"en attente"}
 </div>`).join("")||"Tu n'as pas encore acheté de produit";
 });
@@ -288,10 +323,11 @@ let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date|
 let total=liste.reduce((t,c)=>t+(c.montant||0),0);
 let html="<p><b>Total reçu automatiquement : "+total.toFixed(2)+" $</b></p>"+
 (liste.map(c=>`<div class="card">
+<p class="idtrans">🧾 ${c.idTransaction||""}</p>
 ${c.type==="bonus10"?"🎁 <b>Bonus 10 invités : +3 crédits déposés</b>":"Branche "+c.branche+" : <b>+"+(c.montant||0).toFixed(2)+" $</b>"}<br>
 ${c.acheteurEmail?"De : "+c.acheteurEmail+"<br>":""}
 ${c.produit||""} ${c.prixAchat?"("+c.prixAchat+" $)":""}<br>
-Date : ${(c.date||"").slice(0,10)}<br>
+📅 ${c.dateHeure||(c.date||"").slice(0,10)}<br>
 ${statutHtml(c.statut)}
 </div>`).join("")||"Aucun dépôt pour le moment");
 mesCommissions.innerHTML=html;
@@ -373,45 +409,55 @@ let parrains=[monProfil.parrain1,monProfil.parrain2,monProfil.parrain3];
 for(let i=0;i<3;i++){
 if(parrains[i]){
 let montant=prix*TAUX[i];
+let idT=genererIdTransaction();
 await updateDoc(doc(db,"clients",parrains[i]),{credits:increment(montant/PRIX_CREDIT)});
 await addDoc(collection(db,"commissions"),{
-beneficiaireId:parrains[i],branche:i+1,type:"achat",
+idTransaction:idT,beneficiaireId:parrains[i],branche:i+1,type:"achat",
 acheteurId:user.uid,acheteurEmail:user.email,
 produit:produit,prixAchat:prix,montant:montant,
-statut:"payée automatiquement",date:new Date().toISOString()
+statut:"payée automatiquement",date:new Date().toISOString(),dateHeure:dateHeure()
 });
+await enregistrerTransaction(parrains[i],"","Commission branche "+(i+1),"Achat de "+user.email+" : "+produit,montant,"payée automatiquement",idT);
 }
 }
 }
 
 window.acheter=async(n,p)=>{
 if(!user)return alert("Connecte-toi d'abord, l'espace connexion est juste après la présentation");
-await addDoc(collection(db,"commandes"),{produit:n,prix:p,email:user.email,uid:user.uid,statut:"en attente",date:new Date().toISOString()});
+let idT=genererIdTransaction();
+await addDoc(collection(db,"commandes"),{idTransaction:idT,produit:n,prix:p,email:user.email,uid:user.uid,statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()});
+await enregistrerTransaction(user.uid,user.email,"Achat produit",n,p,"en attente",idT);
 await commissionsAutomatiques(n,p);
-alert("✅ Demande envoyée à l'administration. Regarde ton historique dans Mon compte.");
+alert("✅ Achat enregistré\n🧾 ID transaction : "+idT+"\n📅 "+dateHeure()+"\nRegarde ton historique dans Mon compte.");
 };
 window.investir=async(n,p)=>{
 if(!user)return alert("Connecte-toi d'abord");
-await addDoc(collection(db,"investissements"),{produit:n,prix:p,prixInvestisseur:p*0.9,email:user.email,uid:user.uid,statut:"en attente",date:new Date().toISOString()});
-alert("✅ Demande d'investissement envoyée");
+let idT=genererIdTransaction();
+await addDoc(collection(db,"investissements"),{idTransaction:idT,produit:n,prix:p,prixInvestisseur:p*0.9,email:user.email,uid:user.uid,statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()});
+await enregistrerTransaction(user.uid,user.email,"Investissement",n,p,"en attente",idT);
+alert("✅ Demande d'investissement envoyée\n🧾 ID transaction : "+idT);
 };
 window.recharger=async()=>{
 if(!user)return alert("Connecte-toi d'abord");
-await addDoc(collection(db,"recharges"),{email:user.email,uid:user.uid,montant:+montant.value,creditsDemandes:+montant.value/PRIX_CREDIT,reference:reference.value,statut:"en attente",date:new Date().toISOString()});
-msgCredit.textContent="⏳ En attente de validation par l'admin. Tu recevras "+enCredits(+montant.value)+" crédits. Vérifie dans ton historique si le dépôt est fait.";
+let idT=genererIdTransaction();
+await addDoc(collection(db,"recharges"),{idTransaction:idT,email:user.email,uid:user.uid,montant:+montant.value,creditsDemandes:+montant.value/PRIX_CREDIT,reference:reference.value,statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()});
+await enregistrerTransaction(user.uid,user.email,"Achat de crédits",enCredits(+montant.value)+" crédits - Réf "+reference.value,+montant.value,"en attente",idT);
+msgCredit.textContent="⏳ En attente de validation. ID transaction : "+idT+" - "+dateHeure()+". Vérifie dans ton historique si le dépôt est fait.";
 };
 window.revendre=async()=>{
 if(!user)return alert("Connecte-toi d'abord");
 let c=+vente.value;
-await addDoc(collection(db,"reventesCredits"),{email:user.email,uid:user.uid,credits:c,aRecevoir:c*PRIX_CREDIT*0.9,statut:"en attente",date:new Date().toISOString()});
-msgCredit.textContent="⏳ Tu recevras "+(c*PRIX_CREDIT*0.9).toFixed(2)+"$ après validation";
+let idT=genererIdTransaction();
+await addDoc(collection(db,"reventesCredits"),{idTransaction:idT,email:user.email,uid:user.uid,credits:c,aRecevoir:c*PRIX_CREDIT*0.9,statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()});
+await enregistrerTransaction(user.uid,user.email,"Revente de crédits",c+" crédits",c*PRIX_CREDIT*0.9,"en attente",idT);
+msgCredit.textContent="⏳ Tu recevras "+(c*PRIX_CREDIT*0.9).toFixed(2)+"$ après validation. ID transaction : "+idT;
 };
 window.envoyerProposition=async()=>{
-await addDoc(collection(db,"propositions"),{texte:texteProposition.value,email:user?user.email:"visiteur",date:new Date().toISOString()});
+await addDoc(collection(db,"propositions"),{texte:texteProposition.value,email:user?user.email:"visiteur",date:new Date().toISOString(),dateHeure:dateHeure()});
 msgProposition.textContent="✅ Proposition envoyée";texteProposition.value="";
 };
 window.envoyerReclamation=async()=>{
-await addDoc(collection(db,"reclamations"),{texte:texteReclamation.value,email:user?user.email:"visiteur",date:new Date().toISOString()});
+await addDoc(collection(db,"reclamations"),{texte:texteReclamation.value,email:user?user.email:"visiteur",date:new Date().toISOString(),dateHeure:dateHeure()});
 msgReclamation.textContent="✅ Réclamation envoyée";texteReclamation.value="";
 };
 
@@ -421,7 +467,7 @@ chat.innerHTML+=`<p class="me">${question.value}</p>`;
 let r="Je transmets à l'administration. Écris prix, routeur, livraison, crédits, crypto ou parrainage, ou clique WhatsApp si tu n'es pas satisfait.";
 if(q.includes("routeur"))r="Routeur Airtel illimité 30 jours : 49$. Livraison à Kolwezi : 10 000 FC.";
 else if(q.includes("livraison"))r="Livraison à Kolwezi : 10 000 FC.";
-else if(q.includes("historique")||q.includes("dépôt")||q.includes("depot"))r="Connecte-toi et regarde l'espace Mon historique : tu verras tes achats de crédits et si le dépôt est fait ✅ ou encore en attente ⏳.";
+else if(q.includes("historique")||q.includes("transaction")||q.includes("dépôt")||q.includes("depot"))r="Connecte-toi et regarde Historique de mes transactions : chaque transaction a son ID avec la date et l'heure, et tu vois si le dépôt est fait ✅ ou en attente ⏳.";
 else if(q.includes("crédit")||q.includes("credit"))r="1 crédit = 1,2$. Exemple : 12$ = 10 crédits. Recharge par Airtel Money au 0977 434 860.";
 else if(q.includes("crypto")||q.includes("usdt")||q.includes("bitcoin"))r="Regarde l'espace Crypto plus bas, prix en temps réel +5%. Pour acheter, passe par l'administration.";
 else if(q.includes("parrain")||q.includes("invit")||q.includes("commission")||q.includes("bonus"))r="Connecte-toi, ton lien d'invitation est dans Mon compte. Commissions automatiques : 1%, 0,5%, 0,25%. Bonus de 3 crédits si 10 invités achètent chacun 100 crédits.";
