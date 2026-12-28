@@ -8,7 +8,7 @@
 body{font-family:Arial;margin:0;background:#eaf2ff;color:#111;position:relative}
 body::before{content:"🐘";position:fixed;top:180px;left:50%;transform:translateX(-50%);font-size:340px;opacity:0.07;z-index:0;pointer-events:none}
 header{background:linear-gradient(135deg,#007fff 0%,#0b2a6b 70%);color:#fff;padding:24px;text-align:center;position:relative;overflow:hidden}
-.drapeau{position:absolute;top:0;right:0;width:150px;height:95px;background:linear-gradient(35deg,#007fff 0%,#007fff 38%,#f7d618 38%,#f7d618 43%,#ce1021 43%,#ce1021 57%,#f7d618 57%,#f7d618 62%,#007fff 62%,#007fff 100%);border-bottom-left-radius:18px}
+.drapeau{position:absolute;top:0;right:0;width:170px;height:110px;background:linear-gradient(35deg,#007fff 0%,#007fff 38%,#f7d618 38%,#f7d618 43%,#ce1021 43%,#ce1021 57%,#f7d618 57%,#f7d618 62%,#007fff 62%,#007fff 100%);border-bottom-left-radius:18px;opacity:0.25}
 .drapeau span{position:absolute;top:6px;left:10px;font-size:26px;color:#f7d618}
 section{padding:14px;position:relative;z-index:1}
 .box,.card{background:rgba(255,255,255,0.94);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
@@ -25,6 +25,16 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 .oubli{color:#0b2a6b;text-align:center;font-weight:bold;text-decoration:underline}
 .ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}
 .idtrans{font-family:monospace;background:#111;color:#7CFC00;padding:8px;border-radius:8px;word-break:break-all}
+.recherche{background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 2px 10px #0002}
+.recherche input{border:0;width:88%;font-size:16px}
+.nomClient{background:rgba(255,255,255,0.94);border-radius:14px;padding:16px;margin:10px 0;font-size:22px;font-weight:bold;color:#0b2a6b;box-shadow:0 2px 10px #0002}
+.groupe{background:rgba(255,255,255,0.94);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
+.groupe h3{margin:0 0 12px 0;color:#222}
+.icones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.icone{padding:10px 4px;border-radius:14px}
+.icone:active{background:#eef2ff}
+.icone .symbole{font-size:38px;display:block;margin-bottom:8px}
+.icone .texte{font-size:14px;color:#333}
 </style>
 </head>
 <body>
@@ -40,11 +50,43 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 <div class="box" id="detailContenu"></div>
 </section>
 
-<section>
+<section id="secPresentation">
 <h2>📢 Annonces KEPHAN BUSINESS</h2>
 <div id="annonces">Chargement...</div>
 <h2>⭐ Nos produits en présentation</h2>
 <div class="grid" id="vitrine">Chargement...</div>
+</section>
+
+<section id="tableauBord" style="display:none">
+<div class="recherche">🔍 <input id="recherche" placeholder="Recherche par nom de produit" oninput="filtrerProduits()"></div>
+<div class="nomClient"><span id="nomDashboard">CLIENT</span> <span style="float:right">▦</span></div>
+
+<div class="groupe"><h3>Boutique</h3><div class="icones">
+<div class="icone" onclick="aller('secProduits')"><span class="symbole">🛍️</span><span class="texte">Tous les produits</span></div>
+<div class="icone" onclick="aller('secPresentation')"><span class="symbole">⭐</span><span class="texte">Présentation</span></div>
+<div class="icone" onclick="aller('secCrypto')"><span class="symbole">₿</span><span class="texte">Crypto</span></div>
+</div></div>
+
+<div class="groupe"><h3>Mon argent</h3><div class="icones">
+<div class="icone" onclick="aller('secCredits')"><span class="symbole">🪙</span><span class="texte">Mes crédits</span></div>
+<div class="icone" onclick="aller('zoneHistorique')"><span class="symbole">🧾</span><span class="texte">Historique transactions</span></div>
+<div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">💰</span><span class="texte">Mes commissions</span></div>
+</div></div>
+
+<div class="groupe"><h3>Parrainage</h3><div class="icones">
+<div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">🎁</span><span class="texte">Inviter un ami</span></div>
+<div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">👥</span><span class="texte">Mes invités</span></div>
+<div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">🏆</span><span class="texte">Bonus 3 crédits</span></div>
+</div></div>
+
+<div class="groupe"><h3>Aide et informations</h3><div class="icones">
+<div class="icone" onclick="aller('secAssistance')"><span class="symbole">💬</span><span class="texte">Assistance</span></div>
+<div class="icone" onclick="aller('secProposition')"><span class="symbole">💡</span><span class="texte">Propositions</span></div>
+<div class="icone" onclick="aller('secReclamation')"><span class="symbole">📣</span><span class="texte">Réclamations</span></div>
+<div class="icone" onclick="aller('secPresentation')"><span class="symbole">🔔</span><span class="texte">Annonces</span></div>
+<div class="icone" onclick="aller('zoneCompte')"><span class="symbole">👤</span><span class="texte">Mon compte</span></div>
+<div class="icone" onclick="deconnecter()"><span class="symbole">🚪</span><span class="texte">Se déconnecter</span></div>
+</div></div>
 </section>
 
 <section><div class="box" id="zoneConnexion">
@@ -105,7 +147,7 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 </div>
 </section>
 
-<section><div class="box">
+<section id="secAssistance"><div class="box">
 <h2>💬 Assistance KEPHAN</h2>
 <div id="chat"></div>
 <input id="question" placeholder="Écris : prix, routeur, livraison, crédits, crypto, parrainage...">
@@ -113,12 +155,12 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 <button class="green" onclick="location.href='https://wa.me/243977434860'">Pas satisfait ? WhatsApp</button>
 </div></section>
 
-<section>
+<section id="secProduits">
 <h2>🛍️ Tous nos produits</h2>
 <div class="grid" id="produits">Chargement...</div>
 </section>
 
-<section><div class="box">
+<section id="secCredits"><div class="box">
 <h2>🪙 Mes crédits</h2>
 <p><b>1 crédit = 1,2 $</b>. Exemple : tu envoies 12 $, tu reçois 10 crédits.<br>
 Recharge par Airtel Money : <b>0977 434 860</b></p>
@@ -130,20 +172,20 @@ Recharge par Airtel Money : <b>0977 434 860</b></p>
 <p id="msgCredit"></p>
 </div></section>
 
-<section><div class="box">
+<section id="secCrypto"><div class="box">
 <h2>₿ Crypto en temps réel</h2>
 <p>Achat : prix +5% | Revente : prix -5%. Passe par l'administration pour acheter.</p>
 <div id="crypto">Chargement des prix...</div>
 </div></section>
 
-<section><div class="box">
+<section id="secProposition"><div class="box">
 <h2>💡 Faire une proposition</h2>
 <textarea id="texteProposition" placeholder="Écris ta proposition..."></textarea>
 <button onclick="envoyerProposition()">Envoyer ma proposition</button>
 <p id="msgProposition"></p>
 </div></section>
 
-<section><div class="box">
+<section id="secReclamation"><div class="box">
 <h2>📣 Faire une réclamation</h2>
 <textarea id="texteReclamation" placeholder="Écris ta réclamation..."></textarea>
 <button onclick="envoyerReclamation()">Envoyer ma réclamation</button>
@@ -162,21 +204,23 @@ const PRIX_CREDIT=1.2;
 const TAUX=[0.01,0.005,0.0025];
 let user=null,cacheProduits=[],monProfil=null;
 
+window.aller=id=>{
+let el=document.getElementById(id);
+if(el)el.scrollIntoView({behavior:"smooth"});
+};
+
 function genererIdTransaction(){
 let d=new Date(),p=n=>String(n).padStart(2,"0");
-let date=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
-let heure=p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
-let code=Math.random().toString(36).slice(2,6).toUpperCase();
-return "EKB-"+date+"-"+heure+"-"+code;
+return "EKB-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
 }
 function dateHeure(){
 let d=new Date(),p=n=>String(n).padStart(2,"0");
 return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" à "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
 }
-async function enregistrerTransaction(uid,email,type,details,montant,statut,idTransaction){
+async function enregistrerTransaction(uid,mail,type,details,montant,statut,idTransaction){
 let id=idTransaction||genererIdTransaction();
 await addDoc(collection(db,"transactions"),{
-idTransaction:id,uid:uid,email:email,type:type,details:details,
+idTransaction:id,uid:uid,email:mail,type:type,details:details,
 montant:montant,statut:statut,date:new Date().toISOString(),dateHeure:dateHeure()
 });
 return id;
@@ -259,18 +303,21 @@ onAuthStateChanged(auth,async u=>{
 user=u;
 if(!u){
 solde.textContent="";monProfil=null;
+tableauBord.style.display="none";
 zoneCompte.style.display="none";zoneParrainage.style.display="none";zoneHistorique.style.display="none";
 zoneConnexion.style.display="block";return;
 }
 onSnapshot(doc(db,"clients",u.uid),async d=>{
 if(!d.exists()){await setDoc(doc(db,"clients",u.uid),{email:u.email,credits:0,totalRecharges:0,totalCreditsAchetes:0,bonus10:false,parrain1:"",parrain2:"",parrain3:""});return}
 monProfil=d.data();
+nomDashboard.textContent=(monProfil.nom||u.email).toUpperCase();
 solde.textContent="👤 "+u.email+" | 🪙 "+(monProfil.credits||0).toFixed(2)+" crédits";
 compteInfo.innerHTML="👤 "+(monProfil.nom||u.email)+"<br>📱 "+(monProfil.tel||"")+
 "<br>🪙 "+(monProfil.credits||0).toFixed(2)+" crédits = "+((monProfil.credits||0)*PRIX_CREDIT).toFixed(2)+" $"+
 (monProfil.parrainNom?"<br>🎁 Invité par : "+monProfil.parrainNom:"");
 });
 zoneConnexion.style.display="none";zoneInscription.style.display="none";
+tableauBord.style.display="block";
 zoneCompte.style.display="block";zoneParrainage.style.display="block";zoneHistorique.style.display="block";
 monLienInvitation.textContent=SITE+"?invite="+u.uid;
 chargerParrainage();
@@ -374,6 +421,13 @@ ${photos(x)[0]?`<img src="${photos(x)[0]}" onclick="voirProduit('${x.id}')">`:""
 </div>`;
 }
 
+window.filtrerProduits=()=>{
+let q=recherche.value.toLowerCase().trim();
+let liste=q?cacheProduits.filter(x=>(x.nom||"").toLowerCase().includes(q)):cacheProduits;
+produits.innerHTML=liste.map(carteProduit).join("")||"Aucun produit trouvé";
+if(q)aller('secProduits');
+};
+
 onSnapshot(collection(db,"produitsEKB"),s=>{
 cacheProduits=s.docs.map(d=>({id:d.id,...d.data()}));
 let choisis=cacheProduits.filter(x=>x.vitrine===true).slice(0,6);
@@ -467,10 +521,10 @@ chat.innerHTML+=`<p class="me">${question.value}</p>`;
 let r="Je transmets à l'administration. Écris prix, routeur, livraison, crédits, crypto ou parrainage, ou clique WhatsApp si tu n'es pas satisfait.";
 if(q.includes("routeur"))r="Routeur Airtel illimité 30 jours : 49$. Livraison à Kolwezi : 10 000 FC.";
 else if(q.includes("livraison"))r="Livraison à Kolwezi : 10 000 FC.";
-else if(q.includes("historique")||q.includes("transaction")||q.includes("dépôt")||q.includes("depot"))r="Connecte-toi et regarde Historique de mes transactions : chaque transaction a son ID avec la date et l'heure, et tu vois si le dépôt est fait ✅ ou en attente ⏳.";
+else if(q.includes("historique")||q.includes("transaction")||q.includes("dépôt")||q.includes("depot"))r="Appuie l'icône 🧾 Historique transactions dans ton tableau de bord.";
 else if(q.includes("crédit")||q.includes("credit"))r="1 crédit = 1,2$. Exemple : 12$ = 10 crédits. Recharge par Airtel Money au 0977 434 860.";
-else if(q.includes("crypto")||q.includes("usdt")||q.includes("bitcoin"))r="Regarde l'espace Crypto plus bas, prix en temps réel +5%. Pour acheter, passe par l'administration.";
-else if(q.includes("parrain")||q.includes("invit")||q.includes("commission")||q.includes("bonus"))r="Connecte-toi, ton lien d'invitation est dans Mon compte. Commissions automatiques : 1%, 0,5%, 0,25%. Bonus de 3 crédits si 10 invités achètent chacun 100 crédits.";
+else if(q.includes("crypto")||q.includes("usdt")||q.includes("bitcoin"))r="Appuie l'icône ₿ Crypto dans ton tableau de bord.";
+else if(q.includes("parrain")||q.includes("invit")||q.includes("commission")||q.includes("bonus"))r="Appuie l'icône 🎁 Inviter un ami. Commissions automatiques : 1%, 0,5%, 0,25%. Bonus de 3 crédits si 10 invités achètent chacun 100 crédits.";
 else if(q.includes("prix"))r="Regarde les produits en présentation, chaque prix est écrit dessus.";
 chat.innerHTML+=`<p>🤖 ${r}</p>`;
 chat.scrollTop=9999;question.value="";
