@@ -21,6 +21,7 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 .lien{word-break:break-all;background:#eef2ff;padding:10px;border-radius:10px;font-size:13px}
 .idtrans{font-family:monospace;background:#111;color:#7CFC00;padding:8px;border-radius:8px;word-break:break-all}
 .ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}
+.oubli{color:#0b2a6b;text-align:center;font-weight:bold;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -34,6 +35,7 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 <input id="email" placeholder="Email admin">
 <input id="pass" type="password" placeholder="Mot de passe">
 <button onclick="connecter()">Continuer</button>
+<p class="oubli" onclick="motDePasseOublieAdmin()">Mot de passe oublié ? Réinitialiser</p>
 <p id="msg1"></p>
 </div></section>
 
@@ -48,6 +50,7 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 <section id="panel" style="display:none">
 <div class="grid">
 <div class="icone" onclick="ouvrir('secTransactions')">🧾<br>Historique transactions</div>
+<div class="icone" onclick="ouvrir('secClients')">👤<br>Informations clients</div>
 <div class="icone" onclick="ouvrir('secAnnonces')">📢<br>Annonces présentation</div>
 <div class="icone" onclick="ouvrir('secProduits')">🛍️<br>Mes produits</div>
 <div class="icone" onclick="ouvrir('secAjouter')">➕<br>Ajouter produit</div>
@@ -63,6 +66,12 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 <div class="box" id="secTransactions">
 <h2>🧾 Historique de toutes les transactions</h2>
 <div id="listeTransactions">Chargement...</div>
+</div>
+
+<div class="box" id="secClients" style="display:none">
+<h2>👤 Informations des clients</h2>
+<p>Le mot de passe de chaque client est caché et codé par Firebase, personne ne peut le voir. Si un client l'a oublié, appuie le bouton pour lui envoyer un email de réinitialisation.</p>
+<div id="infosClients">Chargement...</div>
 </div>
 
 <div class="box" id="secAnnonces" style="display:none">
@@ -111,7 +120,7 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,addDoc,doc,getDoc,updateDoc,deleteDoc,onSnapshot,increment,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
@@ -129,10 +138,10 @@ function dateHeure(){
 let d=new Date(),p=n=>String(n).padStart(2,"0");
 return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" à "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
 }
-async function enregistrerTransaction(uid,email,type,details,montant,statut,idTransaction){
+async function enregistrerTransaction(uid,mail,type,details,montant,statut,idTransaction){
 let id=idTransaction||genererIdTransaction();
 await addDoc(collection(db,"transactions"),{
-idTransaction:id,uid:uid,email:email,type:type,details:details,
+idTransaction:id,uid:uid,email:mail,type:type,details:details,
 montant:montant,statut:statut,date:new Date().toISOString(),dateHeure:dateHeure()
 });
 return id;
@@ -144,7 +153,7 @@ return `<span class="attente">⏳ En attente</span>`;
 function creditsAchetes(x){return x.totalCreditsAchetes!==undefined?x.totalCreditsAchetes:(x.totalRecharges||0)/PRIX_CREDIT}
 
 window.ouvrir=id=>{
-["secTransactions","secAnnonces","secProduits","secAjouter","secParrainage","secRecharges","secCommandes","secCrypto","secPropositions","secReclamations"]
+["secTransactions","secClients","secAnnonces","secProduits","secAjouter","secParrainage","secRecharges","secCommandes","secCrypto","secPropositions","secReclamations"]
 .forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");
 };
 
@@ -155,6 +164,22 @@ if(u.user.email!=="kephan122@gmail.com"){msg1.textContent="❌ Ce compte n'est p
 etape1.style.display="none";etape2.style.display="block";
 texteCle.textContent=localStorage.getItem("cleAdmin")?"Entre ta clé privée":"Crée ta clé privée et note-la bien";
 }catch(e){msg1.textContent="Erreur : "+e.code}
+};
+
+window.motDePasseOublieAdmin=async()=>{
+let mail=email.value.trim()||"kephan122@gmail.com";
+try{
+await sendPasswordResetEmail(auth,mail);
+msg1.textContent="✅ Email de réinitialisation envoyé à "+mail+". Ouvre ta boîte email pour créer un nouveau mot de passe admin.";
+}catch(e){msg1.textContent="Erreur : "+e.code}
+};
+
+window.reinitialiserClient=async mailClient=>{
+if(!mailClient)return alert("Ce client n'a pas d'email");
+try{
+await sendPasswordResetEmail(auth,mailClient);
+alert("✅ Email de réinitialisation envoyé au client : "+mailClient);
+}catch(e){alert("Erreur : "+e.code)}
 };
 
 window.verifierCle=()=>{
@@ -365,6 +390,21 @@ ${photos(x)[0]?`<img src="${photos(x)[0]}">`:""}
 
 onSnapshot(collection(db,"clients"),s=>{
 cacheClients=s.docs.map(d=>({id:d.id,...d.data()}));
+
+infosClients.innerHTML=cacheClients.map(c=>`
+<div class="card">
+👤 <b>Nom :</b> ${c.nom||"non renseigné"}<br>
+📱 <b>Téléphone :</b> ${c.tel||"non renseigné"}<br>
+✉️ <b>Email :</b> ${c.email||""}<br>
+🔑 <b>Mot de passe :</b> caché et codé par Firebase, impossible à voir<br>
+🪙 <b>Crédits :</b> ${(c.credits||0).toFixed(2)} crédits = ${((c.credits||0)*PRIX_CREDIT).toFixed(2)} $<br>
+🛒 <b>Crédits achetés au total :</b> ${creditsAchetes(c).toFixed(2)}<br>
+🎁 <b>Invité par :</b> ${c.parrainNom||(c.parrain1?nomClient(c.parrain1):"personne, inscription directe")}<br>
+📅 <b>Inscrit le :</b> ${(c.date||"").slice(0,10)}<br>
+<button class="gold" onclick="reinitialiserClient('${c.email||""}')">🔑 Envoyer email de réinitialisation du mot de passe</button>
+<button class="green" onclick="location.href='https://wa.me/${(c.tel||"").replace(/[^0-9]/g,"")}'">💬 WhatsApp du client</button>
+</div>`).join("")||"Aucun client inscrit";
+
 listeClients.innerHTML=cacheClients.map(c=>{
 let invités=cacheClients.filter(x=>x.parrain1===c.id);
 let qualifies=invités.filter(x=>creditsAchetes(x)>=100).length;
