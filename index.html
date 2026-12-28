@@ -25,6 +25,7 @@ button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:14px;borde
 .airtel{background:#e40000;color:#fff;border:0}.credit{background:#6a1b9a;color:#fff;border:0}
 .rachat{background:#00695c;color:#fff;border:0}
 input,textarea,select{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
+select{width:100%}
 input[type=checkbox]{width:auto;transform:scale(1.6);margin:10px}
 img.prod{width:100%;height:210px;object-fit:cover;border-radius:12px}
 .gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:10px}
@@ -54,6 +55,7 @@ img.prod{width:100%;height:210px;object-fit:cover;border-radius:12px}
 <section><div class="box"><h2 id="bienvenue"></h2><p id="badgeIdentite"></p><p id="badgeVendeur"></p><p id="badgeRevendeur"></p>
 <p>🪙 Solde : <b id="monSolde">0 $</b></p>
 <button onclick="ouvrirApp('produits')">🛍️ Le marché : cash, crédit, rachat</button>
+<button onclick="ouvrirApp('crypto')">₿ Cryptomonnaies : acheter</button>
 <button onclick="ouvrirApp('profil')">👤 Mon profil / Devenir revendeur</button>
 <button onclick="ouvrirApp('credits')">🪙 Recharger Airtel Money</button>
 <button onclick="ouvrirApp('mesDemandes')">💳 Mes crédits et rachats</button>
@@ -62,6 +64,25 @@ img.prod{width:100%;height:210px;object-fit:cover;border-radius:12px}
 <button onclick="ouvrirApp('publier')">🤝 Devenir vendeur / Ma marchandise</button>
 <button onclick="ouvrirApp('paiement')">📌 Adresses de paiement</button>
 <button class="gold" onclick="deconnecter()">🚪 Se déconnecter définitivement</button></div></section>
+<section id="app-crypto" class="pageApp" style="display:none"><div class="box">
+<h2>₿ Acheter une cryptomonnaie</h2>
+<p>Choisis la crypto disponible, complète le formulaire, et l'administration va te l'envoyer sur ton adresse.</p>
+<label><b>1. Choisis la cryptomonnaie</b></label>
+<select id="cCrypto"><option>Chargement...</option></select>
+<label><b>2. Montant que tu veux acheter</b></label>
+<input id="cMontant" placeholder="Ex : 10 USDT ou 1 Bitcoin">
+<label><b>3. Réseau d'envoi</b></label>
+<select id="cReseau"><option>TRC20</option><option>BEP20</option><option>ERC20</option><option>Bitcoin</option><option>Ethereum</option><option>Solana</option><option>Autre</option></select>
+<label><b>4. Ton adresse de réception</b></label>
+<input id="cAdresse" placeholder="Colle ton adresse crypto ici">
+<label><b>5. Ton numéro de téléphone</b></label>
+<input id="cTel" placeholder="Numéro de téléphone">
+<label><b>6. Ton adresse email</b></label>
+<input id="cEmail" placeholder="Adresse email">
+<button class="green" onclick="commanderCrypto()">✅ Confirmer ma commande crypto</button>
+<p id="cMsg"></p>
+<h3>Mes commandes crypto</h3><div id="mesCommandesCrypto"></div>
+</div></section>
 <section id="app-profil" class="pageApp" style="display:none"><div class="box">
 <h2>👤 Mon profil</h2><div id="infosProfil"></div><hr>
 <h2>🔄 Devenir revendeur</h2>
@@ -163,6 +184,19 @@ window.demanderRecharge=async()=>{await addDoc(collection(db,"demandesRecharge")
 {nom:monProfil.nom||"",email:moi.email,numeroAirtel:numeroAirtel.value,montant:+montantCredits.value,
 statut:"En attente de paiement Airtel",date:new Date().toLocaleString()});
 msgRecharge.textContent="✅ Envoyée"};
+onSnapshot(collection(db,"cryptosDisponibles"),s=>{
+let l=s.docs.map(d=>d.data().nom).filter(Boolean);
+if(!l.length)l=["USDT","Bitcoin (BTC)","Ethereum (ETH)","BNB","Solana (SOL)","Tron (TRX)","Litecoin (LTC)","XRP"];
+cCrypto.innerHTML=l.map(x=>`<option>${x}</option>`).join('')});
+window.commanderCrypto=async()=>{
+if(!cCrypto.value||!cMontant.value.trim()||!cAdresse.value.trim()||!cTel.value.trim()||!cEmail.value.trim())
+return alert("⚠️ Complète tout le formulaire crypto");
+await addDoc(collection(db,"commandesCrypto"),{nom:monProfil.nom||"",crypto:cCrypto.value,
+montant:cMontant.value.trim(),reseau:cReseau.value,adresse:cAdresse.value.trim(),
+tel:cTel.value.trim(),email:cEmail.value.trim().toLowerCase(),
+statut:"En attente",date:new Date().toLocaleString(),dateMs:Date.now()});
+cMsg.textContent="✅ Commande envoyée à l'administration : "+cMontant.value+" en "+cCrypto.value+" sur le réseau "+cReseau.value;
+alert("✅ Commande crypto envoyée")};
 onSnapshot(collection(db,"commandes"),async s=>{await annulerExpirees(s.docs);
 let t=s.docs.map(d=>d.data());
 let en=t.filter(x=>x.statut!=="Livré"&&!x.statut.includes("Annulée"));
@@ -259,6 +293,10 @@ moi=u;let s=await getDocs(query(collection(db,"clients"),where("email","==",u.em
 if(s.docs.length){monProfil=s.docs[0].data();monDocId=s.docs[0].id}
 presentation.style.display="none";application.style.display="block";
 bienvenue.textContent="Bienvenue, "+(monProfil.nom||u.email);
+cEmail.value=u.email;cTel.value=monProfil.tel||"";
+onSnapshot(query(collection(db,"commandesCrypto"),where("email","==",u.email)),snap=>{
+mesCommandesCrypto.innerHTML=snap.docs.map(d=>{let x=d.data();
+return `<div class="card">₿ <b>${x.montant||""} ${x.crypto||""}</b><br>Réseau : ${x.reseau||""}<br>Adresse : ${x.adresse||""}<br><b>${x.statut||""}</b></div>`}).join('')||"Aucune commande crypto"});
 if(monDocId)onSnapshot(doc(db,"clients",monDocId),d=>{if(!d.exists())return;monProfil=d.data();
 monSolde.textContent=(monProfil.credits||0)+" $";soldeCredits.textContent=(monProfil.credits||0)+" $";
 infosProfil.innerHTML=`<p>👤 <b>${monProfil.nom||""}</b><br>${monProfil.email||""}<br>${monProfil.tel||""}</p>`;
