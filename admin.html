@@ -5,21 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin KEPHAN BUSINESS</title>
 <style>
-body{font-family:Arial;margin:0;background:#f4f6fb;color:#111}
-header{background:#0b2a6b;color:#fff;padding:22px;text-align:center}
-section{padding:14px}
-.box,.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
+body{font-family:Arial;margin:0;background:#eaf2ff;color:#111;position:relative}
+body::before{content:"🐘";position:fixed;top:180px;left:50%;transform:translateX(-50%);font-size:340px;opacity:0.07;z-index:0;pointer-events:none}
+header{background:linear-gradient(135deg,#007fff 0%,#0b2a6b 70%);color:#fff;padding:22px;text-align:center;position:relative;overflow:hidden}
+.drapeau{position:absolute;top:0;right:0;width:150px;height:95px;background:linear-gradient(35deg,#007fff 0%,#007fff 38%,#f7d618 38%,#f7d618 43%,#ce1021 43%,#ce1021 57%,#f7d618 57%,#f7d618 62%,#007fff 62%,#007fff 100%);border-bottom-left-radius:18px}
+.drapeau span{position:absolute;top:6px;left:10px;font-size:26px;color:#f7d618}
+section{padding:14px;position:relative;z-index:1}
+.box,.card{background:rgba(255,255,255,0.94);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #0002}
 button{background:#0b2a6b;color:#fff;border:0;padding:13px;border-radius:10px;width:100%;font-weight:bold;margin:5px 0}
 .green{background:#25D366}.gold{background:#b8860b}.red{background:#c0392b}.fb{background:#1877f2}
 input,textarea{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.icone{background:#fff;border-radius:16px;padding:18px 8px;text-align:center;font-weight:bold;box-shadow:0 2px 10px #0002}
+.icone{background:rgba(255,255,255,0.94);border-radius:16px;padding:18px 8px;text-align:center;font-weight:bold;box-shadow:0 2px 10px #0002}
 img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 .lien{word-break:break-all;background:#eef2ff;padding:10px;border-radius:10px;font-size:13px}
+.idtrans{font-family:monospace;background:#111;color:#7CFC00;padding:8px;border-radius:8px;word-break:break-all}
+.ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}
 </style>
 </head>
 <body>
-<header><h1>👑 Admin KEPHAN</h1><p>KEPHAN BUSINESS</p></header>
+<header>
+<div class="drapeau"><span>★</span></div>
+<h1>👑 Admin KEPHAN</h1><p>KEPHAN BUSINESS</p>
+</header>
 
 <section id="etape1"><div class="box">
 <h2>Étape 1 : Se connecter</h2>
@@ -39,6 +47,7 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 
 <section id="panel" style="display:none">
 <div class="grid">
+<div class="icone" onclick="ouvrir('secTransactions')">🧾<br>Historique transactions</div>
 <div class="icone" onclick="ouvrir('secAnnonces')">📢<br>Annonces présentation</div>
 <div class="icone" onclick="ouvrir('secProduits')">🛍️<br>Mes produits</div>
 <div class="icone" onclick="ouvrir('secAjouter')">➕<br>Ajouter produit</div>
@@ -51,7 +60,12 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 <div class="icone" onclick="deconnecter()">🚪<br>Se déconnecter</div>
 </div>
 
-<div class="box" id="secAnnonces">
+<div class="box" id="secTransactions">
+<h2>🧾 Historique de toutes les transactions</h2>
+<div id="listeTransactions">Chargement...</div>
+</div>
+
+<div class="box" id="secAnnonces" style="display:none">
 <h2>📢 Annonces de la présentation</h2>
 <p>Ce que tu écris ici s'affiche tout en haut du site client, avant les produits.</p>
 <input id="aTitre" placeholder="Titre de l'annonce, exemple : Promotion">
@@ -84,7 +98,7 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 <h2>🎁 Tableau de bord parrainage</h2>
 <h3>👥 Qui a invité qui</h3>
 <div id="listeClients">Chargement...</div>
-<h3>💰 Commissions des 3 branches</h3>
+<h3>💰 Commissions et bonus, payés automatiquement</h3>
 <div id="listeCommissions">Chargement...</div>
 </div>
 
@@ -98,15 +112,39 @@ img{width:100%;height:160px;object-fit:cover;border-radius:12px}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,onSnapshot,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,addDoc,doc,getDoc,updateDoc,deleteDoc,onSnapshot,increment,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyBVSp1gf6FVB_tqjlpny5ufWBQAvp29s54",authDomain:"kephan-business.firebaseapp.com",projectId:"kephan-business",storageBucket:"kephan-business.firebasestorage.app",messagingSenderId:"818048641326",appId:"1:818048641326:web:835e7caf12ca4647ff32bf"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const SITE="https://kephan122-netizen.github.io/Kephanbusiness/";
+const PRIX_CREDIT=1.2;
+const TAUX=[0.01,0.005,0.0025];
 let cacheProduits=[],cacheClients=[];
 
+function genererIdTransaction(){
+let d=new Date(),p=n=>String(n).padStart(2,"0");
+return "EKB-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+}
+function dateHeure(){
+let d=new Date(),p=n=>String(n).padStart(2,"0");
+return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" à "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+}
+async function enregistrerTransaction(uid,email,type,details,montant,statut,idTransaction){
+let id=idTransaction||genererIdTransaction();
+await addDoc(collection(db,"transactions"),{
+idTransaction:id,uid:uid,email:email,type:type,details:details,
+montant:montant,statut:statut,date:new Date().toISOString(),dateHeure:dateHeure()
+});
+return id;
+}
+function statutHtml(s){
+if(s==="validé"||s==="payée automatiquement"||s==="déposé")return `<span class="ok">✅ Dépôt fait</span>`;
+return `<span class="attente">⏳ En attente</span>`;
+}
+function creditsAchetes(x){return x.totalCreditsAchetes!==undefined?x.totalCreditsAchetes:(x.totalRecharges||0)/PRIX_CREDIT}
+
 window.ouvrir=id=>{
-["secAnnonces","secProduits","secAjouter","secParrainage","secRecharges","secCommandes","secCrypto","secPropositions","secReclamations"]
+["secTransactions","secAnnonces","secProduits","secAjouter","secParrainage","secRecharges","secCommandes","secCrypto","secPropositions","secReclamations"]
 .forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");
 };
 
@@ -153,9 +191,7 @@ return c?(c.nom||c.email||id):id;
 
 window.publierAnnonce=async()=>{
 if(!aTexte.value.trim()){msgAnnonce.textContent="Écris d'abord ton annonce";return}
-await addDoc(collection(db,"annonces"),{
-titre:aTitre.value||"Annonce",texte:aTexte.value,date:new Date().toISOString()
-});
+await addDoc(collection(db,"annonces"),{titre:aTitre.value||"Annonce",texte:aTexte.value,date:new Date().toISOString(),dateHeure:dateHeure()});
 aTitre.value="";aTexte.value="";
 msgAnnonce.textContent="✅ Annonce publiée sur la présentation du site";
 };
@@ -214,32 +250,85 @@ photos:finales,image:finales[0]||""
 alert("✅ Produit, prix et images modifiés");
 };
 
-window.validerRecharge=async(id,uid,m)=>{
-await updateDoc(doc(db,"clients",uid),{credits:increment(m)});
-await updateDoc(doc(db,"recharges",id),{statut:"validé"});
-alert("✅ Crédits ajoutés");
-};
+window.validerRecharge=async(id,uid,montant,mailClient,idTransaction)=>{
+let credits=montant/PRIX_CREDIT;
+let clientDoc=await getDoc(doc(db,"clients",uid));
+let client=clientDoc.exists()?clientDoc.data():{};
 
-window.payerCommission=async(id,beneficiaireId,montant)=>{
-await updateDoc(doc(db,"clients",beneficiaireId),{credits:increment(montant)});
-await updateDoc(doc(db,"commissions",id),{statut:"payée en crédits"});
-alert("✅ Commission payée en crédits au parrain");
+await updateDoc(doc(db,"clients",uid),{
+credits:increment(credits),
+totalRecharges:increment(montant),
+totalCreditsAchetes:increment(credits)
+});
+await updateDoc(doc(db,"recharges",id),{statut:"validé",dateValidation:dateHeure()});
+await enregistrerTransaction(uid,mailClient,"Dépôt de crédits validé",credits.toFixed(2)+" crédits déposés pour "+montant+" $",montant,"validé",idTransaction);
+
+let parrains=[client.parrain1,client.parrain2,client.parrain3];
+for(let i=0;i<3;i++){
+if(parrains[i]){
+let commission=montant*TAUX[i];
+let idT=genererIdTransaction();
+await updateDoc(doc(db,"clients",parrains[i]),{credits:increment(commission/PRIX_CREDIT)});
+await addDoc(collection(db,"commissions"),{
+idTransaction:idT,beneficiaireId:parrains[i],branche:i+1,type:"recharge",
+acheteurId:uid,acheteurEmail:mailClient,
+produit:"Achat de crédits",prixAchat:montant,montant:commission,
+statut:"payée automatiquement",date:new Date().toISOString(),dateHeure:dateHeure()
+});
+await enregistrerTransaction(parrains[i],"","Commission branche "+(i+1),"Recharge de "+mailClient,commission,"payée automatiquement",idT);
+}
+}
+
+if(client.parrain1){
+let parrainDoc=await getDoc(doc(db,"clients",client.parrain1));
+if(parrainDoc.exists()&&!parrainDoc.data().bonus10){
+let s=await getDocs(query(collection(db,"clients"),where("parrain1","==",client.parrain1)));
+let qualifies=s.docs.map(d=>d.data()).filter(x=>creditsAchetes(x)>=100).length;
+if(qualifies>=10){
+let idT=genererIdTransaction();
+await updateDoc(doc(db,"clients",client.parrain1),{credits:increment(3),bonus10:true});
+await addDoc(collection(db,"commissions"),{
+idTransaction:idT,beneficiaireId:client.parrain1,branche:1,type:"bonus10",
+produit:"Bonus 10 invités à 100 crédits : +3 crédits",
+montant:3*PRIX_CREDIT,statut:"déposé",
+date:new Date().toISOString(),dateHeure:dateHeure()
+});
+await enregistrerTransaction(client.parrain1,"","Bonus 10 invités","+3 crédits déposés",3*PRIX_CREDIT,"déposé",idT);
+alert("🎁 Bonus de 3 crédits déposé automatiquement au parrain !");
+}
+}
+}
+alert("✅ Recharge validée\n🪙 "+credits.toFixed(2)+" crédits déposés\n🧾 ID transaction : "+(idTransaction||"")+"\nCommissions payées automatiquement aux parrains.");
 };
 
 function liste(nomCol,element){
 onSnapshot(collection(db,nomCol),s=>{
-element.innerHTML=s.docs.map(d=>{
-let x=d.data();
-return `<div class="card">${Object.entries(x).map(([k,v])=>`<b>${k}</b> : ${v}<br>`).join("")}</div>`;
-}).join("")||"Aucun";
+let listeX=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+element.innerHTML=listeX.map(x=>`<div class="card">
+${x.idTransaction?`<p class="idtrans">🧾 ${x.idTransaction}</p>`:""}
+${Object.entries(x).filter(([k])=>k!=="id").map(([k,v])=>`<b>${k}</b> : ${v}<br>`).join("")}
+</div>`).join("")||"Aucun";
 },()=>element.innerHTML="Aucun");
 }
 
 function charger(){
+onSnapshot(collection(db,"transactions"),s=>{
+let listeT=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+listeTransactions.innerHTML=listeT.map(t=>`<div class="card">
+<p class="idtrans">🧾 ${t.idTransaction||""}</p>
+<b>${t.type||""}</b> : ${t.details||""}<br>
+👤 ${t.email||nomClient(t.uid)}<br>
+Montant : <b>${(t.montant||0).toFixed(2)} $</b><br>
+📅 ${t.dateHeure||(t.date||"").slice(0,10)}<br>
+${statutHtml(t.statut)}
+</div>`).join("")||"Aucune transaction pour le moment";
+});
+
 onSnapshot(collection(db,"annonces"),s=>{
 let listeA=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 listeAnnonces.innerHTML=listeA.map(a=>`
 <div class="card"><h3>📢 ${a.titre||"Annonce"}</h3><p>${a.texte||""}</p>
+<p>📅 ${a.dateHeure||""}</p>
 <button class="red" onclick="supprimerAnnonce('${a.id}')">Supprimer l'annonce</button></div>
 `).join("")||"Aucune annonce publiée";
 });
@@ -250,7 +339,7 @@ produitsEKB.innerHTML=cacheProduits.map(x=>`
 <div class="card">
 ${photos(x)[0]?`<img src="${photos(x)[0]}">`:""}
 <h3>${x.nom||""} ${x.vitrine?"⭐ EN PRÉSENTATION":""}</h3>
-<p><b>${x.prix||0} $</b></p>
+<p><b>${x.prix||0} $</b> / ${(x.prix/PRIX_CREDIT||0).toFixed(2)} crédits</p>
 <p>${x.description||""}</p>
 <p class="lien">🔗 ${lienProduit(x.id)}</p>
 <button class="gold" onclick="basculerVitrine('${x.id}',${x.vitrine===true})">${x.vitrine?"⭐ Retirer de la présentation":"⭐ Mettre en présentation"}</button>
@@ -278,13 +367,15 @@ onSnapshot(collection(db,"clients"),s=>{
 cacheClients=s.docs.map(d=>({id:d.id,...d.data()}));
 listeClients.innerHTML=cacheClients.map(c=>{
 let invités=cacheClients.filter(x=>x.parrain1===c.id);
+let qualifies=invités.filter(x=>creditsAchetes(x)>=100).length;
 return `<div class="card">
 👤 <b>${c.nom||c.email||""}</b><br>
 📱 ${c.tel||""} | ✉️ ${c.email||""}<br>
-🪙 ${c.credits||0} crédits<br>
+🪙 ${(c.credits||0).toFixed(2)} crédits<br>
+Crédits achetés au total : ${creditsAchetes(c).toFixed(2)}<br>
 🎁 Invité par : ${c.parrainNom||(c.parrain1?nomClient(c.parrain1):"personne, inscription directe")}<br>
-👥 Il a invité : <b>${invités.length} personne(s)</b>
-${invités.length?"<br>"+invités.map(i=>"• "+(i.nom||i.email)).join("<br>"):""}
+👥 Il a invité : <b>${invités.length} personne(s)</b> | Bonus 3 crédits : <b>${qualifies} / 10</b> ${c.bonus10?"✅ bonus déjà déposé":""}
+${invités.length?"<br>"+invités.map(i=>"• "+(i.nom||i.email)+" ("+creditsAchetes(i).toFixed(2)+" crédits achetés)").join("<br>"):""}
 </div>`;
 }).join("")||"Aucun client inscrit";
 });
@@ -292,25 +383,30 @@ ${invités.length?"<br>"+invités.map(i=>"• "+(i.nom||i.email)).join("<br>"):"
 onSnapshot(collection(db,"commissions"),s=>{
 let listeC=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 let total=listeC.reduce((t,c)=>t+(c.montant||0),0);
-listeCommissions.innerHTML="<p><b>Total des commissions : "+total.toFixed(6)+" $</b></p>"+
+listeCommissions.innerHTML="<p><b>Total payé automatiquement : "+total.toFixed(2)+" $</b></p>"+
 (listeC.map(c=>`
 <div class="card">
-🎁 Branche ${c.branche} : <b>+${(c.montant||0).toFixed(6)} $</b><br>
-À payer à : <b>${nomClient(c.beneficiaireId)}</b><br>
-Achat de : ${c.acheteurEmail||""}<br>
-Produit : ${c.produit||""} (${c.prixAchat||0} $)<br>
-Statut : ${c.statut||"en attente"}
-${c.statut==="en attente"?`<button class="green" onclick="payerCommission('${c.id}','${c.beneficiaireId}',${c.montant||0})">💰 Payer en crédits</button>`:""}
+<p class="idtrans">🧾 ${c.idTransaction||""}</p>
+${c.type==="bonus10"?"🎁 <b>Bonus 10 invités : +3 crédits</b>":"🎁 Branche "+c.branche+" : <b>+"+(c.montant||0).toFixed(2)+" $</b>"}<br>
+Payé à : <b>${nomClient(c.beneficiaireId)}</b><br>
+${c.acheteurEmail?"Achat de : "+c.acheteurEmail+"<br>":""}
+${c.produit||""} ${c.prixAchat?"("+c.prixAchat+" $)":""}<br>
+📅 ${c.dateHeure||(c.date||"").slice(0,10)}<br>
+${statutHtml(c.statut)}
 </div>`).join("")||"Aucune commission pour le moment");
 });
 
 onSnapshot(collection(db,"recharges"),s=>{
-recharges.innerHTML=s.docs.map(d=>{
-let x=d.data();
-return `<div class="card">${x.email} - ${x.montant}$ - Réf ${x.reference} - ${x.statut}
-${x.statut==="en attente"?`<button class="green" onclick="validerRecharge('${d.id}','${x.uid}',${x.montant})">Valider les crédits</button>`:""}
-</div>`;
-}).join("")||"Aucune recharge";
+let listeR=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+recharges.innerHTML=listeR.map(x=>`<div class="card">
+<p class="idtrans">🧾 ${x.idTransaction||""}</p>
+👤 ${x.email}<br>
+🪙 ${(x.montant/PRIX_CREDIT||0).toFixed(2)} crédits pour ${x.montant}$<br>
+Référence : ${x.reference}<br>
+📅 ${x.dateHeure||""}<br>
+${statutHtml(x.statut)}
+${x.statut==="en attente"?`<button class="green" onclick="validerRecharge('${x.id}','${x.uid}',${x.montant},'${x.email}','${x.idTransaction||""}')">✅ Valider et déposer les crédits</button>`:""}
+</div>`).join("")||"Aucune recharge";
 });
 
 liste("commandes",commandes);
