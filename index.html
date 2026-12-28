@@ -15,7 +15,7 @@ section{padding:14px;position:relative;z-index:1}
 .annonce{background:rgba(255,243,205,0.95);border:2px solid #b8860b;border-radius:16px;padding:16px;margin:10px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{background:#0b2a6b;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin:4px 0}
-.green{background:#25D366}.gold{background:#b8860b}.fb{background:#1877f2}.blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b}
+.green{background:#25D366}.gold{background:#b8860b}.fb{background:#1877f2}.blanc{background:#fff;color:#0b2a6b;border:2px solid #0b2a6b}.red{background:#c0392b}
 input,textarea{width:92%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px}
 #chat{height:220px;overflow:auto;background:#eef2ff;border-radius:12px;padding:10px}
 .me{text-align:right;color:#0b2a6b;font-weight:bold}
@@ -23,7 +23,7 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 .grande{height:260px}
 .lien{word-break:break-all;background:#eef2ff;padding:10px;border-radius:10px;font-size:13px}
 .oubli{color:#0b2a6b;text-align:center;font-weight:bold;text-decoration:underline}
-.ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}
+.ok{color:#1a7f37;font-weight:bold}.attente{color:#b8860b;font-weight:bold}.refuse{color:#c0392b;font-weight:bold}
 .idtrans{font-family:monospace;background:#111;color:#7CFC00;padding:8px;border-radius:8px;word-break:break-all}
 .recherche{background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 2px 10px #0002}
 .recherche input{border:0;width:88%;font-size:16px}
@@ -35,6 +35,7 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 .icone:active{background:#eef2ff}
 .icone .symbole{font-size:38px;display:block;margin-bottom:8px}
 .icone .texte{font-size:14px;color:#333}
+.commentaireAdmin{background:#eef2ff;border-left:5px solid #0b2a6b;padding:12px;border-radius:10px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -49,6 +50,18 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 <section id="detailProduit" style="display:none">
 <div class="box" id="detailContenu"></div>
 </section>
+
+<section id="zonePaiement" style="display:none"><div class="box">
+<h2>🧾 Envoyer la preuve de paiement</h2>
+<p id="paiementProduit"></p>
+<p>Paie par Airtel Money : <b>0977 434 860</b>, puis envoie la preuve ici. L'administration va vérifier, puis valider ou refuser ta commande.</p>
+<input id="referencePaiement" placeholder="Référence du SMS de paiement">
+<p>📸 Photo de la preuve de paiement (capture du SMS ou reçu)</p>
+<input id="preuvePaiement" type="file" accept="image/*">
+<button class="green" onclick="confirmerAchat()">✅ Envoyer ma commande avec la preuve</button>
+<button class="red" onclick="annulerAchat()">❌ Annuler</button>
+<p id="msgPaiement"></p>
+</div></section>
 
 <section id="secPresentation">
 <h2>📢 Annonces KEPHAN BUSINESS</h2>
@@ -73,10 +86,10 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 <div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">💰</span><span class="texte">Mes commissions</span></div>
 </div></div>
 
-<div class="groupe"><h3>Parrainage</h3><div class="icones">
+<div class="groupe"><h3>Parrainage et projets</h3><div class="icones">
 <div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">🎁</span><span class="texte">Inviter un ami</span></div>
 <div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">👥</span><span class="texte">Mes invités</span></div>
-<div class="icone" onclick="aller('zoneParrainage')"><span class="symbole">🏆</span><span class="texte">Bonus 3 crédits</span></div>
+<div class="icone" onclick="aller('secProjet')"><span class="symbole">📁</span><span class="texte">Mon projet</span></div>
 </div></div>
 
 <div class="groupe"><h3>Aide et informations</h3><div class="icones">
@@ -147,10 +160,24 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 </div>
 </section>
 
+<section id="secProjet"><div class="box">
+<h2>📁 Envoyer mon projet à KEPHAN BUSINESS</h2>
+<p>Présente ton projet. L'administration va l'étudier, te commenter ce qui manque, puis valider ou refuser.</p>
+<input id="projetTitre" placeholder="Titre du projet">
+<textarea id="projetDescription" placeholder="Explique ton projet : c'est quoi, où, comment tu veux le faire..."></textarea>
+<input id="projetBudget" type="number" placeholder="Budget du projet en $">
+<p>📸 Photo ou document du projet, si tu en as</p>
+<input id="projetDocument" type="file" accept="image/*">
+<button class="green" onclick="envoyerProjet()">📁 Envoyer mon projet</button>
+<p id="msgProjet"></p>
+<h3>📁 Mes projets envoyés</h3>
+<div id="mesProjets">Connecte-toi pour voir tes projets</div>
+</div></section>
+
 <section id="secAssistance"><div class="box">
 <h2>💬 Assistance KEPHAN</h2>
 <div id="chat"></div>
-<input id="question" placeholder="Écris : prix, routeur, livraison, crédits, crypto, parrainage...">
+<input id="question" placeholder="Écris : prix, routeur, livraison, crédits, crypto, projet...">
 <button onclick="repondre()">Envoyer</button>
 <button class="green" onclick="location.href='https://wa.me/243977434860'">Pas satisfait ? WhatsApp</button>
 </div></section>
@@ -166,6 +193,8 @@ img{width:100%;height:150px;object-fit:cover;border-radius:12px}
 Recharge par Airtel Money : <b>0977 434 860</b></p>
 <input id="montant" type="number" placeholder="Montant envoyé en $">
 <input id="reference" placeholder="Référence du SMS de paiement">
+<p>📸 Photo de la preuve de paiement</p>
+<input id="preuveRecharge" type="file" accept="image/*">
 <button onclick="recharger()">J'ai payé, demander mes crédits</button>
 <input id="vente" type="number" placeholder="Crédits à revendre (-10%)">
 <button class="gold" onclick="revendre()">Revendre mes crédits</button>
@@ -202,7 +231,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const SITE="https://kephan122-netizen.github.io/Kephanbusiness/";
 const PRIX_CREDIT=1.2;
 const TAUX=[0.01,0.005,0.0025];
-let user=null,cacheProduits=[],monProfil=null;
+let user=null,cacheProduits=[],monProfil=null,achatEnCours=null;
 
 window.aller=id=>{
 let el=document.getElementById(id);
@@ -225,6 +254,19 @@ montant:montant,statut:statut,date:new Date().toISOString(),dateHeure:dateHeure(
 });
 return id;
 }
+function lireImage(input){
+return new Promise(r=>{
+let f=input.files[0];if(!f)return r("");
+let img=new Image(),url=URL.createObjectURL(f);
+img.onload=()=>{
+let cv=document.createElement("canvas"),rapport=Math.min(1,800/img.width);
+cv.width=img.width*rapport;cv.height=img.height*rapport;
+cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+r(cv.toDataURL("image/jpeg",0.7));
+};
+img.src=url;
+});
+}
 
 let inviteurLien=new URLSearchParams(location.search).get("invite");
 if(inviteurLien)localStorage.setItem("inviteur",inviteurLien);
@@ -236,8 +278,10 @@ function nettoyerTel(t){return t.replace(/[^0-9]/g,"")}
 function enCredits(dollars){return (dollars/PRIX_CREDIT).toFixed(2)}
 function creditsAchetes(x){return x.totalCreditsAchetes!==undefined?x.totalCreditsAchetes:(x.totalRecharges||0)/PRIX_CREDIT}
 function statutHtml(s){
-if(s==="validé"||s==="payée automatiquement"||s==="déposé")return `<span class="ok">✅ Dépôt fait</span>`;
-return `<span class="attente">⏳ En attente, dépôt pas encore fait</span>`;
+if(s==="validé"||s==="validée"||s==="payée automatiquement"||s==="déposé")return `<span class="ok">✅ Validé / dépôt fait</span>`;
+if(s==="refusé"||s==="refusée")return `<span class="refuse">❌ Refusé par l'administration</span>`;
+if(s==="en étude")return `<span class="attente">🔎 En étude par l'administration</span>`;
+return `<span class="attente">⏳ En attente de validation</span>`;
 }
 
 onSnapshot(collection(db,"annonces"),s=>{
@@ -305,6 +349,7 @@ if(!u){
 solde.textContent="";monProfil=null;
 tableauBord.style.display="none";
 zoneCompte.style.display="none";zoneParrainage.style.display="none";zoneHistorique.style.display="none";
+mesProjets.innerHTML="Connecte-toi pour voir tes projets";
 zoneConnexion.style.display="block";return;
 }
 onSnapshot(doc(db,"clients",u.uid),async d=>{
@@ -322,6 +367,7 @@ zoneCompte.style.display="block";zoneParrainage.style.display="block";zoneHistor
 monLienInvitation.textContent=SITE+"?invite="+u.uid;
 chargerParrainage();
 chargerHistorique();
+chargerProjets();
 });
 
 function chargerParrainage(){
@@ -334,6 +380,43 @@ Crédits achetés : ${creditsAchetes(x).toFixed(2)} / 100 ${creditsAchetes(x)>=1
 Inscrit le : ${(x.date||"").slice(0,10)}</div>`).join("")||"Tu n'as encore invité personne. Partage ton lien ci-dessus.");
 });
 }
+
+function chargerProjets(){
+onSnapshot(query(collection(db,"projets"),where("uid","==",user.uid)),s=>{
+let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+mesProjets.innerHTML=liste.map(p=>`<div class="card">
+<p class="idtrans">🧾 ${p.idTransaction||""}</p>
+📁 <b>${p.titre||""}</b><br>
+${p.description||""}<br>
+Budget : <b>${p.budget||0} $</b><br>
+${p.document?`<img src="${p.document}">`:""}
+📅 ${p.dateHeure||""}<br>
+${statutHtml(p.statut)}
+${p.statut==="validé"?`<p class="ok">🤝 KEPHAN BUSINESS accepte ton projet, on va travailler ensemble.</p>`:""}
+${p.commentaireAdmin?`<div class="commentaireAdmin">💬 <b>Commentaire de l'administration :</b><br>${p.commentaireAdmin}</div>`:""}
+</div>`).join("")||"Tu n'as pas encore envoyé de projet";
+});
+}
+
+window.envoyerProjet=async()=>{
+if(!user)return alert("Connecte-toi d'abord pour envoyer ton projet");
+if(!projetTitre.value.trim()||!projetDescription.value.trim()){
+msgProjet.textContent="❌ Écris le titre et l'explication de ton projet";return;
+}
+msgProjet.textContent="⏳ Envoi du projet...";
+let documentProjet=await lireImage(projetDocument);
+let idT=genererIdTransaction();
+await addDoc(collection(db,"projets"),{
+idTransaction:idT,uid:user.uid,email:user.email,
+nomClient:monProfil?monProfil.nom||"":"",telClient:monProfil?monProfil.tel||"":"",
+titre:projetTitre.value,description:projetDescription.value,budget:+projetBudget.value||0,
+document:documentProjet,statut:"en attente",commentaireAdmin:"",
+date:new Date().toISOString(),dateHeure:dateHeure()
+});
+await enregistrerTransaction(user.uid,user.email,"Projet envoyé",projetTitre.value,+projetBudget.value||0,"en attente",idT);
+projetTitre.value="";projetDescription.value="";projetBudget.value="";projetDocument.value="";
+msgProjet.textContent="✅ Projet envoyé. ID : "+idT+". L'administration va l'étudier et te commenter ici.";
+};
 
 function chargerHistorique(){
 onSnapshot(query(collection(db,"transactions"),where("uid","==",user.uid)),s=>{
@@ -352,6 +435,7 @@ historiqueRecharges.innerHTML=liste.map(r=>`<div class="card">
 <p class="idtrans">🧾 ${r.idTransaction||""}</p>
 🪙 Achat de crédits : <b>${enCredits(r.montant||0)} crédits</b> pour ${r.montant||0} $<br>
 Référence : ${r.reference||""}<br>
+${r.preuve?`<p>📸 Preuve envoyée :</p><img src="${r.preuve}">`:""}
 📅 ${r.dateHeure||(r.date||"").slice(0,10)}<br>
 ${statutHtml(r.statut)}
 </div>`).join("")||"Tu n'as pas encore acheté de crédits";
@@ -361,8 +445,11 @@ let liste=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||"").localeCompare(a.date|
 historiqueAchats.innerHTML=liste.map(c=>`<div class="card">
 <p class="idtrans">🧾 ${c.idTransaction||""}</p>
 🛍️ ${c.produit||""} : <b>${c.prix||0} $</b> / ${enCredits(c.prix||0)} crédits<br>
+Référence paiement : ${c.reference||""}<br>
+${c.preuve?`<p>📸 Preuve envoyée :</p><img src="${c.preuve}">`:""}
 📅 ${c.dateHeure||(c.date||"").slice(0,10)}<br>
-Statut : ${c.statut||"en attente"}
+${statutHtml(c.statut)}
+${c.commentaireAdmin?`<div class="commentaireAdmin">💬 <b>Administration :</b><br>${c.commentaireAdmin}</div>`:""}
 </div>`).join("")||"Tu n'as pas encore acheté de produit";
 });
 onSnapshot(query(collection(db,"commissions"),where("beneficiaireId","==",user.uid)),s=>{
@@ -476,14 +563,42 @@ await enregistrerTransaction(parrains[i],"","Commission branche "+(i+1),"Achat d
 }
 }
 
-window.acheter=async(n,p)=>{
+window.acheter=(n,p)=>{
 if(!user)return alert("Connecte-toi d'abord, l'espace connexion est juste après la présentation");
-let idT=genererIdTransaction();
-await addDoc(collection(db,"commandes"),{idTransaction:idT,produit:n,prix:p,email:user.email,uid:user.uid,statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()});
-await enregistrerTransaction(user.uid,user.email,"Achat produit",n,p,"en attente",idT);
-await commissionsAutomatiques(n,p);
-alert("✅ Achat enregistré\n🧾 ID transaction : "+idT+"\n📅 "+dateHeure()+"\nRegarde ton historique dans Mon compte.");
+achatEnCours={nom:n,prix:p};
+paiementProduit.innerHTML="🛍️ <b>"+n+"</b> : <b>"+p+" $</b> / "+enCredits(p)+" crédits";
+referencePaiement.value="";preuvePaiement.value="";msgPaiement.textContent="";
+zonePaiement.style.display="block";
+aller('zonePaiement');
 };
+window.annulerAchat=()=>{
+achatEnCours=null;
+zonePaiement.style.display="none";
+};
+window.confirmerAchat=async()=>{
+if(!achatEnCours)return;
+if(!referencePaiement.value.trim()&&!preuvePaiement.files[0]){
+msgPaiement.textContent="❌ Mets la référence du paiement ou la photo de la preuve";
+return;
+}
+msgPaiement.textContent="⏳ Envoi de la commande et de la preuve...";
+let preuve=await lireImage(preuvePaiement);
+let n=achatEnCours.nom,p=achatEnCours.prix;
+let idT=genererIdTransaction();
+await addDoc(collection(db,"commandes"),{
+idTransaction:idT,produit:n,prix:p,email:user.email,uid:user.uid,
+nomClient:monProfil?monProfil.nom||"":"",telClient:monProfil?monProfil.tel||"":"",
+reference:referencePaiement.value,preuve:preuve,commentaireAdmin:"",
+statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()
+});
+await enregistrerTransaction(user.uid,user.email,"Achat produit",n+" - Réf "+referencePaiement.value,p,"en attente",idT);
+await commissionsAutomatiques(n,p);
+zonePaiement.style.display="none";
+achatEnCours=null;
+alert("✅ Commande et preuve envoyées à l'administration\n🧾 ID transaction : "+idT+"\n📅 "+dateHeure()+"\nL'administration va valider ou refuser. Regarde ton historique.");
+aller('zoneHistorique');
+};
+
 window.investir=async(n,p)=>{
 if(!user)return alert("Connecte-toi d'abord");
 let idT=genererIdTransaction();
@@ -493,8 +608,9 @@ alert("✅ Demande d'investissement envoyée\n🧾 ID transaction : "+idT);
 };
 window.recharger=async()=>{
 if(!user)return alert("Connecte-toi d'abord");
+let preuve=await lireImage(preuveRecharge);
 let idT=genererIdTransaction();
-await addDoc(collection(db,"recharges"),{idTransaction:idT,email:user.email,uid:user.uid,montant:+montant.value,creditsDemandes:+montant.value/PRIX_CREDIT,reference:reference.value,statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()});
+await addDoc(collection(db,"recharges"),{idTransaction:idT,email:user.email,uid:user.uid,montant:+montant.value,creditsDemandes:+montant.value/PRIX_CREDIT,reference:reference.value,preuve:preuve,statut:"en attente",date:new Date().toISOString(),dateHeure:dateHeure()});
 await enregistrerTransaction(user.uid,user.email,"Achat de crédits",enCredits(+montant.value)+" crédits - Réf "+reference.value,+montant.value,"en attente",idT);
 msgCredit.textContent="⏳ En attente de validation. ID transaction : "+idT+" - "+dateHeure()+". Vérifie dans ton historique si le dépôt est fait.";
 };
@@ -518,11 +634,13 @@ msgReclamation.textContent="✅ Réclamation envoyée";texteReclamation.value=""
 window.repondre=()=>{
 let q=question.value.toLowerCase();
 chat.innerHTML+=`<p class="me">${question.value}</p>`;
-let r="Je transmets à l'administration. Écris prix, routeur, livraison, crédits, crypto ou parrainage, ou clique WhatsApp si tu n'es pas satisfait.";
-if(q.includes("routeur"))r="Routeur Airtel illimité 30 jours : 49$. Livraison à Kolwezi : 10 000 FC.";
+let r="Je transmets à l'administration. Écris prix, routeur, livraison, crédits, crypto ou projet, ou clique WhatsApp si tu n'es pas satisfait.";
+if(q.includes("projet"))r="Appuie l'icône 📁 Mon projet dans ton tableau de bord, envoie ton projet. L'administration va l'étudier, commenter ce qui manque, puis valider ou refuser.";
+else if(q.includes("routeur"))r="Routeur Airtel illimité 30 jours : 49$. Livraison à Kolwezi : 10 000 FC.";
 else if(q.includes("livraison"))r="Livraison à Kolwezi : 10 000 FC.";
+else if(q.includes("preuve")||q.includes("paiement")||q.includes("commande"))r="Quand tu appuies Acheter, envoie la référence et la photo de la preuve de paiement. L'administration va valider ou refuser, tu verras dans ton historique.";
 else if(q.includes("historique")||q.includes("transaction")||q.includes("dépôt")||q.includes("depot"))r="Appuie l'icône 🧾 Historique transactions dans ton tableau de bord.";
-else if(q.includes("crédit")||q.includes("credit"))r="1 crédit = 1,2$. Exemple : 12$ = 10 crédits. Recharge par Airtel Money au 0977 434 860.";
+else if(q.includes("crédit")||q.includes("credit"))r="1 crédit = 1,2$. Exemple : 12$ = 10 crédits. Recharge par Airtel Money au 0977 434 860, avec la preuve de paiement.";
 else if(q.includes("crypto")||q.includes("usdt")||q.includes("bitcoin"))r="Appuie l'icône ₿ Crypto dans ton tableau de bord.";
 else if(q.includes("parrain")||q.includes("invit")||q.includes("commission")||q.includes("bonus"))r="Appuie l'icône 🎁 Inviter un ami. Commissions automatiques : 1%, 0,5%, 0,25%. Bonus de 3 crédits si 10 invités achètent chacun 100 crédits.";
 else if(q.includes("prix"))r="Regarde les produits en présentation, chaque prix est écrit dessus.";
